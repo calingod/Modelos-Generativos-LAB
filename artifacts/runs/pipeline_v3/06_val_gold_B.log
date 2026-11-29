@@ -1,4 +1,4 @@
-$ C:\Users\Marlon\Downloads\intentaug\.venv\Scripts\python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence gold --conditions B --name v3b_val_gold
+$ .venv/Scripts/python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence gold --conditions B --name v3b_val_gold
 PYTORCH_CUDA_ALLOC_CONF=per_process_memory_fraction:0.85,garbage_collection_threshold:0.7,max_split_size_mb:128
 
 W1129 02:12:05.265000 22336 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.

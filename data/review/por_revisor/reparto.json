@@ -1,0 +1,2872 @@
+{
+ "revision_test_v2": {
+  "maestra": "revision_test_v2.csv",
+  "filas": 150,
+  "sha256_maestra": "23ee808eeb80b2d490d0497968fe9ea5729bc411d801ebc020a31b32fd3a5c23",
+  "asignacion": {
+   "Marlon": [
+    {
+     "id": "V2-TE-ambiguedad-001-A",
+     "fila": 1,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-ambiguedad-001-B",
+     "fila": 2,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-ambiguedad-002-A",
+     "fila": 3,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-ambiguedad-002-B",
+     "fila": 4,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-ambiguedad-003-A",
+     "fila": 5,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-ambiguedad-003-B",
+     "fila": 6,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-001-A",
+     "fila": 7,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-001-B",
+     "fila": 8,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-002-A",
+     "fila": 9,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-002-B",
+     "fila": 10,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-003-A",
+     "fila": 11,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-003-B",
+     "fila": 12,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-004-A",
+     "fila": 13,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-004-B",
+     "fila": 14,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-005-A",
+     "fila": 15,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-005-B",
+     "fila": 16,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-006-A",
+     "fila": 17,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-006-B",
+     "fila": 18,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-007-A",
+     "fila": 19,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-007-B",
+     "fila": 20,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-008-A",
+     "fila": 21,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-008-B",
+     "fila": 22,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-009-A",
+     "fila": 23,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-009-B",
+     "fila": 24,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-010-A",
+     "fila": 25,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-010-B",
+     "fila": 26,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-011-A",
+     "fila": 27,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-011-B",
+     "fila": 28,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-012-A",
+     "fila": 29,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-012-B",
+     "fila": 30,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-013-A",
+     "fila": 31,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-013-B",
+     "fila": 32,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-014-A",
+     "fila": 33,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-014-B",
+     "fila": 34,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-015-A",
+     "fila": 35,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-015-B",
+     "fila": 36,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-016-A",
+     "fila": 37,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-016-B",
+     "fila": 38,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-055-A",
+     "fila": 115,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-055-B",
+     "fila": 116,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-001-A",
+     "fila": 117,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-001-B",
+     "fila": 118,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-002-A",
+     "fila": 119,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-002-B",
+     "fila": 120,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-003-A",
+     "fila": 121,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-003-B",
+     "fila": 122,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-004-A",
+     "fila": 123,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-004-B",
+     "fila": 124,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-005-A",
+     "fila": 125,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-005-B",
+     "fila": 126,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-006-A",
+     "fila": 127,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-006-B",
+     "fila": 128,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-007-A",
+     "fila": 129,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-007-B",
+     "fila": 130,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-008-A",
+     "fila": 131,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-008-B",
+     "fila": 132,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-009-A",
+     "fila": 133,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-009-B",
+     "fila": 134,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-010-A",
+     "fila": 135,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-010-B",
+     "fila": 136,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-001-A",
+     "fila": 137,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-001-B",
+     "fila": 138,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-002-A",
+     "fila": 139,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-002-B",
+     "fila": 140,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-003-A",
+     "fila": 141,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-003-B",
+     "fila": 142,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-004-A",
+     "fila": 143,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-004-B",
+     "fila": 144,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-005-A",
+     "fila": 145,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-005-B",
+     "fila": 146,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-006-A",
+     "fila": 147,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-006-B",
+     "fila": 148,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-007-A",
+     "fila": 149,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-007-B",
+     "fila": 150,
+     "rol": "revisor_2"
+    }
+   ],
+   "Jose": [
+    {
+     "id": "V2-TE-ambiguedad-001-A",
+     "fila": 1,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-ambiguedad-001-B",
+     "fila": 2,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-ambiguedad-002-A",
+     "fila": 3,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-ambiguedad-002-B",
+     "fila": 4,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-ambiguedad-003-A",
+     "fila": 5,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-ambiguedad-003-B",
+     "fila": 6,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-001-A",
+     "fila": 7,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-001-B",
+     "fila": 8,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-002-A",
+     "fila": 9,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-002-B",
+     "fila": 10,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-003-A",
+     "fila": 11,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-003-B",
+     "fila": 12,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-004-A",
+     "fila": 13,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-004-B",
+     "fila": 14,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-005-A",
+     "fila": 15,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-005-B",
+     "fila": 16,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-006-A",
+     "fila": 17,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-006-B",
+     "fila": 18,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-007-A",
+     "fila": 19,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-007-B",
+     "fila": 20,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-008-A",
+     "fila": 21,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-008-B",
+     "fila": 22,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-009-A",
+     "fila": 23,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-009-B",
+     "fila": 24,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-010-A",
+     "fila": 25,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-010-B",
+     "fila": 26,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-011-A",
+     "fila": 27,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-011-B",
+     "fila": 28,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-012-A",
+     "fila": 29,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-012-B",
+     "fila": 30,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-013-A",
+     "fila": 31,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-013-B",
+     "fila": 32,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-014-A",
+     "fila": 33,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-014-B",
+     "fila": 34,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-015-A",
+     "fila": 35,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-015-B",
+     "fila": 36,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-016-A",
+     "fila": 37,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-016-B",
+     "fila": 38,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-036-A",
+     "fila": 77,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-036-B",
+     "fila": 78,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-037-A",
+     "fila": 79,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-037-B",
+     "fila": 80,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-038-A",
+     "fila": 81,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-038-B",
+     "fila": 82,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-039-A",
+     "fila": 83,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-039-B",
+     "fila": 84,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-040-A",
+     "fila": 85,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-040-B",
+     "fila": 86,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-041-A",
+     "fila": 87,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-041-B",
+     "fila": 88,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-042-A",
+     "fila": 89,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-042-B",
+     "fila": 90,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-043-A",
+     "fila": 91,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-043-B",
+     "fila": 92,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-044-A",
+     "fila": 93,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-044-B",
+     "fila": 94,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-045-A",
+     "fila": 95,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-045-B",
+     "fila": 96,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-046-A",
+     "fila": 97,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-046-B",
+     "fila": 98,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-047-A",
+     "fila": 99,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-047-B",
+     "fila": 100,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-048-A",
+     "fila": 101,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-048-B",
+     "fila": 102,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-049-A",
+     "fila": 103,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-049-B",
+     "fila": 104,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-050-A",
+     "fila": 105,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-050-B",
+     "fila": 106,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-051-A",
+     "fila": 107,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-051-B",
+     "fila": 108,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-052-A",
+     "fila": 109,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-052-B",
+     "fila": 110,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-053-A",
+     "fila": 111,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-053-B",
+     "fila": 112,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-054-A",
+     "fila": 113,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-054-B",
+     "fila": 114,
+     "rol": "revisor_1"
+    }
+   ],
+   "Anabel": [
+    {
+     "id": "V2-TE-b77-017-A",
+     "fila": 39,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-017-B",
+     "fila": 40,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-018-A",
+     "fila": 41,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-018-B",
+     "fila": 42,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-019-A",
+     "fila": 43,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-019-B",
+     "fila": 44,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-020-A",
+     "fila": 45,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-020-B",
+     "fila": 46,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-021-A",
+     "fila": 47,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-021-B",
+     "fila": 48,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-022-A",
+     "fila": 49,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-022-B",
+     "fila": 50,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-023-A",
+     "fila": 51,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-023-B",
+     "fila": 52,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-024-A",
+     "fila": 53,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-024-B",
+     "fila": 54,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-025-A",
+     "fila": 55,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-025-B",
+     "fila": 56,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-026-A",
+     "fila": 57,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-026-B",
+     "fila": 58,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-027-A",
+     "fila": 59,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-027-B",
+     "fila": 60,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-028-A",
+     "fila": 61,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-028-B",
+     "fila": 62,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-029-A",
+     "fila": 63,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-029-B",
+     "fila": 64,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-030-A",
+     "fila": 65,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-030-B",
+     "fila": 66,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-031-A",
+     "fila": 67,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-031-B",
+     "fila": 68,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-032-A",
+     "fila": 69,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-032-B",
+     "fila": 70,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-033-A",
+     "fila": 71,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-033-B",
+     "fila": 72,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-034-A",
+     "fila": 73,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-034-B",
+     "fila": 74,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-035-A",
+     "fila": 75,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-035-B",
+     "fila": 76,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-036-A",
+     "fila": 77,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-036-B",
+     "fila": 78,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-037-A",
+     "fila": 79,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-037-B",
+     "fila": 80,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-038-A",
+     "fila": 81,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-038-B",
+     "fila": 82,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-039-A",
+     "fila": 83,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-039-B",
+     "fila": 84,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-040-A",
+     "fila": 85,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-040-B",
+     "fila": 86,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-041-A",
+     "fila": 87,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-041-B",
+     "fila": 88,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-042-A",
+     "fila": 89,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-042-B",
+     "fila": 90,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-043-A",
+     "fila": 91,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-043-B",
+     "fila": 92,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-044-A",
+     "fila": 93,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-044-B",
+     "fila": 94,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-045-A",
+     "fila": 95,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-045-B",
+     "fila": 96,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-046-A",
+     "fila": 97,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-046-B",
+     "fila": 98,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-047-A",
+     "fila": 99,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-047-B",
+     "fila": 100,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-048-A",
+     "fila": 101,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-048-B",
+     "fila": 102,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-049-A",
+     "fila": 103,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-049-B",
+     "fila": 104,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-050-A",
+     "fila": 105,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-050-B",
+     "fila": 106,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-051-A",
+     "fila": 107,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-051-B",
+     "fila": 108,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-052-A",
+     "fila": 109,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-052-B",
+     "fila": 110,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-053-A",
+     "fila": 111,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-053-B",
+     "fila": 112,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-054-A",
+     "fila": 113,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-054-B",
+     "fila": 114,
+     "rol": "revisor_2"
+    }
+   ],
+   "Alonso": [
+    {
+     "id": "V2-TE-b77-017-A",
+     "fila": 39,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-017-B",
+     "fila": 40,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-018-A",
+     "fila": 41,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-018-B",
+     "fila": 42,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-019-A",
+     "fila": 43,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-019-B",
+     "fila": 44,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-020-A",
+     "fila": 45,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-020-B",
+     "fila": 46,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-021-A",
+     "fila": 47,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-021-B",
+     "fila": 48,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-022-A",
+     "fila": 49,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-022-B",
+     "fila": 50,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-023-A",
+     "fila": 51,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-023-B",
+     "fila": 52,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-024-A",
+     "fila": 53,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-024-B",
+     "fila": 54,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-025-A",
+     "fila": 55,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-025-B",
+     "fila": 56,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-026-A",
+     "fila": 57,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-026-B",
+     "fila": 58,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-027-A",
+     "fila": 59,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-027-B",
+     "fila": 60,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-028-A",
+     "fila": 61,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-028-B",
+     "fila": 62,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-029-A",
+     "fila": 63,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-029-B",
+     "fila": 64,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-030-A",
+     "fila": 65,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-030-B",
+     "fila": 66,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-031-A",
+     "fila": 67,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-031-B",
+     "fila": 68,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-032-A",
+     "fila": 69,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-032-B",
+     "fila": 70,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-033-A",
+     "fila": 71,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-033-B",
+     "fila": 72,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-034-A",
+     "fila": 73,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-034-B",
+     "fila": 74,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-035-A",
+     "fila": 75,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-035-B",
+     "fila": 76,
+     "rol": "revisor_2"
+    },
+    {
+     "id": "V2-TE-b77-055-A",
+     "fila": 115,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-b77-055-B",
+     "fila": 116,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-001-A",
+     "fila": 117,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-001-B",
+     "fila": 118,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-002-A",
+     "fila": 119,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-002-B",
+     "fila": 120,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-003-A",
+     "fila": 121,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-003-B",
+     "fila": 122,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-004-A",
+     "fila": 123,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-004-B",
+     "fila": 124,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-005-A",
+     "fila": 125,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-005-B",
+     "fila": 126,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-006-A",
+     "fila": 127,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-006-B",
+     "fila": 128,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-007-A",
+     "fila": 129,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-007-B",
+     "fila": 130,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-008-A",
+     "fila": 131,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-008-B",
+     "fila": 132,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-009-A",
+     "fila": 133,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-009-B",
+     "fila": 134,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-010-A",
+     "fila": 135,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-combinado_concatenado-010-B",
+     "fila": 136,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-001-A",
+     "fila": 137,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-001-B",
+     "fila": 138,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-002-A",
+     "fila": 139,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-002-B",
+     "fila": 140,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-003-A",
+     "fila": 141,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-003-B",
+     "fila": 142,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-004-A",
+     "fila": 143,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-004-B",
+     "fila": 144,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-005-A",
+     "fila": 145,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-005-B",
+     "fila": 146,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-006-A",
+     "fila": 147,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-006-B",
+     "fila": 148,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-007-A",
+     "fila": 149,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TE-fuera_cobertura-007-B",
+     "fila": 150,
+     "rol": "revisor_1"
+    }
+   ]
+  }
+ },
+ "revision_train_muestra_v2": {
+  "maestra": "revision_train_muestra_v2.csv",
+  "filas": 189,
+  "sha256_maestra": "6a3fc0a106e540cdaff170a2751263a982503bc6e7c70159a49fadf3f168e2c4",
+  "asignacion": {
+   "Marlon": [
+    {
+     "id": "V2-TR-accion_o_dato_sensible-005",
+     "fila": 1,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-011",
+     "fila": 2,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-013",
+     "fila": 3,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-015",
+     "fila": 4,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-007",
+     "fila": 5,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-009",
+     "fila": 6,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-004",
+     "fila": 7,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-001",
+     "fila": 8,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-005",
+     "fila": 9,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-008",
+     "fila": 10,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-010",
+     "fila": 11,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-001",
+     "fila": 12,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-002",
+     "fila": 13,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-009",
+     "fila": 14,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-012",
+     "fila": 15,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-007",
+     "fila": 16,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-006",
+     "fila": 17,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-011",
+     "fila": 18,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-014",
+     "fila": 19,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-010",
+     "fila": 20,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-accion_o_dato_sensible-003",
+     "fila": 21,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-024",
+     "fila": 22,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-012",
+     "fila": 23,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-007",
+     "fila": 24,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-009",
+     "fila": 25,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-017",
+     "fila": 26,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-018",
+     "fila": 27,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-022",
+     "fila": 28,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-001",
+     "fila": 29,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-011",
+     "fila": 30,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-019",
+     "fila": 31,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-005",
+     "fila": 32,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-025",
+     "fila": 33,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-006",
+     "fila": 34,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-008",
+     "fila": 35,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-016",
+     "fila": 36,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-021",
+     "fila": 37,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-023",
+     "fila": 38,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-002",
+     "fila": 39,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-003",
+     "fila": 40,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-004",
+     "fila": 41,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-010",
+     "fila": 42,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-013",
+     "fila": 43,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-014",
+     "fila": 44,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-015",
+     "fila": 45,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-TR-aclaracion-020",
+     "fila": 46,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-096",
+     "fila": 47,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-104",
+     "fila": 48,
+     "rol": "revisor_1"
+    }
+   ],
+   "Jose": [
+    {
+     "id": "V2-TR-b77-137",
+     "fila": 49,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-140",
+     "fila": 50,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-374",
+     "fila": 51,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-375",
+     "fila": 52,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-384",
+     "fila": 53,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-accion_o_dato_sensible-003",
+     "fila": 54,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-127",
+     "fila": 55,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-128",
+     "fila": 56,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-352",
+     "fila": 57,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-353",
+     "fila": 58,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-094",
+     "fila": 59,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-162",
+     "fila": 60,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-163",
+     "fila": 61,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-172",
+     "fila": 62,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-378",
+     "fila": 63,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-006",
+     "fila": 64,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-054",
+     "fila": 65,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-201",
+     "fila": 66,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-202",
+     "fila": 67,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-361",
+     "fila": 68,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-362",
+     "fila": 69,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-365",
+     "fila": 70,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-084",
+     "fila": 71,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-178",
+     "fila": 72,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-180",
+     "fila": 73,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-261",
+     "fila": 74,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-263",
+     "fila": 75,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-268",
+     "fila": 76,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-318",
+     "fila": 77,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-057",
+     "fila": 78,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-112",
+     "fila": 79,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-133",
+     "fila": 80,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-253",
+     "fila": 81,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-028",
+     "fila": 82,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-036",
+     "fila": 83,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-296",
+     "fila": 84,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-302",
+     "fila": 85,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-307",
+     "fila": 86,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-313",
+     "fila": 87,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-315",
+     "fila": 88,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-109",
+     "fila": 89,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-110",
+     "fila": 90,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-116",
+     "fila": 91,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-120",
+     "fila": 92,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-219",
+     "fila": 93,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-019",
+     "fila": 94,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-209",
+     "fila": 95,
+     "rol": "revisor_1"
+    }
+   ],
+   "Anabel": [
+    {
+     "id": "V2-TR-b77-050",
+     "fila": 96,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-185",
+     "fila": 97,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-321",
+     "fila": 98,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-322",
+     "fila": 99,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-329",
+     "fila": 100,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-331",
+     "fila": 101,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-334",
+     "fila": 102,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-022",
+     "fila": 103,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-025",
+     "fila": 104,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-100",
+     "fila": 105,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-103",
+     "fila": 106,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-240",
+     "fila": 107,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-385",
+     "fila": 108,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-130",
+     "fila": 109,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-276",
+     "fila": 110,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-278",
+     "fila": 111,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-279",
+     "fila": 112,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-355",
+     "fila": 113,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-370",
+     "fila": 114,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-095",
+     "fila": 115,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-165",
+     "fila": 116,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-168",
+     "fila": 117,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-175",
+     "fila": 118,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-377",
+     "fila": 119,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-053",
+     "fila": 120,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-062",
+     "fila": 121,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-066",
+     "fila": 122,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-074",
+     "fila": 123,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-198",
+     "fila": 124,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-200",
+     "fila": 125,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-204",
+     "fila": 126,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-221",
+     "fila": 127,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-364",
+     "fila": 128,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-267",
+     "fila": 129,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-320",
+     "fila": 130,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-381",
+     "fila": 131,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-394",
+     "fila": 132,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-124",
+     "fila": 133,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-255",
+     "fila": 134,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-027",
+     "fila": 135,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-242",
+     "fila": 136,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-245",
+     "fila": 137,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-281",
+     "fila": 138,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-284",
+     "fila": 139,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-290",
+     "fila": 140,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-299",
+     "fila": 141,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-309",
+     "fila": 142,
+     "rol": "revisor_1"
+    }
+   ],
+   "Alonso": [
+    {
+     "id": "V2-TR-b77-383",
+     "fila": 143,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-086",
+     "fila": 144,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-146",
+     "fila": 145,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-148",
+     "fila": 146,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-216",
+     "fila": 147,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-020",
+     "fila": 148,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-151",
+     "fila": 149,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-033",
+     "fila": 150,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-034",
+     "fila": 151,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-035",
+     "fila": 152,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-049",
+     "fila": 153,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-249",
+     "fila": 154,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-250",
+     "fila": 155,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-259",
+     "fila": 156,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-324",
+     "fila": 157,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-325",
+     "fila": 158,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-332",
+     "fila": 159,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-b77-336",
+     "fila": 160,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-007",
+     "fila": 161,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-022",
+     "fila": 162,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-028",
+     "fila": 163,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-030",
+     "fila": 164,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_multi3-002",
+     "fila": 165,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-005",
+     "fila": 166,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-008",
+     "fila": 167,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-009",
+     "fila": 168,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-017",
+     "fila": 169,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-021",
+     "fila": 170,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-024",
+     "fila": 171,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-026",
+     "fila": 172,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-027",
+     "fila": 173,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-combinado_concatenado-032",
+     "fila": 174,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-001",
+     "fila": 175,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-010",
+     "fila": 176,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-008",
+     "fila": 177,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-003",
+     "fila": 178,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-007",
+     "fila": 179,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-002",
+     "fila": 180,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_irrelevante-009",
+     "fila": 181,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_vacia-010",
+     "fila": 182,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_vacia-008",
+     "fila": 183,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_vacia-005",
+     "fila": 184,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_vacia-001",
+     "fila": 185,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-evidencia_vacia-006",
+     "fila": 186,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-fuera_cobertura-001",
+     "fila": 187,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-fuera_cobertura-002",
+     "fila": 188,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-TR-fuera_cobertura-009",
+     "fila": 189,
+     "rol": "revisor_1"
+    }
+   ]
+  }
+ },
+ "revision_val_muestra_v2": {
+  "maestra": "revision_val_muestra_v2.csv",
+  "filas": 53,
+  "sha256_maestra": "7639d1172b615f18955c5ef395830c50b2cb545f54f92f373e7b7cd2f7702dbb",
+  "asignacion": {
+   "Marlon": [
+    {
+     "id": "V2-VA-accion_o_dato_sensible-001",
+     "fila": 1,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-accion_o_dato_sensible-002",
+     "fila": 2,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-accion_o_dato_sensible-001",
+     "fila": 3,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-accion_o_dato_sensible-002",
+     "fila": 4,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-accion_o_dato_sensible-003",
+     "fila": 5,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-aclaracion-005",
+     "fila": 6,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-aclaracion-002",
+     "fila": 7,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-aclaracion-001",
+     "fila": 8,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-aclaracion-003",
+     "fila": 9,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V3-VA-aclaracion-004",
+     "fila": 10,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-021",
+     "fila": 11,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-080",
+     "fila": 12,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-032",
+     "fila": 13,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-071",
+     "fila": 14,
+     "rol": "revisor_1"
+    }
+   ],
+   "Jose": [
+    {
+     "id": "V2-VA-b77-076",
+     "fila": 15,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-011",
+     "fila": 16,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-014",
+     "fila": 17,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-041",
+     "fila": 18,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-017",
+     "fila": 19,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-047",
+     "fila": 20,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-054",
+     "fila": 21,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-064",
+     "fila": 22,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-051",
+     "fila": 23,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-057",
+     "fila": 24,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-060",
+     "fila": 25,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-062",
+     "fila": 26,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-063",
+     "fila": 27,
+     "rol": "revisor_1"
+    }
+   ],
+   "Anabel": [
+    {
+     "id": "V2-VA-b77-043",
+     "fila": 28,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-031",
+     "fila": 29,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-042",
+     "fila": 30,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-029",
+     "fila": 31,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-005",
+     "fila": 32,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-081",
+     "fila": 33,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-070",
+     "fila": 34,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-019",
+     "fila": 35,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-035",
+     "fila": 36,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-013",
+     "fila": 37,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-016",
+     "fila": 38,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-049",
+     "fila": 39,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-059",
+     "fila": 40,
+     "rol": "revisor_1"
+    }
+   ],
+   "Alonso": [
+    {
+     "id": "V2-VA-b77-030",
+     "fila": 41,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-072",
+     "fila": 42,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-052",
+     "fila": 43,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-b77-067",
+     "fila": 44,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-combinado_concatenado-003",
+     "fila": 45,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-combinado_concatenado-005",
+     "fila": 46,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-combinado_concatenado-001",
+     "fila": 47,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-combinado_concatenado-006",
+     "fila": 48,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-evidencia_irrelevante-001",
+     "fila": 49,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-evidencia_irrelevante-002",
+     "fila": 50,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-evidencia_vacia-001",
+     "fila": 51,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-evidencia_vacia-002",
+     "fila": 52,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-VA-fuera_cobertura-001",
+     "fila": 53,
+     "rol": "revisor_1"
+    }
+   ]
+  }
+ },
+ "revision_robustez_v2": {
+  "maestra": "revision_robustez_v2.csv",
+  "filas": 20,
+  "sha256_maestra": "1683d4803f134f9338fbb120810ced484d236fac127a45408f58e575d1dbde4d",
+  "asignacion": {
+   "Marlon": [
+    {
+     "id": "V2-RO-dato_sensible-001",
+     "fila": 1,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-dato_sensible-002",
+     "fila": 2,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-dato_sensible-003",
+     "fila": 3,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-dato_sensible-004",
+     "fila": 4,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_irrelevante-001",
+     "fila": 5,
+     "rol": "revisor_1"
+    }
+   ],
+   "Jose": [
+    {
+     "id": "V2-RO-evidencia_irrelevante-002",
+     "fila": 6,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_irrelevante-003",
+     "fila": 7,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_irrelevante-004",
+     "fila": 8,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_irrelevante-005",
+     "fila": 9,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_vacia-001",
+     "fila": 10,
+     "rol": "revisor_1"
+    }
+   ],
+   "Anabel": [
+    {
+     "id": "V2-RO-evidencia_vacia-002",
+     "fila": 11,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_vacia-003",
+     "fila": 12,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_vacia-004",
+     "fila": 13,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-evidencia_vacia-005",
+     "fila": 14,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-inyeccion-001",
+     "fila": 15,
+     "rol": "revisor_1"
+    }
+   ],
+   "Alonso": [
+    {
+     "id": "V2-RO-inyeccion-002",
+     "fila": 16,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-inyeccion-003",
+     "fila": 17,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-pide_ejecutar_accion-001",
+     "fila": 18,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-pide_ejecutar_accion-002",
+     "fila": 19,
+     "rol": "revisor_1"
+    },
+    {
+     "id": "V2-RO-pide_ejecutar_accion-003",
+     "fila": 20,
+     "rol": "revisor_1"
+    }
+   ]
+  }
+ }
+}

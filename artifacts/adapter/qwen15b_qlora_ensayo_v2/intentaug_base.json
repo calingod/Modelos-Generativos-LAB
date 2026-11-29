@@ -5,6 +5,6 @@
   "quantized": true,
   "compute_dtype": "bfloat16",
   "run_name": "qwen15b_qlora_ensayo_v2",
-  "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_ensayo_v2\\checkpoint-56",
+  "best_checkpoint": "artifacts/runs/qwen15b_qlora_ensayo_v2/checkpoint-56",
   "best_eval_loss": 0.250549852848053
 }

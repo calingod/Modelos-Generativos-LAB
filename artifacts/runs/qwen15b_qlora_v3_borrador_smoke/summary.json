@@ -10,7 +10,7 @@
     "eval_steps_per_second": 1.939,
     "epoch": 1.25
   },
-  "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_v3_borrador_smoke\\checkpoint-5",
+  "best_checkpoint": "artifacts/runs/qwen15b_qlora_v3_borrador_smoke/checkpoint-5",
   "best_eval_loss": 0.7741761207580566,
   "peak_mem_mb": 4393.5,
   "trainable_params": 18464768,

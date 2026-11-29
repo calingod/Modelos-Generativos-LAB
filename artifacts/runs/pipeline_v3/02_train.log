@@ -1,4 +1,4 @@
-$ C:\Users\Marlon\Downloads\intentaug\.venv\Scripts\python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml
+$ .venv/Scripts/python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml
 PYTORCH_CUDA_ALLOC_CONF=per_process_memory_fraction:0.85,garbage_collection_threshold:0.7,max_split_size_mb:128
 
 W1128 23:48:29.817000 12400 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
@@ -28,12 +28,12 @@ Base: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 Máscara OK: {"ejemplos": [{"id": "V2-TR-accion_o_dato_sensible-001", "tokens": 774, "objetivo": 96, "padding_enmascarado": true, "termina_en": "].<|im_end|>"}, {"id": "V2-TR-accion_o_dato_sensible-002", "tokens": 778, "objetivo": 109, "padding_enmascarado": true, "termina_en": "].<|im_end|>"}]}
 W1128 23:48:41.005000 12400 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
 Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:29,  2.25it/s]Loading weights:   1%|          | 4/338 [00:00<00:39,  8.52it/s]Loading weights:   5%|▍         | 16/338 [00:00<00:09, 35.61it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:05, 55.27it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:04, 70.62it/s]Loading weights:  15%|█▌        | 52/338 [00:01<00:03, 82.95it/s]Loading weights:  19%|█▉        | 64/338 [00:01<00:03, 90.55it/s]Loading weights:  22%|██▏       | 76/338 [00:01<00:02, 96.87it/s]Loading weights:  26%|██▌       | 88/338 [00:01<00:02, 101.55it/s]Loading weights:  30%|██▉       | 100/338 [00:01<00:02, 102.67it/s]Loading weights:  33%|███▎      | 112/338 [00:01<00:02, 106.70it/s]Loading weights:  37%|███▋      | 124/338 [00:01<00:01, 109.72it/s]Loading weights:  40%|████      | 136/338 [00:01<00:01, 109.97it/s]Loading weights:  44%|████▍     | 148/338 [00:01<00:01, 109.25it/s]Loading weights:  47%|████▋     | 160/338 [00:01<00:01, 111.50it/s]Loading weights:  51%|█████     | 172/338 [00:02<00:01, 113.93it/s]Loading weights:  54%|█████▍    | 184/338 [00:02<00:01, 115.39it/s]Loading weights:  58%|█████▊    | 196/338 [00:02<00:01, 116.48it/s]Loading weights:  62%|██████▏   | 208/338 [00:02<00:01, 115.47it/s]Loading weights:  65%|██████▌   | 220/338 [00:02<00:01, 113.52it/s]Loading weights:  69%|██████▊   | 232/338 [00:02<00:00, 115.38it/s]Loading weights:  72%|███████▏  | 245/338 [00:02<00:00, 111.74it/s]Loading weights:  76%|███████▌  | 257/338 [00:02<00:00, 113.67it/s]Loading weights:  80%|███████▉  | 269/338 [00:02<00:00, 115.01it/s]Loading weights:  83%|████████▎ | 281/338 [00:03<00:00, 114.71it/s]Loading weights:  87%|████████▋ | 293/338 [00:03<00:00, 114.93it/s]Loading weights:  90%|█████████ | 305/338 [00:03<00:00, 115.09it/s]Loading weights:  94%|█████████▍| 317/338 [00:03<00:00, 111.53it/s]Loading weights:  97%|█████████▋| 329/338 [00:03<00:00, 110.26it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 97.49it/s] 
-C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\peft\utils\other.py:215: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v1.2. Use `activation_checkpointing_kwargs` instead.
+.venv/Lib/site-packages/peft/utils/other.py:215: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v1.2. Use `activation_checkpointing_kwargs` instead.
   warnings.warn(
 Parámetros entrenables: 18,464,768 de 907,081,216 (2.036 %)
-C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\transformers\training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+.venv/Lib/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
   warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
-C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\transformers\training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+.venv/Lib/site-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
   warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
 [transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 151643}.
   0%|          | 0/381 [00:00<?, ?it/s]  0%|          | 1/381 [00:07<48:46,  7.70s/it]                                               {'loss': '0.9873', 'grad_norm': '1.259', 'learning_rate': '0', 'epoch': '0.007921'}
@@ -745,7 +745,7 @@ C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\transformers\trainin
   "eval_steps_per_second": 2.336,
   "epoch": 3.0
  },
- "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_v3_borrador\\checkpoint-254",
+ "best_checkpoint": "artifacts/runs/qwen15b_qlora_v3_borrador/checkpoint-254",
  "best_eval_loss": 0.36709919571876526,
  "peak_mem_mb": 4651.4,
  "trainable_params": 18464768,

@@ -17,7 +17,7 @@ Qwen/Qwen2.5-1.5B-Instruct (revisión `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`
 - GPU RTX 4060 Laptop, 8 GB VRAM, capacidad 8.9 (BF16 sí).
 - torch 2.11.0+cu128, transformers 5.24.1, peft 0.22.0, bitsandbytes 0.50.2, trl 1.19.0,
   datasets 5.2.0, chromadb 1.5.9, gradio 6.32.0.
-- En caché HF (`C:\Users\Marlon\.cache\huggingface\hub`): Qwen 1.5B (revisión fijada),
+- En caché HF (`%USERPROFILE%\.cache\huggingface\hub`): Qwen 1.5B (revisión fijada),
   multilingual-e5-small, dataset c2d-usp/banking77-es-la.
 - Avisos ignorables en Windows: "triton not found", "Redirects are currently not supported".
 

@@ -4,8 +4,8 @@
   "01_smoke": {
    "estado": "ok",
    "inicio": "2026-11-28T23:46:26",
-   "comando": "C:\\Users\\Marlon\\Downloads\\intentaug\\.venv\\Scripts\\python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml --smoke",
-   "log": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\pipeline_v3\\01_smoke.log",
+   "comando": ".venv/Scripts/python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml --smoke",
+   "log": "artifacts/runs/pipeline_v3/01_smoke.log",
    "codigo": 0,
    "fin": "2026-11-28T23:48:19",
    "segundos": 113.7
@@ -28,8 +28,8 @@
   "02_train": {
    "estado": "ok",
    "inicio": "2026-11-28T23:48:19",
-   "comando": "C:\\Users\\Marlon\\Downloads\\intentaug\\.venv\\Scripts\\python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml",
-   "log": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\pipeline_v3\\02_train.log",
+   "comando": ".venv/Scripts/python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml",
+   "log": "artifacts/runs/pipeline_v3/02_train.log",
    "codigo": 0,
    "fin": "2026-11-29T00:35:52",
    "segundos": 2853.0
@@ -61,8 +61,8 @@
   "04_val_retrieved": {
    "estado": "ok",
    "inicio": "2026-11-29T00:35:53",
-   "comando": "C:\\Users\\Marlon\\Downloads\\intentaug\\.venv\\Scripts\\python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence retrieved --mode dense --k 6 --name v3b_val_retrieved",
-   "log": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\pipeline_v3\\04_val_retrieved.log",
+   "comando": ".venv/Scripts/python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence retrieved --mode dense --k 6 --name v3b_val_retrieved",
+   "log": "artifacts/runs/pipeline_v3/04_val_retrieved.log",
    "codigo": 0,
    "fin": "2026-11-29T01:59:36",
    "segundos": 5023.8
@@ -70,8 +70,8 @@
   "05_robustez": {
    "estado": "ok",
    "inicio": "2026-11-29T01:59:36",
-   "comando": "C:\\Users\\Marlon\\Downloads\\intentaug\\.venv\\Scripts\\python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split robustez --evidence gold --name v3b_robustez",
-   "log": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\pipeline_v3\\05_robustez.log",
+   "comando": ".venv/Scripts/python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split robustez --evidence gold --name v3b_robustez",
+   "log": "artifacts/runs/pipeline_v3/05_robustez.log",
    "codigo": 0,
    "fin": "2026-11-29T02:11:52",
    "segundos": 736.0
@@ -79,8 +79,8 @@
   "06_val_gold_B": {
    "estado": "ok",
    "inicio": "2026-11-29T02:11:52",
-   "comando": "C:\\Users\\Marlon\\Downloads\\intentaug\\.venv\\Scripts\\python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence gold --conditions B --name v3b_val_gold",
-   "log": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\pipeline_v3\\06_val_gold_B.log",
+   "comando": ".venv/Scripts/python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence gold --conditions B --name v3b_val_gold",
+   "log": "artifacts/runs/pipeline_v3/06_val_gold_B.log",
    "codigo": 0,
    "fin": "2026-11-29T03:06:31",
    "segundos": 3279.2

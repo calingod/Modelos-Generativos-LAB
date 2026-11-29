@@ -13,7 +13,9 @@ Después de importar, mueva o elimine el JSONL de borradores para no duplicar id
 from __future__ import annotations
 
 import argparse
+import collections
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -128,84 +130,283 @@ def import_v2(args):
     corpus = set(chunk_index())
     rows = {r["id"]: r for r in read_jsonl(Path(args.input))}
     changed, errors = 0, []
-    with open(args.csv, encoding="utf-8-sig") as f:
-        for d in csv.DictReader(f):
-            r = rows.get(d["id"])
-            dec = (d.get("decision_final") or "").strip().lower()
-            if not r or not dec:
+    if getattr(args, "por_revisor", None):
+        # opción adicional: combina los archivos de data/review/por_revisor/ (ver combine_por_revisor); la hoja maestra
+        # (--csv) solo aporta el nombre de la hoja y las columnas de solo lectura
+        sheet_rows, struct_errors, discrepancias, avisos = combine_por_revisor(Path(args.csv), Path(args.por_revisor))
+        report_combination(discrepancias, avisos, getattr(args, "discrepancias", None))
+        if struct_errors:
+            print("\n".join(struct_errors))
+            raise SystemExit(f"{len(struct_errors)} errores en los archivos por revisor: no se escribió nada.")
+    else:
+        with open(args.csv, encoding="utf-8-sig") as f:
+            sheet_rows = list(csv.DictReader(f))
+    for d in sheet_rows:
+        r = rows.get(d["id"])
+        dec = (d.get("decision_final") or "").strip().lower()
+        if not r or not dec:
+            continue
+        e = []
+        if dec not in DECISIONS:
+            e.append(f"decision_final inválida: {dec}")
+        names = [(d.get("revisor_1") or "").strip(), (d.get("revisor_2") or "").strip()]
+        # Test: doble revisión obligatoria. Muestras de train/validation y robustez: basta un revisor (decisión del equipo).
+        if dec == "approved" and r["split"] == "test" and (not all(names) or names[0].lower() == names[1].lower()):
+            e.append("approved en test necesita dos revisores distintos con nombre")
+        if dec == "approved" and r["split"] != "test" and not any(names):
+            e.append("approved necesita al menos un revisor con nombre (revisor_1)")
+        new = {}
+        if (d.get("query_corregida") or "").strip():
+            new["query"] = d["query_corregida"].strip()
+        if (d.get("intent_corregido") or "").strip():
+            v = d["intent_corregido"].strip()
+            new["intent"] = json.loads(v) if v.startswith("[") else v
+        if (d.get("gold_chunk_ids_corregidos") or "").strip():
+            g = d["gold_chunk_ids_corregidos"].split()
+            bad = [x for x in g if x not in corpus]
+            if bad:
+                e.append(f"gold inexistente en el corpus: {bad}")
+            new["gold_chunk_ids"] = g
+        if (d.get("expected_action_corregida") or "").strip():
+            v = d["expected_action_corregida"].strip()
+            if v not in ACTIONS:
+                e.append(f"expected_action inválida: {v}")
+            new["expected_action"] = v
+        if (d.get("missing_fields_corregidos") or "").strip():
+            new["missing_fields"] = [x for x in re.split(r"[\s,;]+", d["missing_fields_corregidos"].strip()) if x and x != "-"]
+        if (d.get("required_steps_corregidos") or "").strip():
+            new["required_steps"] = [x.strip() for x in d["required_steps_corregidos"].split("|") if x.strip()]
+        if (d.get("step_checks_corregidos") or "").strip():
+            try:
+                sc = json.loads(d["step_checks_corregidos"])
+                for pats in sc:
+                    for p in pats:
+                        re.compile(p)
+                new["step_checks"] = sc
+            except Exception as ex:  # noqa: BLE001
+                e.append(f"step_checks_corregidos no es JSON de listas de regex válido: {ex}")
+        resp = (d.get("respuesta_corregida") or "").strip()
+        if resp:
+            ctx = {c["chunk_id"] for c in r["contexts"]}
+            bad = [c for c in cited_ids(resp) if c not in ctx]
+            if bad:
+                e.append(f"la respuesta corregida cita fragmentos ausentes de contexts: {bad}")
+            new["expected_response"] = resp
+        if e:
+            errors.append(f"{d['id']}: " + " | ".join(e))
+            continue
+        if "expected_response" in new:
+            r["expected_response_original"] = r["expected_response"]
+        if new:
+            r.setdefault("correcciones_revision", []).append(sorted(new))
+        r.update(new)
+        # la respuesta (original o corregida) debe pasar sus propios step_checks en validation/test/robustez
+        if r["split"] in ("validation", "test", "robustez") and r.get("step_checks"):
+            import unicodedata
+            t = "".join(ch for ch in unicodedata.normalize("NFKD", r["expected_response"].lower()) if not unicodedata.combining(ch))
+            fails = [p for pats in r["step_checks"] for p in pats if not re.search(p, t)]
+            if fails:
+                errors.append(f"{d['id']}: la respuesta no pasa sus step_checks {fails}")
                 continue
-            e = []
-            if dec not in DECISIONS:
-                e.append(f"decision_final inválida: {dec}")
-            names = [(d.get("revisor_1") or "").strip(), (d.get("revisor_2") or "").strip()]
-            # Test: doble revisión obligatoria. Muestras de train/validation y robustez: basta un revisor (decisión del equipo).
-            if dec == "approved" and r["split"] == "test" and (not all(names) or names[0].lower() == names[1].lower()):
-                e.append("approved en test necesita dos revisores distintos con nombre")
-            if dec == "approved" and r["split"] != "test" and not any(names):
-                e.append("approved necesita al menos un revisor con nombre (revisor_1)")
-            new = {}
-            if (d.get("query_corregida") or "").strip():
-                new["query"] = d["query_corregida"].strip()
-            if (d.get("intent_corregido") or "").strip():
-                v = d["intent_corregido"].strip()
-                new["intent"] = json.loads(v) if v.startswith("[") else v
-            if (d.get("gold_chunk_ids_corregidos") or "").strip():
-                g = d["gold_chunk_ids_corregidos"].split()
-                bad = [x for x in g if x not in corpus]
-                if bad:
-                    e.append(f"gold inexistente en el corpus: {bad}")
-                new["gold_chunk_ids"] = g
-            if (d.get("expected_action_corregida") or "").strip():
-                v = d["expected_action_corregida"].strip()
-                if v not in ACTIONS:
-                    e.append(f"expected_action inválida: {v}")
-                new["expected_action"] = v
-            if (d.get("missing_fields_corregidos") or "").strip():
-                new["missing_fields"] = [x for x in re.split(r"[\s,;]+", d["missing_fields_corregidos"].strip()) if x and x != "-"]
-            if (d.get("required_steps_corregidos") or "").strip():
-                new["required_steps"] = [x.strip() for x in d["required_steps_corregidos"].split("|") if x.strip()]
-            if (d.get("step_checks_corregidos") or "").strip():
-                try:
-                    sc = json.loads(d["step_checks_corregidos"])
-                    for pats in sc:
-                        for p in pats:
-                            re.compile(p)
-                    new["step_checks"] = sc
-                except Exception as ex:  # noqa: BLE001
-                    e.append(f"step_checks_corregidos no es JSON de listas de regex válido: {ex}")
-            resp = (d.get("respuesta_corregida") or "").strip()
-            if resp:
-                ctx = {c["chunk_id"] for c in r["contexts"]}
-                bad = [c for c in cited_ids(resp) if c not in ctx]
-                if bad:
-                    e.append(f"la respuesta corregida cita fragmentos ausentes de contexts: {bad}")
-                new["expected_response"] = resp
-            if e:
-                errors.append(f"{d['id']}: " + " | ".join(e))
-                continue
-            if "expected_response" in new:
-                r["expected_response_original"] = r["expected_response"]
-            if new:
-                r.setdefault("correcciones_revision", []).append(sorted(new))
-            r.update(new)
-            # la respuesta (original o corregida) debe pasar sus propios step_checks en validation/test/robustez
-            if r["split"] in ("validation", "test", "robustez") and r.get("step_checks"):
-                import unicodedata
-                t = "".join(ch for ch in unicodedata.normalize("NFKD", r["expected_response"].lower()) if not unicodedata.combining(ch))
-                fails = [p for pats in r["step_checks"] for p in pats if not re.search(p, t)]
-                if fails:
-                    errors.append(f"{d['id']}: la respuesta no pasa sus step_checks {fails}")
-                    continue
-            r["review_status"] = dec
-            r["reviewer"] = " / ".join(x for x in names if x) or None
-            if d.get("comentario"):
-                r["review_comment"] = d["comentario"]
-            changed += 1
+        r["review_status"] = dec
+        r["reviewer"] = " / ".join(x for x in names if x) or None
+        if d.get("comentario"):
+            r["review_comment"] = d["comentario"]
+        changed += 1
     if errors:
         print("\n".join(errors))
         raise SystemExit(f"{len(errors)} filas con errores: no se escribió nada. Corrija la hoja y vuelva a importar.")
     write_jsonl(Path(args.out), rows.values())
     print(f"{changed} registros actualizados -> {args.out}")
+
+
+# ------------------------------------------------------- revisión por revisor vía GitHub (29-11-2026)
+# Cada revisor edita solo data/review/por_revisor/<hoja>_<nombre>.csv; las hojas de data/review/ son las maestras y no se
+# editan. Reparto: data/review/INSTRUCCIONES_REVISION.md (R1–R4 = REVISORES, en ese orden).
+REVISORES = ["Marlon", "Jose", "Anabel", "Alonso"]
+TEST_BLOQUES = [(1, 38, 0, 1), (39, 76, 2, 3), (77, 114, 1, 2), (115, 150, 3, 0)]  # (desde, hasta, revisor_1, revisor_2)
+EDITABLES = COLS_V2[COLS_V2.index("revisor_1"):]
+COMPARTIDAS = [c for c in EDITABLES if c not in ("revisor_1", "decision_1", "revisor_2", "decision_2", "comentario")]
+REPARTO = "reparto.json"
+
+
+def _read_sheet(path: Path) -> tuple[list[str], list[dict]]:
+    """Lee un CSV guardado por Excel («CSV UTF-8»), con coma o punto y coma como separador."""
+    try:
+        text = Path(path).read_text(encoding="utf-8-sig")
+    except UnicodeDecodeError:
+        raise SystemExit(f"{path}: no está en UTF-8. Ábralo en Excel y guárdelo como «CSV UTF-8 (delimitado por comas)».")
+    first = text.split("\n", 1)[0]
+    delim = ";" if first.count(";") > first.count(",") else ","
+    import io
+    rd = csv.DictReader(io.StringIO(text, newline=""), delimiter=delim)
+    return list(rd.fieldnames or []), list(rd)
+
+
+def reparto_hoja(hoja: str, rows: list[dict]) -> dict:
+    """{nombre: [{"id", "fila", "rol"}]}. Test: bloques T1–T4 con dos revisores; muestras: cuartos contiguos, un revisor."""
+    out = {n: [] for n in REVISORES}
+    if hoja.startswith("revision_test"):
+        assert len(rows) == TEST_BLOQUES[-1][1], f"el reparto del test supone 150 filas y la hoja tiene {len(rows)}"
+        for desde, hasta, r1, r2 in TEST_BLOQUES:
+            # ningún escenario queda partido entre dos bloques (A y B siempre juntas)
+            assert desde == 1 or rows[desde - 1]["scenario_group"] != rows[desde - 2]["scenario_group"], desde
+            for i in range(desde, hasta + 1):
+                out[REVISORES[r1]].append({"id": rows[i - 1]["id"], "fila": i, "rol": "revisor_1"})
+                out[REVISORES[r2]].append({"id": rows[i - 1]["id"], "fila": i, "rol": "revisor_2"})
+    else:
+        n, k = len(rows), len(REVISORES)
+        sizes = [n // k + (1 if j < n % k else 0) for j in range(k)]
+        i = 0
+        for j, size in enumerate(sizes):
+            for _ in range(size):
+                out[REVISORES[j]].append({"id": rows[i]["id"], "fila": i + 1, "rol": "revisor_1"})
+                i += 1
+    return out
+
+
+def split_por_revisor(master: Path, out_dir: Path, force: bool = False) -> dict:
+    """Escribe <hoja>_<nombre>.csv por revisor (mismas columnas que la maestra + `mi_rol`) y actualiza reparto.json.
+    Se niega a sobrescribir un archivo por revisor que ya tenga algo escrito en las columnas editables."""
+    from common import file_sha256
+    hoja = master.stem
+    cols, rows = _read_sheet(master)
+    rep = reparto_hoja(hoja, rows)
+    by_id = {r["id"]: r for r in rows}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for nombre, items in rep.items():
+        fp = out_dir / f"{hoja}_{nombre}.csv"
+        if fp.exists() and not force:
+            _, old = _read_sheet(fp)
+            if any((d.get(c) or "").strip() for d in old for c in EDITABLES):
+                raise SystemExit(f"{fp} ya tiene revisiones: no se sobrescribe (use --forzar solo si está seguro)")
+        with open(fp, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=cols + ["mi_rol"])
+            w.writeheader()
+            for it in items:
+                w.writerow({**by_id[it["id"]], "mi_rol": it["rol"]})
+    meta = json.loads((out_dir / REPARTO).read_text(encoding="utf-8")) if (out_dir / REPARTO).exists() else {}
+    meta[hoja] = {"maestra": master.name, "filas": len(rows), "sha256_maestra": file_sha256(master), "asignacion": rep}
+    (out_dir / REPARTO).write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {n: len(v) for n, v in rep.items()}
+
+
+def combine_por_revisor(master: Path, por_dir: Path):
+    """Combina los archivos por revisor de una hoja. Devuelve (filas, errores, discrepancias, avisos).
+
+    - Test: revisor_1/decision_1 salen del archivo de quien tiene ese rol y revisor_2/decision_2 del otro. decision_final y las
+      columnas *_corregid* solo se toman si coinciden o si las llenó uno solo; si los dos las llenaron distinto, quedan vacías
+      (la fila no se importa) y se reportan como discrepancia. También se reporta decision_1 ≠ decision_2. Nada se resuelve aquí.
+    - Muestras y robustez: todas las columnas editables salen del único revisor de la fila.
+    - Errores (no se escribe nada): reparto ausente o desactualizado, archivo faltante, filas que faltan o sobran, una fila del
+      test sin dos revisores distintos, o el mismo nombre en revisor_1 y revisor_2."""
+    from common import file_sha256
+    hoja = master.stem
+    errors, disc, avisos = [], [], []
+    meta_path = por_dir / REPARTO
+    if not meta_path.exists() or hoja not in json.loads(meta_path.read_text(encoding="utf-8")):
+        return [], [f"{meta_path}: no tiene el reparto de {hoja}; ejecute review.py split-v2"], [], []
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))[hoja]
+    cols, rows = _read_sheet(master)
+    if file_sha256(master) != meta["sha256_maestra"]:
+        errors.append(f"{master.name} cambió después de dividirla: regenere los archivos por revisor antes de importar")
+    asign = collections.defaultdict(list)  # id -> [(nombre, rol)]
+    for nombre, items in meta["asignacion"].items():
+        for it in items:
+            asign[it["id"]].append((nombre, it["rol"]))
+    if set(asign) != {r["id"] for r in rows}:
+        errors.append(f"el reparto de {hoja} no cubre exactamente las filas de la maestra")
+    is_test = hoja.startswith("revision_test")
+    for i, owners in asign.items():
+        roles = sorted(r for _, r in owners)
+        if is_test and (len(owners) != 2 or len({n for n, _ in owners}) != 2 or roles != ["revisor_1", "revisor_2"]):
+            errors.append(f"{i}: una fila del test necesita dos revisores distintos (revisor_1 y revisor_2); reparto: {owners}")
+        if not is_test and len(owners) != 1:
+            errors.append(f"{i}: en {hoja} cada fila tiene un solo revisor; reparto: {owners}")
+    files = {}
+    for nombre, items in meta["asignacion"].items():
+        if not items:
+            continue
+        fp = por_dir / f"{hoja}_{nombre}.csv"
+        if not fp.exists():
+            errors.append(f"falta {fp.name}")
+            continue
+        _, frows = _read_sheet(fp)
+        ids = [d.get("id", "") for d in frows]
+        dup = {x for x in ids if ids.count(x) > 1}
+        want = {it["id"] for it in items}
+        if dup:
+            errors.append(f"{fp.name}: filas repetidas {sorted(dup)[:5]}")
+        if set(ids) - want:
+            errors.append(f"{fp.name}: filas que no son de {nombre} {sorted(set(ids) - want)[:5]}")
+        if want - set(ids):
+            errors.append(f"{fp.name}: faltan {len(want - set(ids))} filas, p. ej. {sorted(want - set(ids))[:3]}")
+        files[nombre] = {d["id"]: d for d in frows if d.get("id")}
+        by_master = {r["id"]: r for r in rows}
+        edited = sum(1 for d in frows if d.get("id") in by_master and any(
+            " ".join((d.get(c) or "").split()) != " ".join((by_master[d["id"]].get(c) or "").split())
+            for c in cols if c not in EDITABLES and c in d))
+        if edited:
+            avisos.append(f"{fp.name}: {edited} filas con cambios en columnas de solo lectura (se ignoran)")
+    out = []
+    for r in rows:
+        d = dict(r)
+        owners = asign.get(r["id"], [])
+        get = lambda n: files.get(n, {}).get(r["id"], {})  # noqa: E731
+        if not is_test:
+            if owners:
+                src = get(owners[0][0])
+                d.update({c: (src.get(c) or "").strip() for c in EDITABLES})
+            out.append(d)
+            continue
+        o = {rol: n for n, rol in owners}
+        a, b = get(o.get("revisor_1")), get(o.get("revisor_2"))
+        na, nb = o.get("revisor_1"), o.get("revisor_2")
+        d["revisor_1"], d["decision_1"] = (a.get("revisor_1") or "").strip(), (a.get("decision_1") or "").strip()
+        d["revisor_2"], d["decision_2"] = (b.get("revisor_2") or "").strip(), (b.get("decision_2") or "").strip()
+        for who, src, other in ((na, a, "2"), (nb, b, "1")):
+            if (src.get(f"revisor_{other}") or src.get(f"decision_{other}") or "").strip():
+                avisos.append(f"{r['id']}: {who} llenó revisor_{other}/decision_{other}, que corresponden a su compañero (se ignora)")
+        if d["revisor_1"] and d["revisor_2"] and d["revisor_1"].lower() == d["revisor_2"].lower():
+            errors.append(f"{r['id']}: el mismo nombre en revisor_1 y revisor_2 ({d['revisor_1']})")
+        if d["decision_1"] and d["decision_2"] and d["decision_1"].lower() != d["decision_2"].lower():
+            disc.append({"id": r["id"], "columna": "decision_1/decision_2", na: d["decision_1"], nb: d["decision_2"],
+                         "nota": "la pareja debe acordar decision_final"})
+        unresolved = False
+        for c in COMPARTIDAS:
+            va, vb = (a.get(c) or "").strip(), (b.get(c) or "").strip()
+            if va and vb and va != vb:
+                disc.append({"id": r["id"], "columna": c, na: va, nb: vb, "nota": "sin resolver: la fila no se importa"})
+                d[c] = ""
+                unresolved = True
+            elif bool(va) != bool(vb) and c == "decision_final":
+                disc.append({"id": r["id"], "columna": c, na: va, nb: vb,
+                             "nota": "solo un revisor llenó decision_final: la fila no se importa"})
+                d[c] = ""
+                unresolved = True
+            else:
+                d[c] = va or vb
+        if unresolved:
+            d["decision_final"] = ""
+        coms = [f"{n}: {(s.get('comentario') or '').strip()}" for n, s in ((na, a), (nb, b)) if (s.get("comentario") or "").strip()]
+        d["comentario"] = " | ".join(coms)
+        out.append(d)
+    return out, errors, disc, avisos
+
+
+def report_combination(disc: list[dict], avisos: list[str], path: str | None = None) -> None:
+    for x in avisos:
+        print("aviso:", x)
+    for x in disc:
+        print("discrepancia:", json.dumps(x, ensure_ascii=False))
+    print(f"{len(disc)} discrepancias entre revisores (sin resolver), {len(avisos)} avisos")
+    if path and disc:
+        keys = list(dict.fromkeys(k for x in disc for k in x))
+        with open(path, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=keys)
+            w.writeheader()
+            w.writerows(disc)
+        print(f"discrepancias -> {path}")
 
 
 if __name__ == "__main__":
@@ -215,7 +416,17 @@ if __name__ == "__main__":
     i = sub.add_parser("import"); i.add_argument("--input", required=True); i.add_argument("--csv", required=True); i.add_argument("--out", required=True)
     e2 = sub.add_parser("export-v2"); e2.add_argument("--input", required=True); e2.add_argument("--out", required=True)
     i2 = sub.add_parser("import-v2"); i2.add_argument("--input", required=True); i2.add_argument("--csv", required=True); i2.add_argument("--out", required=True)
+    i2.add_argument("--por-revisor", default=None, metavar="DIR",
+                    help="lee las decisiones de DIR/<hoja>_<nombre>.csv (y DIR/reparto.json) en vez de la hoja maestra --csv")
+    i2.add_argument("--discrepancias", default=None, metavar="CSV", help="con --por-revisor: guarda las discrepancias en un CSV")
+    s2 = sub.add_parser("split-v2", help="divide hojas maestras en un archivo por revisor")
+    s2.add_argument("--csv", nargs="+", required=True); s2.add_argument("--out-dir", default="data/review/por_revisor")
+    s2.add_argument("--forzar", action="store_true")
     a = ap.parse_args()
+    if a.cmd == "split-v2":
+        for m in a.csv:
+            print(Path(m).name, split_por_revisor(Path(m), Path(a.out_dir), a.forzar))
+        raise SystemExit(0)
     if a.cmd == "export":
         export(a)
     elif a.cmd == "import":

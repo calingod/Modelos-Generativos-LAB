@@ -80,11 +80,15 @@ python src/review.py import-v2 --input data/raw/robustez_v2.jsonl --csv data/rev
 Para encadenar varias hojas, use como `--input` la salida de la importación anterior. Después, deje el revisado en lugar del borrador
 (el original va a `data/archive/raw/`) y regenere las particiones con `prepare_data.py --only-reviewed`.
 
-## Reparto sugerido entre 4 revisores (R1–R4)
+## Reparto entre 4 revisores (R1–R4)
+
+**R1 = Marlon, R2 = Jose, R3 = Anabel, R4 = Alonso** (29-11-2026). Cada uno recibe sus filas en un archivo propio, en
+`data/review/por_revisor/` (ver «Revisión en equipo con GitHub» al final).
 
 Hay 300 revisiones del test (150 filas × 2) y 150 de las muestras (× 1): unas 112 por persona. Cada una son ~75 filas del test, como
 primer o segundo revisor, y ~37 filas de las muestras. Los números de fila corresponden al orden de cada hoja, sin contar el encabezado.
 En el test, la variante A y la B de cada escenario quedan siempre en el mismo bloque.
+*Desde el 29-11-2026 las muestras de train y validation tienen 189 y 53 filas: ver la tabla actualizada debajo de la original.*
 
 **Test (`revision_test_v2.csv`)**
 
@@ -113,6 +117,21 @@ En el test, la variante A y la B de cada escenario quedan siempre en el mismo bl
 Revise primero el test, y siempre la variante A junto con la B. El primer revisor completa `revisor_1`/`decision_1` y el segundo
 `revisor_2`/`decision_2`; la pareja deja la `decision_final`.
 
+**Reparto vigente de las muestras (29-11-2026)**: mismo esquema de cuartos contiguos, con los tamaños actuales. El test no cambia.
+
+| Hoja | Marlon (R1) | Jose (R2) | Anabel (R3) | Alonso (R4) |
+|---|---|---|---|---|
+| `revision_train_muestra_v2.csv` (189) | filas 1–48 | 49–95 | 96–142 | 143–189 |
+| `revision_val_muestra_v2.csv` (53) | 1–14 | 15–27 | 28–40 | 41–53 |
+| `revision_robustez_v2.csv` (20) | 1–5 | 6–10 | 11–15 | 16–20 |
+
+| Revisor | Filas del test | Filas de muestras | Total |
+|---|---|---|---|
+| Marlon | 74 (T1 1.º, T4 2.º) | 48 + 14 + 5 = 67 | 141 |
+| Jose | 76 (T1 2.º, T3 1.º) | 47 + 13 + 5 = 65 | 141 |
+| Anabel | 76 (T2 1.º, T3 2.º) | 47 + 13 + 5 = 65 | 141 |
+| Alonso | 74 (T2 2.º, T4 1.º) | 47 + 13 + 5 = 65 | 139 |
+
 ## Cambios del 29-11-2026 (solo hojas de train y validation)
 
 - `revision_train_muestra_v2.csv` (189 filas) y `revision_val_muestra_v2.csv` (53 filas) se regeneraron. Conservan las filas de la muestra anterior que no cambiaron y suman todos los registros nuevos o reescritos para el v3.
@@ -127,3 +146,70 @@ Revise primero el test, y siempre la variante A junto con la B. El primer reviso
 - `tipo_caso` nuevo: `aclaracion`. Revise que la pregunta pida un dato que de verdad cambia el siguiente paso, y que no se pueda responder sin preguntar.
 - En los casos de datos sensibles, revise que la respuesta no repita el dato y que la advertencia (cambiar la clave o el PIN, o bloquear) coincida con la guía.
 - Las hojas de test y robustez **no cambiaron**.
+
+## Revisión en equipo con GitHub (sin Python)
+
+Cada revisor tiene **sus propios archivos** en `data/review/por_revisor/`, uno por hoja:
+`<hoja>_<nombre>.csv`, por ejemplo `revision_test_v2_Jose.csv` o `revision_robustez_v2_Anabel.csv`.
+
+- En el test, cada fila aparece en los archivos de sus dos revisores. La columna `mi_rol`, al final, le dice si en esa fila usted es `revisor_1` o `revisor_2`.
+  - Si es `revisor_1`, llene `revisor_1` y `decision_1`. Si es `revisor_2`, llene `revisor_2` y `decision_2`.
+  - Los dos escriben la misma `decision_final` cuando la hayan acordado.
+- En las muestras y en robustez usted es el único revisor de sus filas: llene `revisor_1`, `decision_1`, `decision_final` y, si hace falta, las columnas `*_corregid*` y `comentario`.
+
+**Reglas:**
+- Edite **solo sus archivos**. No abra para editar los de sus compañeros.
+- No edite las hojas maestras de `data/review/` (`revision_*.csv`) ni `data/review/por_revisor/reparto.json`.
+- No agregue, borre ni reordene filas o columnas.
+
+### Una sola vez: instalar Git y clonar el repositorio
+
+1. Instale Git desde https://git-scm.com/download/win con las opciones por defecto.
+2. Abra «Git Bash», o PowerShell, y configure su nombre y correo, los mismos de su cuenta de GitHub:
+   ```
+   git config --global user.name "Su Nombre"
+   git config --global user.email "su_correo@ejemplo.com"
+   ```
+3. Clone el repositorio en la carpeta que prefiera. La primera vez, GitHub le pedirá iniciar sesión en el navegador:
+   ```
+   git clone https://github.com/calingod/Modelos-Generativos-LAB.git
+   cd Modelos-Generativos-LAB
+   ```
+
+### Cada vez que vaya a revisar
+
+1. **Traiga lo último antes de abrir nada:**
+   ```
+   git pull
+   ```
+2. Abra **solo su archivo** en Excel, por ejemplo `data\review\por_revisor\revision_test_v2_Jose.csv`. Si los acentos se ven mal, en Excel use *Datos > Desde texto/CSV*, elija el archivo y el origen «65001: Unicode (UTF-8)».
+3. Complete sus columnas. Los valores de las decisiones van en minúsculas: `approved`, `rejected`, `in_review`.
+4. **Guarde como «CSV UTF-8 (delimitado por comas) (*.csv)»**, con el mismo nombre y en la misma carpeta: *Archivo > Guardar como > Tipo*.
+   - Si Excel advierte que «algunas características se pueden perder», elija mantener el formato CSV.
+   - No lo guarde como .xlsx ni como «CSV (delimitado por comas)» a secas, porque ese formato pierde los acentos.
+5. Cierre Excel y suba **solo su archivo**:
+   ```
+   git pull
+   git add data/review/por_revisor/revision_test_v2_Jose.csv
+   git commit -m "Revisión test: Jose, filas 1-20"
+   git push
+   ```
+   - Use `git add` con la ruta de su archivo. **Nunca use `git add .`** ni `git add -A`, porque subiría otros cambios.
+   - Si `git push` dice que el remoto tiene cambios nuevos, ejecute `git pull` y luego `git push` otra vez. Como cada uno edita un archivo distinto, no debería haber conflictos.
+   - Si aparece un conflicto en un archivo que no es suyo, no lo resuelva: avise al equipo.
+6. Puede subir su avance varias veces. Cada vez, repita `git pull`, guardar, `git add <su archivo>`, `git commit` y `git push`.
+
+### Para quien integra (con Python)
+
+`review.py import-v2 --por-revisor` combina los archivos de una hoja y aplica las mismas validaciones que con la hoja maestra:
+```
+python src/review.py import-v2 --input data/raw/dataset_v2.jsonl --csv data/review/revision_test_v2.csv --out data/raw/dataset_v2_revisado.jsonl --por-revisor data/review/por_revisor --discrepancias data/review/discrepancias_test.csv
+```
+- Antes de combinar, verifica:
+  - que cada fila del test tenga dos revisores distintos;
+  - que no falten ni sobren filas en ningún archivo;
+  - que la hoja maestra no haya cambiado desde que se dividió. Si alguna de estas falla, no escribe nada.
+- Reporta las discrepancias **sin resolverlas**: `decision_1` ≠ `decision_2`, `decision_final` distinta o escrita por uno solo, y correcciones distintas en la misma columna. Esas filas quedan sin importar hasta que la pareja se ponga de acuerdo y los dos corrijan sus archivos.
+- Si un revisor llena las columnas de su compañero o edita columnas de solo lectura, se ignoran y se avisa.
+- Las hojas maestras siguen funcionando como antes (`import-v2` sin `--por-revisor`).
+- Si las hojas maestras se regeneran, vuelva a dividirlas con `python src/review.py split-v2 --csv data/review/revision_*.csv`. El comando se niega a sobrescribir un archivo que ya tenga revisiones.
