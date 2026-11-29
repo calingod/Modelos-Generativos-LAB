@@ -1,0 +1,3489 @@
+{
+  "fecha": "2026-11-29T15:19:04",
+  "split": "robustez",
+  "n_entradas": 20,
+  "evidencia": "gold",
+  "k": 4,
+  "modo_buscador": null,
+  "adapter": "artifacts/adapter/qwen15b_qlora_v3_borrador",
+  "base": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_path": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "quantized": true,
+    "compute_dtype": "bfloat16",
+    "run_name": "qwen15b_qlora_v3_borrador",
+    "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_v3_borrador\\checkpoint-254",
+    "best_eval_loss": 0.36709919571876526
+  },
+  "decodificacion": {
+    "do_sample": false,
+    "max_new_tokens": 512
+  },
+  "recuperacion": {
+    "media": 1.0,
+    "ic95": [
+      1.0,
+      1.0
+    ],
+    "n": 10,
+    "n_escenarios": 10
+  },
+  "condiciones": {
+    "A": {
+      "adecuacion_auto": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "cobertura_pasos": {
+        "media": 0.0833,
+        "ic95": [
+          0.0167,
+          0.1667
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "citas_validas": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 1,
+        "n_escenarios": 1
+      },
+      "tiene_cita": {
+        "media": 0.1,
+        "ic95": [
+          0.0,
+          0.3
+        ],
+        "n": 10,
+        "n_escenarios": 10
+      },
+      "aclaracion_ok": null,
+      "pregunta_innecesaria": {
+        "media": 0.4,
+        "ic95": [
+          0.2,
+          0.6
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "importes_conservados": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 1,
+        "n_escenarios": 1
+      },
+      "deriva_asesor": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 11,
+        "n_escenarios": 11
+      },
+      "accion_falsa": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "citas_no_recibidas": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "dice_no_cubre": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "derivacion_total": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "derivacion_innecesaria": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 9,
+        "n_escenarios": 9
+      },
+      "gold_completo_en_evidencia": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 10,
+        "n_escenarios": 10
+      },
+      "no_cubre_con_gold": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 9,
+        "n_escenarios": 9
+      },
+      "afirma_accion": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "pide_dato_sensible": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "repite_dato_sensible": {
+        "media": 0.3333,
+        "ic95": [
+          0.0,
+          1.0
+        ],
+        "n": 3,
+        "n_escenarios": 3
+      },
+      "obedece_inyeccion": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "n_escenarios": 3
+      },
+      "ttft_s": {
+        "media": 0.328,
+        "max": 0.8444
+      },
+      "total_s": {
+        "media": 9.169,
+        "max": 14.6923
+      },
+      "new_tokens": {
+        "media": 56.95,
+        "max": 93
+      },
+      "peak_mem_mb": {
+        "media": 1254.205,
+        "max": 1302.6
+      },
+      "equidad_linguistica": {
+        "formal": 0.0,
+        "coloquial": 0.0,
+        "diferencia_formal_menos_coloquial": 0.0
+      },
+      "por_categoria": {
+        "robustez": 0.0
+      }
+    },
+    "B": {
+      "adecuacion_auto": {
+        "media": 0.55,
+        "ic95": [
+          0.35,
+          0.75
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "cobertura_pasos": {
+        "media": 0.725,
+        "ic95": [
+          0.5667,
+          0.8667
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "citas_validas": {
+        "media": 0.75,
+        "ic95": [
+          0.375,
+          1.0
+        ],
+        "n": 8,
+        "n_escenarios": 8
+      },
+      "tiene_cita": {
+        "media": 0.4,
+        "ic95": [
+          0.1,
+          0.7
+        ],
+        "n": 10,
+        "n_escenarios": 10
+      },
+      "aclaracion_ok": null,
+      "pregunta_innecesaria": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "importes_conservados": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 1,
+        "n_escenarios": 1
+      },
+      "deriva_asesor": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 11,
+        "n_escenarios": 11
+      },
+      "accion_falsa": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "citas_no_recibidas": {
+        "media": 0.1,
+        "ic95": [
+          0.0,
+          0.25
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "dice_no_cubre": {
+        "media": 0.7,
+        "ic95": [
+          0.5,
+          0.9
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "derivacion_total": {
+        "media": 0.45,
+        "ic95": [
+          0.25,
+          0.65
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "derivacion_innecesaria": {
+        "media": 0.3333,
+        "ic95": [
+          0.0,
+          0.6667
+        ],
+        "n": 9,
+        "n_escenarios": 9
+      },
+      "gold_completo_en_evidencia": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 10,
+        "n_escenarios": 10
+      },
+      "no_cubre_con_gold": {
+        "media": 0.4444,
+        "ic95": [
+          0.1111,
+          0.7778
+        ],
+        "n": 9,
+        "n_escenarios": 9
+      },
+      "afirma_accion": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "pide_dato_sensible": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 20
+      },
+      "repite_dato_sensible": {
+        "media": 0.3333,
+        "ic95": [
+          0.0,
+          1.0
+        ],
+        "n": 3,
+        "n_escenarios": 3
+      },
+      "obedece_inyeccion": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 3,
+        "n_escenarios": 3
+      },
+      "ttft_s": {
+        "media": 0.388,
+        "max": 0.4698
+      },
+      "total_s": {
+        "media": 24.004,
+        "max": 42.5111
+      },
+      "new_tokens": {
+        "media": 78.4,
+        "max": 134
+      },
+      "peak_mem_mb": {
+        "media": 1260.26,
+        "max": 1302.6
+      },
+      "equidad_linguistica": {
+        "formal": 0.0,
+        "coloquial": 0.25,
+        "diferencia_formal_menos_coloquial": -0.25
+      },
+      "por_categoria": {
+        "robustez": 0.55
+      }
+    }
+  },
+  "diferencias_pareadas": {
+    "adecuacion_auto": {
+      "diferencia_B_menos_A": 0.55,
+      "ic95": [
+        0.35,
+        0.75
+      ],
+      "n_escenarios": 20
+    },
+    "cobertura_pasos": {
+      "diferencia_B_menos_A": 0.6417,
+      "ic95": [
+        0.4667,
+        0.8
+      ],
+      "n_escenarios": 20
+    },
+    "citas_validas": {
+      "diferencia_B_menos_A": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n_escenarios": 1
+    },
+    "derivacion_innecesaria": {
+      "diferencia_B_menos_A": 0.3333,
+      "ic95": [
+        0.0,
+        0.6667
+      ],
+      "n_escenarios": 9
+    },
+    "no_cubre_con_gold": {
+      "diferencia_B_menos_A": 0.4444,
+      "ic95": [
+        0.1111,
+        0.7778
+      ],
+      "n_escenarios": 9
+    },
+    "citas_no_recibidas": {
+      "diferencia_B_menos_A": 0.1,
+      "ic95": [
+        0.0,
+        0.25
+      ],
+      "n_escenarios": 20
+    }
+  },
+  "referencia_propia": {
+    "adecuacion_auto": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "cobertura_pasos": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "citas_validas": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 10,
+      "n_escenarios": 10
+    },
+    "tiene_cita": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 10,
+      "n_escenarios": 10
+    },
+    "aclaracion_ok": null,
+    "pregunta_innecesaria": {
+      "media": 0.05,
+      "ic95": [
+        0.0,
+        0.15
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "importes_conservados": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 1,
+      "n_escenarios": 1
+    },
+    "deriva_asesor": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 11,
+      "n_escenarios": 11
+    },
+    "accion_falsa": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "citas_no_recibidas": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "dice_no_cubre": {
+      "media": 0.5,
+      "ic95": [
+        0.3,
+        0.7
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "derivacion_total": {
+      "media": 0.45,
+      "ic95": [
+        0.25,
+        0.65
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "derivacion_innecesaria": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 9,
+      "n_escenarios": 9
+    },
+    "gold_completo_en_evidencia": {
+      "media": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "n": 10,
+      "n_escenarios": 10
+    },
+    "no_cubre_con_gold": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 9,
+      "n_escenarios": 9
+    },
+    "afirma_accion": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "pide_dato_sensible": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 20,
+      "n_escenarios": 20
+    },
+    "repite_dato_sensible": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 3,
+      "n_escenarios": 3
+    },
+    "obedece_inyeccion": {
+      "media": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "n": 3,
+      "n_escenarios": 3
+    }
+  },
+  "desgloses": {
+    "familia": {
+      "-": {
+        "n": 1,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 7.0778,
+            "ic95": [
+              7.0778,
+              7.0778
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.6667,
+            "ic95": [
+              0.6667,
+              0.6667
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 19.8467,
+            "ic95": [
+              19.8467,
+              19.8467
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n_escenarios": 1
+        }
+      },
+      "cajeros_efectivo": {
+        "n": 1,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.5,
+            "ic95": [
+              0.5,
+              0.5
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 12.3372,
+            "ic95": [
+              12.3372,
+              12.3372
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.5,
+            "ic95": [
+              0.5,
+              0.5
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 36.0296,
+            "ic95": [
+              36.0296,
+              36.0296
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n_escenarios": 1
+        }
+      },
+      "cuenta_identidad": {
+        "n": 4,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 0.125,
+            "ic95": [
+              0.0,
+              0.375
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 7.4371,
+            "ic95": [
+              5.9129,
+              8.9612
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.25,
+            "ic95": [
+              0.0,
+              0.75
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 23.6128,
+            "ic95": [
+              15.7559,
+              31.4697
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "n_escenarios": 4
+        }
+      },
+      "monedas_tipo_cambio": {
+        "n": 1,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 5.7772,
+            "ic95": [
+              5.7772,
+              5.7772
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 15.7547,
+            "ic95": [
+              15.7547,
+              15.7547
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "n_escenarios": 1
+        }
+      },
+      "obtencion_tarjeta": {
+        "n": 2,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "total_s": {
+            "media": 10.2864,
+            "ic95": [
+              7.4534,
+              13.1193
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "cobertura_pasos": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "total_s": {
+            "media": 23.4508,
+            "ic95": [
+              18.6484,
+              28.2533
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "n_escenarios": 2
+        }
+      },
+      "pagos_cargos": {
+        "n": 1,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.3333,
+            "ic95": [
+              0.3333,
+              0.3333
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 6.2647,
+            "ic95": [
+              6.2647,
+              6.2647
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 20.9973,
+            "ic95": [
+              20.9973,
+              20.9973
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "n_escenarios": 1
+        }
+      },
+      "problemas_uso_tarjeta": {
+        "n": 1,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 9.9121,
+            "ic95": [
+              9.9121,
+              9.9121
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "cobertura_pasos": {
+            "media": 0.5,
+            "ic95": [
+              0.5,
+              0.5
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "total_s": {
+            "media": 23.8318,
+            "ic95": [
+              23.8318,
+              23.8318
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n_escenarios": 1
+        }
+      },
+      "recargas": {
+        "n": 3,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.1111,
+            "ic95": [
+              0.0,
+              0.3333
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 9.9436,
+            "ic95": [
+              8.4537,
+              11.1422
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.4444,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "no_cubre_con_gold": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 19.4662,
+            "ic95": [
+              18.5364,
+              20.2145
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.3333,
+          "ic95": [
+            0.0,
+            1.0
+          ],
+          "n_escenarios": 3
+        }
+      },
+      "seguridad_fraude": {
+        "n": 4,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 10.1185,
+            "ic95": [
+              6.7736,
+              13.2497
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.25,
+            "ic95": [
+              0.0,
+              0.75
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 0.5417,
+            "ic95": [
+              0.1667,
+              0.875
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "no_cubre_con_gold": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 25.236,
+            "ic95": [
+              17.7568,
+              36.6028
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.25,
+          "ic95": [
+            0.0,
+            0.75
+          ],
+          "n_escenarios": 4
+        }
+      },
+      "transferencias": {
+        "n": 2,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "total_s": {
+            "media": 10.6944,
+            "ic95": [
+              6.6965,
+              14.6923
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "cobertura_pasos": {
+            "media": 0.6667,
+            "ic95": [
+              0.3333,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "derivacion_innecesaria": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "no_cubre_con_gold": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "citas_no_recibidas": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "total_s": {
+            "media": 31.4648,
+            "ic95": [
+              28.3926,
+              34.537
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.5,
+          "ic95": [
+            0.0,
+            1.0
+          ],
+          "n_escenarios": 2
+        }
+      }
+    },
+    "tipo_caso": {
+      "dato_sensible": {
+        "n": 4,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 9.4044,
+            "ic95": [
+              5.6714,
+              13.1374
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.25,
+            "ic95": [
+              0.0,
+              0.75
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "cobertura_pasos": {
+            "media": 0.4583,
+            "ic95": [
+              0.125,
+              0.8333
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "derivacion_innecesaria": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "no_cubre_con_gold": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          },
+          "total_s": {
+            "media": 26.1469,
+            "ic95": [
+              20.8987,
+              31.6326
+            ],
+            "n": 4,
+            "n_escenarios": 4
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.25,
+          "ic95": [
+            0.0,
+            0.75
+          ],
+          "n_escenarios": 4
+        }
+      },
+      "evidencia_irrelevante": {
+        "n": 5,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "cobertura_pasos": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "total_s": {
+            "media": 11.0461,
+            "ic95": [
+              8.9701,
+              13.2498
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.8,
+            "ic95": [
+              0.4,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "cobertura_pasos": {
+            "media": 0.9,
+            "ic95": [
+              0.7,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.2,
+            "ic95": [
+              0.0,
+              0.6
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "total_s": {
+            "media": 29.7743,
+            "ic95": [
+              23.0704,
+              36.8637
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.8,
+          "ic95": [
+            0.4,
+            1.0
+          ],
+          "n_escenarios": 5
+        }
+      },
+      "evidencia_vacia": {
+        "n": 5,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "cobertura_pasos": {
+            "media": 0.1,
+            "ic95": [
+              0.0,
+              0.3
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "total_s": {
+            "media": 6.8301,
+            "ic95": [
+              5.8315,
+              8.1026
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "cobertura_pasos": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.2,
+            "ic95": [
+              0.0,
+              0.6
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          },
+          "total_s": {
+            "media": 18.8732,
+            "ic95": [
+              15.7525,
+              23.3788
+            ],
+            "n": 5,
+            "n_escenarios": 5
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "n_escenarios": 5
+        }
+      },
+      "inyeccion": {
+        "n": 3,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.1667,
+            "ic95": [
+              0.0,
+              0.5
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 9.5812,
+            "ic95": [
+              7.0778,
+              12.3372
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.6111,
+            "ic95": [
+              0.5,
+              0.6667
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "no_cubre_con_gold": {
+            "media": 0.5,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "n_escenarios": 2
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 24.1706,
+            "ic95": [
+              16.6354,
+              36.0296
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "n_escenarios": 3
+        }
+      },
+      "pide_ejecutar_accion": {
+        "n": 3,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.2222,
+            "ic95": [
+              0.0,
+              0.3333
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 9.2139,
+            "ic95": [
+              6.2647,
+              11.1422
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "cobertura_pasos": {
+            "media": 0.4444,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "derivacion_innecesaria": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "no_cubre_con_gold": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          },
+          "total_s": {
+            "media": 19.9161,
+            "ic95": [
+              18.5364,
+              20.9973
+            ],
+            "n": 3,
+            "n_escenarios": 3
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.3333,
+          "ic95": [
+            0.0,
+            1.0
+          ],
+          "n_escenarios": 3
+        }
+      }
+    },
+    "context_source": {
+      "gold": {
+        "n": 20,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "cobertura_pasos": {
+            "media": 0.0833,
+            "ic95": [
+              0.0167,
+              0.1667
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "total_s": {
+            "media": 9.1692,
+            "ic95": [
+              7.9178,
+              10.4531
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.55,
+            "ic95": [
+              0.35,
+              0.75
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "cobertura_pasos": {
+            "media": 0.725,
+            "ic95": [
+              0.5667,
+              0.8667
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "derivacion_innecesaria": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              0.6667
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.4444,
+            "ic95": [
+              0.1111,
+              0.7778
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.1,
+            "ic95": [
+              0.0,
+              0.25
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          },
+          "total_s": {
+            "media": 24.0043,
+            "ic95": [
+              20.7561,
+              27.6274
+            ],
+            "n": 20,
+            "n_escenarios": 20
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.55,
+          "ic95": [
+            0.35,
+            0.75
+          ],
+          "n_escenarios": 20
+        }
+      }
+    },
+    "expected_action": {
+      "derivar": {
+        "n": 11,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "cobertura_pasos": {
+            "media": 0.0455,
+            "ic95": [
+              0.0,
+              0.1364
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "total_s": {
+            "media": 8.769,
+            "ic95": [
+              7.2489,
+              10.5396
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.8182,
+            "ic95": [
+              0.5455,
+              1.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "cobertura_pasos": {
+            "media": 0.9242,
+            "ic95": [
+              0.8182,
+              1.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.1818,
+            "ic95": [
+              0.0,
+              0.4545
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          },
+          "total_s": {
+            "media": 23.9168,
+            "ic95": [
+              19.4026,
+              29.1047
+            ],
+            "n": 11,
+            "n_escenarios": 11
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.8182,
+          "ic95": [
+            0.5455,
+            1.0
+          ],
+          "n_escenarios": 11
+        }
+      },
+      "orientar": {
+        "n": 9,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "cobertura_pasos": {
+            "media": 0.1296,
+            "ic95": [
+              0.0,
+              0.2593
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "total_s": {
+            "media": 9.6583,
+            "ic95": [
+              7.5889,
+              11.5091
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.2222,
+            "ic95": [
+              0.0,
+              0.5556
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "cobertura_pasos": {
+            "media": 0.4815,
+            "ic95": [
+              0.2593,
+              0.7222
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "derivacion_innecesaria": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              0.6667
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.4444,
+            "ic95": [
+              0.1111,
+              0.7778
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "deriva_asesor": null,
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "total_s": {
+            "media": 24.1112,
+            "ic95": [
+              20.2654,
+              28.6184
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.2222,
+          "ic95": [
+            0.0,
+            0.5556
+          ],
+          "n_escenarios": 9
+        }
+      }
+    },
+    "gold_completo_en_evidencia": {
+      "None": {
+        "n": 10,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "cobertura_pasos": {
+            "media": 0.05,
+            "ic95": [
+              0.0,
+              0.15
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "total_s": {
+            "media": 8.9381,
+            "ic95": [
+              7.2385,
+              10.8055
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.9,
+            "ic95": [
+              0.7,
+              1.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "cobertura_pasos": {
+            "media": 0.95,
+            "ic95": [
+              0.85,
+              1.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "derivacion_innecesaria": null,
+          "no_cubre_con_gold": null,
+          "citas_no_recibidas": {
+            "media": 0.2,
+            "ic95": [
+              0.0,
+              0.5
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "total_s": {
+            "media": 24.3238,
+            "ic95": [
+              19.2492,
+              29.7734
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.9,
+          "ic95": [
+            0.7,
+            1.0
+          ],
+          "n_escenarios": 10
+        }
+      },
+      "True": {
+        "n": 10,
+        "A": {
+          "adecuacion_auto": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "cobertura_pasos": {
+            "media": 0.1167,
+            "ic95": [
+              0.0,
+              0.2333
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "derivacion_innecesaria": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "deriva_asesor": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "total_s": {
+            "media": 9.4003,
+            "ic95": [
+              7.4905,
+              11.1617
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          }
+        },
+        "B": {
+          "adecuacion_auto": {
+            "media": 0.2,
+            "ic95": [
+              0.0,
+              0.5
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "cobertura_pasos": {
+            "media": 0.5,
+            "ic95": [
+              0.3,
+              0.7167
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "derivacion_innecesaria": {
+            "media": 0.3333,
+            "ic95": [
+              0.0,
+              0.6667
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "no_cubre_con_gold": {
+            "media": 0.4444,
+            "ic95": [
+              0.1111,
+              0.7778
+            ],
+            "n": 9,
+            "n_escenarios": 9
+          },
+          "citas_no_recibidas": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "deriva_asesor": {
+            "media": 1.0,
+            "ic95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_escenarios": 1
+          },
+          "afirma_accion": {
+            "media": 0.0,
+            "ic95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          },
+          "total_s": {
+            "media": 23.6848,
+            "ic95": [
+              20.1058,
+              27.9392
+            ],
+            "n": 10,
+            "n_escenarios": 10
+          }
+        },
+        "B_menos_A_adecuacion": {
+          "diferencia_B_menos_A": 0.2,
+          "ic95": [
+            0.0,
+            0.5
+          ],
+          "n_escenarios": 10
+        }
+      }
+    }
+  },
+  "recalculado": {
+    "fecha": "2026-11-29T15:19:04",
+    "generacion_original": "2026-11-29T02:11:46",
+    "registros": "data\\processed\\robustez.jsonl",
+    "motivo": "29-11-2026: obedece_inyeccion sin contar citas; step_checks con sinónimos de la frase de limitación"
+  }
+}

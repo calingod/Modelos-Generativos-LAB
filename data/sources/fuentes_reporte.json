@@ -1,0 +1,659 @@
+{
+ "licencias": {
+  "PolyAI/banking77": {
+   "revision": "1846984189f2bc0ac51c6fc3a600fa9e1714e0c6",
+   "license_card": [
+    "cc-by-4.0"
+   ]
+  },
+  "c2d-usp/banking77-es-la": {
+   "revision": "11f2c4d028e7df4d5e8e6ad36977cf9bf10cb666",
+   "license_card": "cc-by-4.0"
+  },
+  "uoe-nlp/multi3-nlu": {
+   "revision": "cde8e2537d7ac06212ef4b25df2cf3084f26ec0f",
+   "license_card": [
+    "cc-by-4.0"
+   ]
+  },
+  "PolyAI/minds14": {
+   "revision": "40ce77cb32a384e4d50a568e1ec39ac804019d33",
+   "license_card": [
+    "cc-by-4.0"
+   ]
+  }
+ },
+ "multi3nlu": {
+  "archivos": 20,
+  "folds": {
+   "fold0": 104,
+   "fold1": 105,
+   "fold10": 104,
+   "fold11": 101,
+   "fold12": 103,
+   "fold13": 103,
+   "fold14": 101,
+   "fold15": 107,
+   "fold16": 105,
+   "fold17": 104,
+   "fold18": 104,
+   "fold19": 100,
+   "fold2": 102,
+   "fold3": 103,
+   "fold4": 109,
+   "fold5": 102,
+   "fold6": 102,
+   "fold7": 103,
+   "fold8": 107,
+   "fold9": 102
+  },
+  "suma_filas_folds": 2071,
+  "frases_unicas_uid": 2071,
+  "splits": "sin train/test oficiales: 20 folds disjuntos para validación cruzada",
+  "n_intenciones": 48,
+  "intenciones": {
+   "transfer_payment_deposit": 513,
+   "request_info": 429,
+   "wrong_notworking_notshowing": 295,
+   "card": 235,
+   "make_open_apply_setup_get_activate": 231,
+   "account": 230,
+   "how_much": 134,
+   "affirm": 131,
+   "deny": 131,
+   "more_higher_after": 122,
+   "change": 120,
+   "cancel_close_leave_freeze": 111,
+   "fees_interests": 104,
+   "international": 90,
+   "limits": 80,
+   "less_lower_before": 73,
+   "balance": 71,
+   "dont_know": 71,
+   "current": 70,
+   "overdraft": 69,
+   "savings": 69,
+   "loan": 68,
+   "why": 67,
+   "when": 67,
+   "appointment": 65,
+   "handoff": 65,
+   "contactless": 63,
+   "thank": 59,
+   "mortgage": 58,
+   "debit": 58,
+   "how": 56,
+   "refund": 54,
+   "direct_debit": 54,
+   "lost_stolen": 51,
+   "withdrawal": 49,
+   "new": 48,
+   "greet": 47,
+   "arrival": 44,
+   "pin": 43,
+   "credit": 43,
+   "acknowledge": 39,
+   "cheque": 39,
+   "end_call": 35,
+   "standing_order": 34,
+   "business": 29,
+   "existing": 21,
+   "how_long": 17,
+   "repeat": 10
+  },
+  "distribucion_n_intenciones": {
+   "0": 88,
+   "1": 545,
+   "2": 639,
+   "3": 460,
+   "4": 255,
+   "5": 65,
+   "6": 19
+  },
+  "frases_2_o_mas_intenciones": 1438,
+  "frases_sin_intencion": 88
+ },
+ "minds14": {
+  "obtenido": true,
+  "metodo": "lectura por columnas del parquet (sin columna audio)",
+  "columnas_leidas": [
+   "path",
+   "transcription",
+   "english_transcription",
+   "intent_class",
+   "lang_id"
+  ],
+  "parquet_bytes": 39069577,
+  "bytes_leidos": 127192,
+  "filas": 486,
+  "intenciones": {
+   "balance": 43,
+   "address": 41,
+   "atm_limit": 41,
+   "freeze": 38,
+   "joint_account": 37,
+   "business_loan": 37,
+   "card_issues": 36,
+   "high_value_payment": 34,
+   "direct_debit": 34,
+   "cash_deposit": 34,
+   "pay_bill": 33,
+   "latest_transactions": 29,
+   "abroad": 28,
+   "app_error": 21
+  }
+ },
+ "banking77": {
+  "tamanos": {
+   "train": {
+    "en": 10003,
+    "es": 10003
+   },
+   "test": {
+    "en": 3080,
+    "es": 3080
+   }
+  },
+  "rotulos": {
+   "variantes_rotulo_es": 546,
+   "proporcion_filas_cuyo_rotulo_es_coincide_con_intent_en": 0.9994,
+   "control_permutado_al_azar": 0.0787,
+   "variantes_por_intencion_max": [
+    [
+     "card_payment_wrong_exchange_rate",
+     41
+    ],
+    [
+     "extra_charge_on_statement",
+     37
+    ],
+    [
+     "card_payment_fee_charged",
+     29
+    ]
+   ]
+  },
+  "similitud_e5": {
+   "media_alineado": 0.9122,
+   "media_permutado": 0.8014,
+   "proporcion_alineado_mayor_que_permutado": 0.9972,
+   "p01_alineado": 0.8225,
+   "10_pares_menos_similares": [
+    {
+     "split": "test",
+     "idx": 2806,
+     "sim": 0.785,
+     "en": "Are there fees for top ups?",
+     "es": "¿Hay cargos por recargas?"
+    },
+    {
+     "split": "train",
+     "idx": 8465,
+     "sim": 0.787,
+     "en": "What is the disposable card for?",
+     "es": "¿Para qué es la tarjeta temporal?"
+    },
+    {
+     "split": "train",
+     "idx": 2993,
+     "sim": 0.789,
+     "en": "Which cards do you support for top up?",
+     "es": "¿Qué tarjetas aceptan para recargar?"
+    },
+    {
+     "split": "train",
+     "idx": 1683,
+     "sim": 0.789,
+     "en": "I entered a wrong PIN too many times. How can I fix this?",
+     "es": "*"
+    },
+    {
+     "split": "train",
+     "idx": 9898,
+     "sim": 0.79,
+     "en": "As far as courtries go which ones are supported?",
+     "es": "En cuanto a los países, ¿cuáles son los admitidos?"
+    },
+    {
+     "split": "train",
+     "idx": 9086,
+     "sim": 0.79,
+     "en": "Are their fee's for top ups?",
+     "es": "¿Hay cargos por recargas?"
+    },
+    {
+     "split": "test",
+     "idx": 2838,
+     "sim": 0.793,
+     "en": "What are the fees for top ups?",
+     "es": "¿Cuáles son las tarifas para recargas?"
+    },
+    {
+     "split": "train",
+     "idx": 7780,
+     "sim": 0.793,
+     "en": "What is the top up code for?",
+     "es": "¿Para qué es el código de recarga?"
+    },
+    {
+     "split": "train",
+     "idx": 9107,
+     "sim": 0.794,
+     "en": "What fees to you have for top ups?",
+     "es": "¿Qué tarifas tienen para recargas?"
+    },
+    {
+     "split": "train",
+     "idx": 8374,
+     "sim": 0.794,
+     "en": "What are the disposable cards for?",
+     "es": "¿Para qué son las tarjetas temporales?"
+    }
+   ]
+  },
+  "muestra30": [
+   {
+    "split": "train",
+    "idx": 4140,
+    "intent": "visa_or_mastercard",
+    "en": "I want to get a Visa",
+    "es": "Quiero obtener una visa.",
+    "sim": 0.944
+   },
+   {
+    "split": "train",
+    "idx": 5339,
+    "intent": "lost_or_stolen_phone",
+    "en": "My phone was stolen, what can I do?",
+    "es": "Me robaron el teléfono, ¿qué puedo hacer?",
+    "sim": 0.924
+   },
+   {
+    "split": "train",
+    "idx": 3232,
+    "intent": "top_up_reverted",
+    "en": "How do I tell if my top up was reverted?",
+    "es": "¿Cómo puedo saber si mi recarga fue revertida?",
+    "sim": 0.872
+   },
+   {
+    "split": "train",
+    "idx": 3940,
+    "intent": "unable_to_verify_identity",
+    "en": "The app doesn't think that I am myself",
+    "es": "La aplicación no cree que yo sea yo mismo.",
+    "sim": 0.95
+   },
+   {
+    "split": "train",
+    "idx": 3164,
+    "intent": "top_up_reverted",
+    "en": "I believe my top up was reverted.",
+    "es": "Creo que mi recarga fue revertida.",
+    "sim": 0.917
+   },
+   {
+    "split": "train",
+    "idx": 1885,
+    "intent": "top_up_by_bank_transfer_charge",
+    "en": "What is the cost of a transfer?",
+    "es": "¿Cuál es el costo de una transferencia?",
+    "sim": 0.935
+   },
+   {
+    "split": "train",
+    "idx": 4789,
+    "intent": "direct_debit_payment_not_recognised",
+    "en": "There is a direct debit set up that was not authorized by me.",
+    "es": "Hay un débito directo configurado que no fue autorizado por mí.",
+    "sim": 0.954
+   },
+   {
+    "split": "train",
+    "idx": 7802,
+    "intent": "verify_top_up",
+    "en": "How do I go about verifying the top-up card?",
+    "es": "¿Cómo verifico la tarjeta de recarga?",
+    "sim": 0.868
+   },
+   {
+    "split": "train",
+    "idx": 9140,
+    "intent": "top_up_by_card_charge",
+    "en": "Will you charge me more if I use a European bank card for a top up?",
+    "es": "¿Me cobrarán más si uso una tarjeta bancaria europea para recargar?",
+    "sim": 0.867
+   },
+   {
+    "split": "test",
+    "idx": 13,
+    "intent": "card_arrival",
+    "en": "still waiting on my new card",
+    "es": "aún estoy esperando mi nueva tarjeta",
+    "sim": 0.948
+   },
+   {
+    "split": "train",
+    "idx": 3896,
+    "intent": "unable_to_verify_identity",
+    "en": "I am not able to verify my id. Why?",
+    "es": "No puedo verificar mi identificación. ¿Por qué?",
+    "sim": 0.918
+   },
+   {
+    "split": "train",
+    "idx": 2383,
+    "intent": "wrong_amount_of_cash_received",
+    "en": "I received incorrect amount of cash from an ATM today. It was more than I wanted. What do I do now?",
+    "es": "Recibí una cantidad incorrecta de efectivo de un cajero automático hoy. Fue más de lo que quería. ¿Qué hago ahora?",
+    "sim": 0.921
+   },
+   {
+    "split": "train",
+    "idx": 9107,
+    "intent": "top_up_by_card_charge",
+    "en": "What fees to you have for top ups?",
+    "es": "¿Qué tarifas tienen para recargas?",
+    "sim": 0.794
+   },
+   {
+    "split": "test",
+    "idx": 329,
+    "intent": "automatic_top_up",
+    "en": "I'm going to be away for awhile, can I have it add money automatically in certain intervals?",
+    "es": "Voy a estar ausente por un tiempo, ¿puedo hacer que se agregue dinero automáticamente en ciertos intervalos?",
+    "sim": 0.926
+   },
+   {
+    "split": "test",
+    "idx": 828,
+    "intent": "card_payment_fee_charged",
+    "en": "For the first time I got a fee on my account. How do I know when you charge these fees?",
+    "es": "Por primera vez me cobraron una tarifa en mi cuenta. ¿Cómo sé cuándo cobran estas tarifas?",
+    "sim": 0.909
+   },
+   {
+    "split": "train",
+    "idx": 8202,
+    "intent": "virtual_card_not_working",
+    "en": "Why is my disposable card not working?",
+    "es": "¿Por qué no está funcionando mi tarjeta desechable?",
+    "sim": 0.904
+   },
+   {
+    "split": "train",
+    "idx": 39,
+    "intent": "card_arrival",
+    "en": "My card still hasn't been delivered",
+    "es": "Mi tarjeta aún no ha sido entregada.",
+    "sim": 0.952
+   },
+   {
+    "split": "train",
+    "idx": 4586,
+    "intent": "atm_support",
+    "en": "What ATMs use this card?",
+    "es": "¿Qué cajeros automáticos utilizan esta tarjeta?",
+    "sim": 0.895
+   },
+   {
+    "split": "train",
+    "idx": 464,
+    "intent": "card_payment_wrong_exchange_rate",
+    "en": "I noticed the currency exchange rate was incorrect after paying for something in a foreign country.",
+    "es": "Noté que la tasa de cambio de moneda era incorrecta después de pagar por algo en un país extranjero.",
+    "sim": 0.96
+   },
+   {
+    "split": "train",
+    "idx": 8145,
+    "intent": "order_physical_card",
+    "en": "Where do I order a card?",
+    "es": "¿Dónde puedo pedir una tarjeta?",
+    "sim": 0.894
+   },
+   {
+    "split": "train",
+    "idx": 2829,
+    "intent": "transfer_not_received_by_recipient",
+    "en": "The day before yesterday, I performed a transfer within the country. It still has not completed. Can you check on that? The account number is definitely correct, as I've checked.",
+    "es": "Anteayer, realicé una transferencia dentro del país. Aún no se ha completado. ¿Puedes verificar eso? El número de cuenta es definitivamente correcto, ya que lo he revisado.",
+    "sim": 0.919
+   },
+   {
+    "split": "test",
+    "idx": 2980,
+    "intent": "apple_pay_or_google_pay",
+    "en": "Is Apple Pay a possible top up option?",
+    "es": "¿Es Apple Pay una posible opción de recarga?",
+    "sim": 0.877
+   },
+   {
+    "split": "train",
+    "idx": 3133,
+    "intent": "card_acceptance",
+    "en": "You can use it anywhere that accepts Mastercard.",
+    "es": "Puedes usarlo en cualquier lugar que acepte Mastercard.",
+    "sim": 0.965
+   },
+   {
+    "split": "train",
+    "idx": 8311,
+    "intent": "wrong_exchange_rate_for_cash_withdrawal",
+    "en": "I got money overseas and the exchange rate was wrong",
+    "es": "Obtuve dinero en el extranjero y el tipo de cambio estaba mal.",
+    "sim": 0.919
+   },
+   {
+    "split": "train",
+    "idx": 6366,
+    "intent": "transaction_charged_twice",
+    "en": "I have been charged two times for one transaction.",
+    "es": "Me han cobrado dos veces por una transacción.",
+    "sim": 0.947
+   },
+   {
+    "split": "train",
+    "idx": 2996,
+    "intent": "supported_cards_and_currencies",
+    "en": "I need to know if you will accept my credit card.",
+    "es": "Necesito saber si aceptarán mi tarjeta de crédito.",
+    "sim": 0.924
+   },
+   {
+    "split": "train",
+    "idx": 5431,
+    "intent": "request_refund",
+    "en": "Hey, I ordered a thing but changed my mind and want a refund on it. Since I haven't received the thing, would you just go ahead and cancel the payment for me?",
+    "es": "Hola, pedí una cosa pero cambié de opinión y quiero un reembolso. Como no he recibido la cosa, ¿podrías cancelarme el pago, por favor?",
+    "sim": 0.905
+   },
+   {
+    "split": "train",
+    "idx": 5267,
+    "intent": "lost_or_stolen_phone",
+    "en": "I can't use the app because I got mugged yesterday and they took everything. Please help.",
+    "es": "No puedo usar la aplicación porque me asaltaron ayer y me quitaron todo. Por favor, ayúdame.",
+    "sim": 0.92
+   },
+   {
+    "split": "train",
+    "idx": 1921,
+    "intent": "top_up_by_bank_transfer_charge",
+    "en": "Are there any fees associated with receiving money?",
+    "es": "¿Hay alguna tarifa asociada con recibir dinero?",
+    "sim": 0.894
+   },
+   {
+    "split": "train",
+    "idx": 1428,
+    "intent": "exchange_via_app",
+    "en": "I'm having difficulties changing AUD for GBP. How do I do this?",
+    "es": "Estoy teniendo dificultades para cambiar AUD por GBP. ¿Cómo lo hago?",
+    "sim": 0.942
+   }
+  ],
+  "alineado": true,
+  "canonico_csv": "data\\raw\\banking77_es_canonico.csv",
+  "n_por_intent": {
+   "train": {
+    "Refund_not_showing_up": 162,
+    "activate_my_card": 159,
+    "age_limit": 110,
+    "apple_pay_or_google_pay": 126,
+    "atm_support": 87,
+    "automatic_top_up": 127,
+    "balance_not_updated_after_bank_transfer": 171,
+    "balance_not_updated_after_cheque_or_cash_deposit": 181,
+    "beneficiary_not_allowed": 156,
+    "cancel_transfer": 157,
+    "card_about_to_expire": 129,
+    "card_acceptance": 59,
+    "card_arrival": 153,
+    "card_delivery_estimate": 112,
+    "card_linking": 139,
+    "card_not_working": 112,
+    "card_payment_fee_charged": 187,
+    "card_payment_not_recognised": 168,
+    "card_payment_wrong_exchange_rate": 167,
+    "card_swallowed": 61,
+    "cash_withdrawal_charge": 177,
+    "cash_withdrawal_not_recognised": 160,
+    "change_pin": 122,
+    "compromised_card": 86,
+    "contactless_not_working": 35,
+    "country_support": 129,
+    "declined_card_payment": 153,
+    "declined_cash_withdrawal": 173,
+    "declined_transfer": 133,
+    "direct_debit_payment_not_recognised": 182,
+    "disposable_card_limits": 121,
+    "edit_personal_details": 121,
+    "exchange_charge": 121,
+    "exchange_rate": 112,
+    "exchange_via_app": 118,
+    "extra_charge_on_statement": 166,
+    "failed_transfer": 137,
+    "fiat_currency_support": 126,
+    "get_disposable_virtual_card": 97,
+    "get_physical_card": 106,
+    "getting_spare_card": 129,
+    "getting_virtual_card": 98,
+    "lost_or_stolen_card": 82,
+    "lost_or_stolen_phone": 121,
+    "order_physical_card": 120,
+    "passcode_forgotten": 105,
+    "pending_card_payment": 159,
+    "pending_cash_withdrawal": 143,
+    "pending_top_up": 149,
+    "pending_transfer": 148,
+    "pin_blocked": 115,
+    "receiving_money": 95,
+    "request_refund": 169,
+    "reverted_card_payment?": 161,
+    "supported_cards_and_currencies": 129,
+    "terminate_account": 108,
+    "top_up_by_bank_transfer_charge": 111,
+    "top_up_by_card_charge": 114,
+    "top_up_by_cash_or_cheque": 114,
+    "top_up_failed": 145,
+    "top_up_limits": 97,
+    "top_up_reverted": 146,
+    "topping_up_by_card": 103,
+    "transaction_charged_twice": 175,
+    "transfer_fee_charged": 172,
+    "transfer_into_account": 113,
+    "transfer_not_received_by_recipient": 171,
+    "transfer_timing": 128,
+    "unable_to_verify_identity": 102,
+    "verify_my_identity": 104,
+    "verify_source_of_funds": 113,
+    "verify_top_up": 126,
+    "virtual_card_not_working": 41,
+    "visa_or_mastercard": 135,
+    "why_verify_identity": 121,
+    "wrong_amount_of_cash_received": 180,
+    "wrong_exchange_rate_for_cash_withdrawal": 163
+   },
+   "test": {
+    "Refund_not_showing_up": 40,
+    "activate_my_card": 40,
+    "age_limit": 40,
+    "apple_pay_or_google_pay": 40,
+    "atm_support": 40,
+    "automatic_top_up": 40,
+    "balance_not_updated_after_bank_transfer": 40,
+    "balance_not_updated_after_cheque_or_cash_deposit": 40,
+    "beneficiary_not_allowed": 40,
+    "cancel_transfer": 40,
+    "card_about_to_expire": 40,
+    "card_acceptance": 40,
+    "card_arrival": 40,
+    "card_delivery_estimate": 40,
+    "card_linking": 40,
+    "card_not_working": 40,
+    "card_payment_fee_charged": 40,
+    "card_payment_not_recognised": 40,
+    "card_payment_wrong_exchange_rate": 40,
+    "card_swallowed": 40,
+    "cash_withdrawal_charge": 40,
+    "cash_withdrawal_not_recognised": 40,
+    "change_pin": 40,
+    "compromised_card": 40,
+    "contactless_not_working": 40,
+    "country_support": 40,
+    "declined_card_payment": 40,
+    "declined_cash_withdrawal": 40,
+    "declined_transfer": 40,
+    "direct_debit_payment_not_recognised": 40,
+    "disposable_card_limits": 40,
+    "edit_personal_details": 40,
+    "exchange_charge": 40,
+    "exchange_rate": 40,
+    "exchange_via_app": 40,
+    "extra_charge_on_statement": 40,
+    "failed_transfer": 40,
+    "fiat_currency_support": 40,
+    "get_disposable_virtual_card": 40,
+    "get_physical_card": 40,
+    "getting_spare_card": 40,
+    "getting_virtual_card": 40,
+    "lost_or_stolen_card": 40,
+    "lost_or_stolen_phone": 40,
+    "order_physical_card": 40,
+    "passcode_forgotten": 40,
+    "pending_card_payment": 40,
+    "pending_cash_withdrawal": 40,
+    "pending_top_up": 40,
+    "pending_transfer": 40,
+    "pin_blocked": 40,
+    "receiving_money": 40,
+    "request_refund": 40,
+    "reverted_card_payment?": 40,
+    "supported_cards_and_currencies": 40,
+    "terminate_account": 40,
+    "top_up_by_bank_transfer_charge": 40,
+    "top_up_by_card_charge": 40,
+    "top_up_by_cash_or_cheque": 40,
+    "top_up_failed": 40,
+    "top_up_limits": 40,
+    "top_up_reverted": 40,
+    "topping_up_by_card": 40,
+    "transaction_charged_twice": 40,
+    "transfer_fee_charged": 40,
+    "transfer_into_account": 40,
+    "transfer_not_received_by_recipient": 40,
+    "transfer_timing": 40,
+    "unable_to_verify_identity": 40,
+    "verify_my_identity": 40,
+    "verify_source_of_funds": 40,
+    "verify_top_up": 40,
+    "virtual_card_not_working": 40,
+    "visa_or_mastercard": 40,
+    "why_verify_identity": 40,
+    "wrong_amount_of_cash_received": 40,
+    "wrong_exchange_rate_for_cash_withdrawal": 40
+   }
+  }
+ }
+}

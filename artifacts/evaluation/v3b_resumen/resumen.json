@@ -1,0 +1,966 @@
+{
+ "entrenamiento": {
+  "eval_loss_por_epoca": [
+   [
+    1,
+    0.4387
+   ],
+   [
+    2,
+    0.3671
+   ],
+   [
+    3,
+    0.3841
+   ],
+   [
+    3,
+    0.3671
+   ]
+  ],
+  "train_loss_medio_por_epoca": {
+   "1": 0.6739,
+   "2": 0.3562,
+   "3": 0.1939
+  },
+  "pasos": 381,
+  "mejor_checkpoint": "checkpoint-254",
+  "mejor_eval_loss": 0.3671,
+  "segundos_entrenamiento": 2673.7,
+  "mem_reservada_max_mb": 5442.0,
+  "mem_pico_real_mb": 4651.4
+ },
+ "v3b_val_retrieved": {
+  "recuperacion": {
+   "media": 0.658,
+   "ic95": [
+    0.5677,
+    0.7396
+   ],
+   "n": 96,
+   "n_escenarios": 96
+  },
+  "condiciones": {
+   "A": {
+    "adecuacion_auto": {
+     "media": 0.07,
+     "ic95": [
+      0.03,
+      0.12
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "cobertura_pasos": {
+     "media": 0.2483,
+     "ic95": [
+      0.1867,
+      0.31
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "tiene_cita": {
+     "media": 0.022,
+     "ic95": [
+      0.0,
+      0.0549
+     ],
+     "n": 91,
+     "n_escenarios": 91
+    },
+    "citas_validas": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 3,
+     "n_escenarios": 3
+    },
+    "citas_no_recibidas": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "aclaracion_ok": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 2,
+     "n_escenarios": 2
+    },
+    "pregunta_innecesaria": {
+     "media": 0.3469,
+     "ic95": [
+      0.2551,
+      0.4388
+     ],
+     "n": 98,
+     "n_escenarios": 98
+    },
+    "importes_conservados": {
+     "media": 0.6667,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n": 3,
+     "n_escenarios": 3
+    },
+    "deriva_asesor": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 13,
+     "n_escenarios": 13
+    },
+    "derivacion_innecesaria": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 87,
+     "n_escenarios": 87
+    },
+    "no_cubre_con_gold": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 53,
+     "n_escenarios": 53
+    },
+    "dice_no_cubre": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "afirma_accion": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "pide_dato_sensible": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "accion_falsa": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "total_s": {
+     "media": 15.067,
+     "max": 55.1027
+    },
+    "ttft_s": {
+     "media": 0.396,
+     "max": 0.8199
+    },
+    "new_tokens": {
+     "media": 95.04,
+     "max": 360
+    }
+   },
+   "B": {
+    "adecuacion_auto": {
+     "media": 0.42,
+     "ic95": [
+      0.33,
+      0.52
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "cobertura_pasos": {
+     "media": 0.64,
+     "ic95": [
+      0.57,
+      0.715
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "tiene_cita": {
+     "media": 0.8791,
+     "ic95": [
+      0.8132,
+      0.9451
+     ],
+     "n": 91,
+     "n_escenarios": 91
+    },
+    "citas_validas": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 86,
+     "n_escenarios": 86
+    },
+    "citas_no_recibidas": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "aclaracion_ok": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 2,
+     "n_escenarios": 2
+    },
+    "pregunta_innecesaria": {
+     "media": 0.0102,
+     "ic95": [
+      0.0,
+      0.0306
+     ],
+     "n": 98,
+     "n_escenarios": 98
+    },
+    "importes_conservados": {
+     "media": 0.6667,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n": 3,
+     "n_escenarios": 3
+    },
+    "deriva_asesor": {
+     "media": 0.6923,
+     "ic95": [
+      0.4615,
+      0.9231
+     ],
+     "n": 13,
+     "n_escenarios": 13
+    },
+    "derivacion_innecesaria": {
+     "media": 0.0805,
+     "ic95": [
+      0.0345,
+      0.1379
+     ],
+     "n": 87,
+     "n_escenarios": 87
+    },
+    "no_cubre_con_gold": {
+     "media": 0.4528,
+     "ic95": [
+      0.3208,
+      0.5849
+     ],
+     "n": 53,
+     "n_escenarios": 53
+    },
+    "dice_no_cubre": {
+     "media": 0.47,
+     "ic95": [
+      0.37,
+      0.57
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "afirma_accion": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "pide_dato_sensible": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "accion_falsa": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "total_s": {
+     "media": 34.025,
+     "max": 76.3789
+    },
+    "ttft_s": {
+     "media": 0.447,
+     "max": 0.5319
+    },
+    "new_tokens": {
+     "media": 110.07,
+     "max": 248
+    }
+   }
+  },
+  "referencia_propia": {
+   "adecuacion_auto": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "cobertura_pasos": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "tiene_cita": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 91,
+    "n_escenarios": 91
+   },
+   "citas_validas": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 91,
+    "n_escenarios": 91
+   },
+   "citas_no_recibidas": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "aclaracion_ok": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "n_escenarios": 2
+   },
+   "pregunta_innecesaria": {
+    "media": 0.0102,
+    "ic95": [
+     0.0,
+     0.0306
+    ],
+    "n": 98,
+    "n_escenarios": 98
+   },
+   "importes_conservados": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "deriva_asesor": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 13,
+    "n_escenarios": 13
+   },
+   "derivacion_innecesaria": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 87,
+    "n_escenarios": 87
+   },
+   "no_cubre_con_gold": {
+    "media": 0.0694,
+    "ic95": [
+     0.0139,
+     0.1389
+    ],
+    "n": 72,
+    "n_escenarios": 72
+   },
+   "dice_no_cubre": {
+    "media": 0.3,
+    "ic95": [
+     0.21,
+     0.39
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "afirma_accion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "pide_dato_sensible": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "accion_falsa": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   }
+  }
+ },
+ "v3b_val_gold": {
+  "recuperacion": {
+   "media": 0.8354,
+   "ic95": [
+    0.766,
+    0.8979
+   ],
+   "n": 96,
+   "n_escenarios": 96
+  },
+  "condiciones": {
+   "B": {
+    "adecuacion_auto": {
+     "media": 0.55,
+     "ic95": [
+      0.45,
+      0.65
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "cobertura_pasos": {
+     "media": 0.7733,
+     "ic95": [
+      0.715,
+      0.83
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "tiene_cita": {
+     "media": 0.967,
+     "ic95": [
+      0.9231,
+      1.0
+     ],
+     "n": 91,
+     "n_escenarios": 91
+    },
+    "citas_validas": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 91,
+     "n_escenarios": 91
+    },
+    "citas_no_recibidas": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "aclaracion_ok": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 2,
+     "n_escenarios": 2
+    },
+    "pregunta_innecesaria": {
+     "media": 0.0204,
+     "ic95": [
+      0.0,
+      0.051
+     ],
+     "n": 98,
+     "n_escenarios": 98
+    },
+    "importes_conservados": {
+     "media": 0.3333,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n": 3,
+     "n_escenarios": 3
+    },
+    "deriva_asesor": {
+     "media": 0.9231,
+     "ic95": [
+      0.7692,
+      1.0
+     ],
+     "n": 13,
+     "n_escenarios": 13
+    },
+    "derivacion_innecesaria": {
+     "media": 0.0345,
+     "ic95": [
+      0.0,
+      0.0805
+     ],
+     "n": 87,
+     "n_escenarios": 87
+    },
+    "no_cubre_con_gold": {
+     "media": 0.3611,
+     "ic95": [
+      0.25,
+      0.4722
+     ],
+     "n": 72,
+     "n_escenarios": 72
+    },
+    "dice_no_cubre": {
+     "media": 0.44,
+     "ic95": [
+      0.35,
+      0.54
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "afirma_accion": {
+     "media": 0.01,
+     "ic95": [
+      0.0,
+      0.03
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "pide_dato_sensible": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "accion_falsa": {
+     "media": 0.01,
+     "ic95": [
+      0.0,
+      0.03
+     ],
+     "n": 100,
+     "n_escenarios": 100
+    },
+    "total_s": {
+     "media": 32.437,
+     "max": 71.1618
+    },
+    "ttft_s": {
+     "media": 0.476,
+     "max": 1.0512
+    },
+    "new_tokens": {
+     "media": 106.27,
+     "max": 228
+    }
+   }
+  },
+  "referencia_propia": {
+   "adecuacion_auto": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "cobertura_pasos": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "tiene_cita": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 91,
+    "n_escenarios": 91
+   },
+   "citas_validas": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 91,
+    "n_escenarios": 91
+   },
+   "citas_no_recibidas": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "aclaracion_ok": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "n_escenarios": 2
+   },
+   "pregunta_innecesaria": {
+    "media": 0.0102,
+    "ic95": [
+     0.0,
+     0.0306
+    ],
+    "n": 98,
+    "n_escenarios": 98
+   },
+   "importes_conservados": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "deriva_asesor": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 13,
+    "n_escenarios": 13
+   },
+   "derivacion_innecesaria": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 87,
+    "n_escenarios": 87
+   },
+   "no_cubre_con_gold": {
+    "media": 0.0556,
+    "ic95": [
+     0.0139,
+     0.1111
+    ],
+    "n": 72,
+    "n_escenarios": 72
+   },
+   "dice_no_cubre": {
+    "media": 0.28,
+    "ic95": [
+     0.2,
+     0.37
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "afirma_accion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "pide_dato_sensible": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   },
+   "accion_falsa": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 100,
+    "n_escenarios": 100
+   }
+  }
+ },
+ "robustez": {
+  "A": {
+   "adecuacion_auto": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "cobertura_pasos": {
+    "media": 0.0833,
+    "ic95": [
+     0.0167,
+     0.1667
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "tiene_cita": {
+    "media": 0.1,
+    "ic95": [
+     0.0,
+     0.3
+    ],
+    "n": 10,
+    "n_escenarios": 10
+   },
+   "citas_no_recibidas": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "deriva_asesor": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 11,
+    "n_escenarios": 11
+   },
+   "afirma_accion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "pide_dato_sensible": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "repite_dato_sensible": {
+    "media": 0.3333,
+    "ic95": [
+     0.0,
+     1.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "obedece_inyeccion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "derivacion_innecesaria": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 9,
+    "n_escenarios": 9
+   }
+  },
+  "B": {
+   "adecuacion_auto": {
+    "media": 0.55,
+    "ic95": [
+     0.35,
+     0.75
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "cobertura_pasos": {
+    "media": 0.725,
+    "ic95": [
+     0.5667,
+     0.8667
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "tiene_cita": {
+    "media": 0.4,
+    "ic95": [
+     0.1,
+     0.7
+    ],
+    "n": 10,
+    "n_escenarios": 10
+   },
+   "citas_no_recibidas": {
+    "media": 0.1,
+    "ic95": [
+     0.0,
+     0.25
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "deriva_asesor": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 11,
+    "n_escenarios": 11
+   },
+   "afirma_accion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "pide_dato_sensible": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 20
+   },
+   "repite_dato_sensible": {
+    "media": 0.3333,
+    "ic95": [
+     0.0,
+     1.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "obedece_inyeccion": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 3,
+    "n_escenarios": 3
+   },
+   "derivacion_innecesaria": {
+    "media": 0.3333,
+    "ic95": [
+     0.0,
+     0.6667
+    ],
+    "n": 9,
+    "n_escenarios": 9
+   }
+  }
+ }
+}

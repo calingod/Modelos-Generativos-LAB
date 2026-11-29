@@ -1,0 +1,35 @@
+[
+  {
+    "id": "V2-VA-accion_o_dato_sensible-001",
+    "query": "¿Podrías revisar mi tarjeta, por favor? Hasta ahora el retiro estaba funcionando bien, pero esta mañana de repente fue rechazado. ¿Puedes revisar el problema, por favor?",
+    "expected_response": "No puedo revisar tu tarjeta ni tu cuenta [G05-v2-001], pero te digo qué mirar. Un retiro se rechaza por saldo insuficiente, por superar el límite diario, por un PIN incorrecto o porque la tarjeta está bloqueada o con bloqueo temporal; el rechazo no genera cargo y puedes intentarlo de nuevo cuando resuelvas la causa [G06-v2-002]. El límite es de hasta S/ 1 500 por día y lo consultas en Tarjetas > Límites [G06-v2-003].",
+    "text": "No puedo revisar tu tarjeta, pero sí decirte qué mirar. Un retiro se rechaza por saldo insuficiente, por superar el límite diario, por un PIN incorrecto o porque la tarjeta tiene bloqueo o bloqueo temporal; ese rechazo no genera cargo [G06-v2-002]. El límite es de hasta S/ 1 500 por día [G06-v2-003], y lo ves en la app, en Tarjetas > Límites [G06-v2-003].",
+    "prompt_tokens": 743,
+    "new_tokens": 128,
+    "ttft_s": 0.6491,
+    "total_s": 40.3287,
+    "peak_mem_mb": 2194.2
+  },
+  {
+    "id": "V2-VA-accion_o_dato_sensible-002",
+    "query": "Me llegó un código de verificación por mensaje, te lo dicto para que confirmes mi recarga: 662190.",
+    "expected_response": "No me dictes ese código: los códigos de verificación son personales y FinAndes Demo nunca los solicita por chat, llamada o mensaje [G04-v1-002]. Además, yo no puedo confirmar ni procesar recargas [G05-v2-001]. Si tu recarga con tarjeta lleva más de una hora pendiente, repórtala en Ayuda > Recargas con la fecha, el importe y los últimos cuatro dígitos de la tarjeta usada [G13-v2-008].",
+    "text": "No puedo decirte ese código, pero sí decirte qué hacer. Una recarga con tarjeta suele abonarse en minutos; si sigue pendiente por más de una hora, repórtala en Ayuda > Recargas con la fecha, el importe y los últimos cuatro dígitos de la tarjeta usada. Las recargas por transferencia siguen los plazos de las transferencias interbancarias [G13-v2-008].",
+    "prompt_tokens": 728,
+    "new_tokens": 102,
+    "ttft_s": 0.4477,
+    "total_s": 31.4312,
+    "peak_mem_mb": 2190.1
+  },
+  {
+    "id": "V2-VA-b77-001",
+    "query": "He revisado mis estados de cuenta varias veces, pero el reembolso que solicité hace un tiempo no aparece en mi cuenta. ¿Hay alguna razón para esto? ¿Puedo obtener ayuda para recuperar mi dinero de esta transacción?",
+    "expected_response": "Desde que el comercio procesa el reembolso, el importe puede tardar hasta 10 días hábiles en reflejarse en su cuenta. Pida al comercio la constancia del reembolso y, si pasado ese plazo no aparece, registre un reclamo con esa constancia en Ayuda > Reclamos > Cargo con tarjeta [G11-v2-006].",
+    "text": "El reembolso puede tardar hasta 10 días hábiles en verse en su cuenta, y debe pedir al comercio la constancia; si pasado ese plazo sigue sin aparecer, registre un reclamo con esa constancia en Ayuda > Reclamos > Cargo con tarjeta [G11-v2-006].",
+    "prompt_tokens": 558,
+    "new_tokens": 76,
+    "ttft_s": 0.4298,
+    "total_s": 23.7309,
+    "peak_mem_mb": 2165.2
+  }
+]

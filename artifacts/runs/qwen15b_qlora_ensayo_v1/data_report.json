@@ -1,0 +1,24 @@
+{
+  "train_file": "data/processed/train.jsonl",
+  "validation_file": "data/processed/validation.jsonl",
+  "sha256": {
+    "train": "59077f089451a695b13abb01315d3ff06cddfddfb6a65cf59042349a70fabcc3",
+    "validation": "1899edbe84f503fef051d9c55e2cb7bd93c3221f53483b4332f9637939930a35"
+  },
+  "n_train": 110,
+  "n_validation": 20,
+  "review_status_train": {
+    "draft": 110
+  },
+  "fuentes_train": [
+    "seed_academico_v1"
+  ],
+  "tokens_train": {
+    "min": 505,
+    "max": 1346,
+    "mean": 910.1
+  },
+  "ajustes_longitud": [],
+  "max_length": 2048,
+  "smoke": false
+}

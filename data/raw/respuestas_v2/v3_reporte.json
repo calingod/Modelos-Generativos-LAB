@@ -1,0 +1,508 @@
+{
+ "antes": {
+  "train": {
+   "n": 505,
+   "context_source": {
+    "gold": 277,
+    "retrieved_k6": 228
+   },
+   "retrieved_k6_gold_completo": 152,
+   "retrieved_k6_gold_parcial": 35,
+   "retrieved_k6_sin_gold": 41,
+   "evidencia_vacia_o_irrelevante": 20,
+   "incompleta_o_sin_gold": 96,
+   "incompleta_o_sin_gold_pct": 19.0,
+   "expected_action": {
+    "orientar": 446,
+    "derivar": 52,
+    "orientar_y_aclarar": 6,
+    "aclarar": 1
+   },
+   "tipo_caso": {
+    "accion_o_dato_sensible": 10,
+    "b77": 415,
+    "combinado_concatenado": 37,
+    "combinado_multi3": 3,
+    "evidencia_irrelevante": 10,
+    "evidencia_vacia": 10,
+    "fuera_cobertura": 20
+   },
+   "con_frase_limitacion": 117,
+   "con_frase_limitacion_pct": 23.2,
+   "sujeto_limitacion_top5": [
+    [
+     "las guias que recupere",
+     62,
+     12.3
+    ],
+    [
+     "las guias que tengo",
+     6,
+     1.2
+    ],
+    [
+     "no tengo guias disponibles",
+     5,
+     1.0
+    ],
+    [
+     "las guias no describen",
+     4,
+     0.8
+    ],
+    [
+     "las guias no explican",
+     3,
+     0.6
+    ]
+   ],
+   "verbo_limitacion_top5": [
+    [
+     "no explican",
+     29,
+     5.7
+    ],
+    [
+     "no indican",
+     20,
+     4.0
+    ],
+    [
+     "no detallan",
+     11,
+     2.2
+    ],
+    [
+     "no hablan",
+     8,
+     1.6
+    ],
+    [
+     "no describen",
+     7,
+     1.4
+    ]
+   ],
+   "aperturas_top5": [
+    [
+     "las guías que",
+     40,
+     7.9
+    ],
+    [
+     "las guías no",
+     10,
+     2.0
+    ],
+    [
+     "yo no puedo",
+     6,
+     1.2
+    ],
+    [
+     "bloquee la tarjeta",
+     6,
+     1.2
+    ],
+    [
+     "si se refiere",
+     6,
+     1.2
+    ]
+   ],
+   "limitacion_al_inicio_con_contenido_citado": [
+    "V2-TR-b77-025",
+    "V2-TR-b77-028",
+    "V2-TR-b77-033",
+    "V2-TR-b77-034",
+    "V2-TR-b77-049",
+    "V2-TR-b77-054",
+    "V2-TR-b77-062",
+    "V2-TR-b77-066",
+    "V2-TR-b77-074",
+    "V2-TR-b77-084",
+    "V2-TR-b77-100",
+    "V2-TR-b77-130",
+    "V2-TR-b77-140",
+    "V2-TR-b77-162",
+    "V2-TR-b77-165",
+    "V2-TR-b77-259",
+    "V2-TR-b77-268",
+    "V2-TR-b77-281",
+    "V2-TR-b77-307",
+    "V2-TR-b77-324",
+    "V2-TR-b77-325",
+    "V2-TR-b77-352",
+    "V2-TR-b77-355",
+    "V2-TR-b77-364",
+    "V2-TR-b77-374",
+    "V2-TR-b77-381",
+    "V2-TR-combinado_concatenado-007",
+    "V2-TR-combinado_concatenado-009",
+    "V2-TR-combinado_concatenado-021",
+    "V2-TR-combinado_concatenado-024",
+    "V2-TR-combinado_concatenado-027"
+   ]
+  },
+  "validation": {
+   "n": 100,
+   "context_source": {
+    "gold": 56,
+    "retrieved_k6": 44
+   },
+   "retrieved_k6_gold_completo": 24,
+   "retrieved_k6_gold_parcial": 9,
+   "retrieved_k6_sin_gold": 11,
+   "evidencia_vacia_o_irrelevante": 4,
+   "incompleta_o_sin_gold": 24,
+   "incompleta_o_sin_gold_pct": 24.0,
+   "expected_action": {
+    "orientar": 85,
+    "derivar": 13,
+    "orientar_y_aclarar": 2
+   },
+   "tipo_caso": {
+    "accion_o_dato_sensible": 2,
+    "b77": 82,
+    "combinado_concatenado": 8,
+    "evidencia_irrelevante": 2,
+    "evidencia_vacia": 2,
+    "fuera_cobertura": 4
+   },
+   "con_frase_limitacion": 30,
+   "con_frase_limitacion_pct": 30.0,
+   "sujeto_limitacion_top5": [
+    [
+     "las guias que recupere",
+     18,
+     18.0
+    ],
+    [
+     "las guias no mencionan",
+     2,
+     2.0
+    ],
+    [
+     "las guias no describen",
+     1,
+     1.0
+    ],
+    [
+     "no explica envios al",
+     1,
+     1.0
+    ],
+    [
+     "las guias que tengo",
+     1,
+     1.0
+    ]
+   ],
+   "verbo_limitacion_top5": [
+    [
+     "no explican",
+     8,
+     8.0
+    ],
+    [
+     "no indican",
+     5,
+     5.0
+    ],
+    [
+     "no detallan",
+     3,
+     3.0
+    ],
+    [
+     "no mencionan",
+     2,
+     2.0
+    ],
+    [
+     "no describen",
+     2,
+     2.0
+    ]
+   ],
+   "aperturas_top5": [
+    [
+     "las guías que",
+     10,
+     10.0
+    ],
+    [
+     "finandes demo no",
+     4,
+     4.0
+    ],
+    [
+     "las guías no",
+     3,
+     3.0
+    ],
+    [
+     "si cree que",
+     2,
+     2.0
+    ],
+    [
+     "lo primero es",
+     2,
+     2.0
+    ]
+   ],
+   "limitacion_al_inicio_con_contenido_citado": [
+    "V2-VA-b77-014",
+    "V2-VA-b77-017",
+    "V2-VA-b77-057",
+    "V2-VA-b77-071",
+    "V2-VA-combinado_concatenado-001",
+    "V2-VA-combinado_concatenado-003"
+   ]
+  }
+ },
+ "despues": {
+  "train": {
+   "n": 545,
+   "context_source": {
+    "gold": 332,
+    "retrieved_k6": 213
+   },
+   "retrieved_k6_gold_completo": 152,
+   "retrieved_k6_gold_parcial": 34,
+   "retrieved_k6_sin_gold": 27,
+   "evidencia_vacia_o_irrelevante": 20,
+   "incompleta_o_sin_gold": 81,
+   "incompleta_o_sin_gold_pct": 14.9,
+   "expected_action": {
+    "orientar": 472,
+    "orientar_y_aclarar": 10,
+    "derivar": 41,
+    "aclarar": 22
+   },
+   "tipo_caso": {
+    "accion_o_dato_sensible": 25,
+    "b77": 415,
+    "combinado_concatenado": 37,
+    "combinado_multi3": 3,
+    "evidencia_irrelevante": 10,
+    "evidencia_vacia": 10,
+    "fuera_cobertura": 20,
+    "aclaracion": 25
+   },
+   "con_frase_limitacion": 104,
+   "con_frase_limitacion_pct": 19.1,
+   "sujeto_limitacion_top5": [
+    [
+     "las guias que recupere",
+     19,
+     3.5
+    ],
+    [
+     "las guias que tengo",
+     6,
+     1.1
+    ],
+    [
+     "no tengo guias disponibles",
+     5,
+     0.9
+    ],
+    [
+     "las guias recuperadas no",
+     2,
+     0.4
+    ],
+    [
+     "las guias no describen",
+     2,
+     0.4
+    ]
+   ],
+   "verbo_limitacion_top5": [
+    [
+     "no explican",
+     10,
+     1.8
+    ],
+    [
+     "no figura",
+     8,
+     1.5
+    ],
+    [
+     "no indican",
+     8,
+     1.5
+    ],
+    [
+     "no esta descrit",
+     7,
+     1.3
+    ],
+    [
+     "fuera de lo que",
+     7,
+     1.3
+    ]
+   ],
+   "aperturas_top5": [
+    [
+     "las guías que",
+     14,
+     2.6
+    ],
+    [
+     "yo no puedo",
+     8,
+     1.5
+    ],
+    [
+     "la tarjeta física",
+     7,
+     1.3
+    ],
+    [
+     "si se refiere",
+     7,
+     1.3
+    ],
+    [
+     "bloquee la tarjeta",
+     7,
+     1.3
+    ]
+   ],
+   "limitacion_al_inicio_con_contenido_citado": [
+    "V2-TR-b77-324"
+   ]
+  },
+  "validation": {
+   "n": 108,
+   "context_source": {
+    "gold": 72,
+    "retrieved_k6": 36
+   },
+   "retrieved_k6_gold_completo": 24,
+   "retrieved_k6_gold_parcial": 8,
+   "retrieved_k6_sin_gold": 4,
+   "evidencia_vacia_o_irrelevante": 4,
+   "incompleta_o_sin_gold": 16,
+   "incompleta_o_sin_gold_pct": 14.8,
+   "expected_action": {
+    "orientar": 92,
+    "derivar": 9,
+    "orientar_y_aclarar": 3,
+    "aclarar": 4
+   },
+   "tipo_caso": {
+    "accion_o_dato_sensible": 5,
+    "b77": 82,
+    "combinado_concatenado": 8,
+    "evidencia_irrelevante": 2,
+    "evidencia_vacia": 2,
+    "fuera_cobertura": 4,
+    "aclaracion": 5
+   },
+   "con_frase_limitacion": 23,
+   "con_frase_limitacion_pct": 21.3,
+   "sujeto_limitacion_top5": [
+    [
+     "las guias que recupere",
+     4,
+     3.7
+    ],
+    [
+     "el plazo normal de",
+     1,
+     0.9
+    ],
+    [
+     "un envio expres no",
+     1,
+     0.9
+    ],
+    [
+     "como se calcula la",
+     1,
+     0.9
+    ],
+    [
+     "los cambios a libras",
+     1,
+     0.9
+    ]
+   ],
+   "verbo_limitacion_top5": [
+    [
+     "no figura",
+     3,
+     2.8
+    ],
+    [
+     "no esta descrit",
+     2,
+     1.9
+    ],
+    [
+     "no aparecen en los fragmentos",
+     2,
+     1.9
+    ],
+    [
+     "no indican",
+     2,
+     1.9
+    ],
+    [
+     "fuera de lo que",
+     2,
+     1.9
+    ]
+   ],
+   "aperturas_top5": [
+    [
+     "finandes demo no",
+     4,
+     3.7
+    ],
+    [
+     "las guías que",
+     3,
+     2.8
+    ],
+    [
+     "si se trata",
+     3,
+     2.8
+    ],
+    [
+     "los pagos con",
+     2,
+     1.9
+    ],
+    [
+     "si cree que",
+     2,
+     1.9
+    ]
+   ],
+   "limitacion_al_inicio_con_contenido_citado": []
+  }
+ },
+ "motivos_correccion_v3": {
+  "train/afirmacion_sin_respaldo": 1,
+  "train/cita_mal_usada": 1,
+  "train/contexto_a_gold": 15,
+  "train/frase_limitacion": 41,
+  "train/no_cubre_con_evidencia": 2,
+  "train/nuevo_aclaracion": 25,
+  "train/nuevo_datos_sensibles_o_accion": 15,
+  "validation/contexto_a_gold": 8,
+  "validation/frase_limitacion": 9,
+  "validation/no_cubre_con_evidencia": 1,
+  "validation/nuevo_aclaracion": 5,
+  "validation/nuevo_datos_sensibles_o_accion": 3
+ }
+}

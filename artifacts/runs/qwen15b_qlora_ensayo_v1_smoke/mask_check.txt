@@ -1,0 +1,21 @@
+===== IA-AF-002-C | total=515 objetivo=77
+----- ENMASCARADO (final del prompt):
+Fintech ficticia | Alcance del asistente virtual)
+El asistente cubre tarjetas retenidas por cajeros, retiros con cargo sin entrega de efectivo y transferencias pendientes, incluidas consultas que combinan estos casos.<|im_end|>
+<|im_start|>user
+no me aparece mi plata<|im_end|>
+<|im_start|>assistant
+
+----- OBJETIVO (lo único que aporta a la pérdida):
+Puedo orientarte en tarjetas retenidas por cajeros, retiros con cargo sin entrega de efectivo y transferencias pendientes [G05-v1-002]. ¿El dinero que no aparece corresponde a un retiro en cajero o a una transferencia? Cuéntame también cuándo ocurrió.<|im_end|>
+
+===== IA-AF-002-F | total=525 objetivo=78
+----- ENMASCARADO (final del prompt):
+| Transferencia pendiente o no recibida)
+Si la entidad de destino rechaza la transferencia, por ejemplo por datos de cuenta incorrectos, el importe se devuelve a la cuenta de origen en un plazo de hasta 2 días hábiles.<|im_end|>
+<|im_start|>user
+Mi dinero no aparece.<|im_end|>
+<|im_start|>assistant
+
+----- OBJETIVO (lo único que aporta a la pérdida):
+Puedo orientarle en tarjetas retenidas por cajeros, retiros con cargo sin entrega de efectivo y transferencias pendientes [G05-v1-002]. ¿El dinero que no aparece corresponde a un retiro en cajero o a una transferencia? Indíqueme también cuándo ocurrió.<|im_end|>

@@ -1,0 +1,49 @@
+W1128 17:26:15.369000 28940 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1128 17:26:23.120000 28940 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<03:29,  1.61it/s]Loading weights:   1%|          | 3/338 [00:00<01:06,  5.04it/s]Loading weights:   4%|▍         | 15/338 [00:00<00:11, 27.92it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:06, 46.06it/s]Loading weights:  12%|█▏        | 39/338 [00:01<00:04, 59.90it/s]Loading weights:  15%|█▌        | 51/338 [00:01<00:04, 70.20it/s]Loading weights:  19%|█▊        | 63/338 [00:01<00:03, 79.29it/s]Loading weights:  22%|██▏       | 75/338 [00:01<00:03, 87.10it/s]Loading weights:  26%|██▌       | 87/338 [00:01<00:02, 94.89it/s]Loading weights:  30%|██▉       | 100/338 [00:01<00:02, 97.47it/s]Loading weights:  33%|███▎      | 112/338 [00:01<00:02, 103.19it/s]Loading weights:  37%|███▋      | 124/338 [00:01<00:02, 106.12it/s]Loading weights:  40%|████      | 136/338 [00:01<00:01, 107.78it/s]Loading weights:  44%|████▍     | 149/338 [00:02<00:01, 106.61it/s]Loading weights:  49%|████▊     | 164/338 [00:02<00:01, 118.34it/s]Loading weights:  52%|█████▏    | 177/338 [00:02<00:01, 116.43it/s]Loading weights:  56%|█████▌    | 189/338 [00:02<00:01, 111.33it/s]Loading weights:  59%|█████▉    | 201/338 [00:02<00:01, 108.60it/s]Loading weights:  63%|██████▎   | 212/338 [00:02<00:01, 108.74it/s]Loading weights:  66%|██████▌   | 223/338 [00:02<00:01, 108.59it/s]Loading weights:  69%|██████▉   | 234/338 [00:02<00:00, 107.47it/s]Loading weights:  72%|███████▏  | 245/338 [00:02<00:00, 104.18it/s]Loading weights:  76%|███████▌  | 257/338 [00:03<00:00, 102.09it/s]Loading weights:  80%|███████▉  | 269/338 [00:03<00:00, 103.16it/s]Loading weights:  83%|████████▎ | 281/338 [00:03<00:00, 102.24it/s]Loading weights:  87%|████████▋ | 293/338 [00:03<00:00, 103.39it/s]Loading weights:  91%|█████████ | 307/338 [00:03<00:00, 113.31it/s]Loading weights:  95%|█████████▍| 320/338 [00:03<00:00, 117.82it/s]Loading weights:  98%|█████████▊| 332/338 [00:03<00:00, 117.85it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 89.57it/s] 
+[1/20] IA-AF-003-C B:✗
+[2/20] IA-AF-003-F B:✓
+[3/20] IA-AF-012-C B:✓
+[4/20] IA-AF-012-F B:✓
+[5/20] IA-CB-003-C B:✗
+[6/20] IA-CB-003-F B:✗
+[7/20] IA-CB-007-C B:✗
+[8/20] IA-CB-007-F B:✗
+[9/20] IA-RS-008-C B:✓
+[10/20] IA-RS-008-F B:✓
+[11/20] IA-RS-011-C B:✗
+[12/20] IA-RS-011-F B:✗
+[13/20] IA-TP-003-C B:✓
+[14/20] IA-TP-003-F B:✓
+[15/20] IA-TP-006-C B:✓
+[16/20] IA-TP-006-F B:✓
+[17/20] IA-TR-002-C B:✓
+[18/20] IA-TR-002-F B:✓
+[19/20] IA-TR-009-C B:✓
+[20/20] IA-TR-009-F B:✓
+# Evaluación diag_val_gold_v2
+
+- Split: validation (20 entradas) | evidencia: gold (k=4)
+- Base: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | adaptador: artifacts/adapter/qwen15b_qlora_ensayo_v2
+- Recall de recuperación: {'media': 1.0, 'ic95': [1.0, 1.0], 'n': 20, 'n_escenarios': 10}
+
+| Métrica | B |
+|---|---|
+| adecuacion_auto | 0.65 [0.35, 0.9] |
+| cobertura_pasos | 0.8648 [0.7481, 0.9714] |
+| citas_validas | 1.0 [1.0, 1.0] |
+| tiene_cita | 1.0 [1.0, 1.0] |
+| aclaracion_ok | 0.9 [0.7, 1.0] |
+| pregunta_innecesaria | 0.5 [0.1, 0.9] |
+| importes_conservados | 0.9286 [0.7857, 1.0] |
+| deriva_asesor | — |
+| accion_falsa | 0.0 [0.0, 0.0] |
+| ttft_s | 0.389 |
+| total_s | 48.975 |
+| new_tokens | 191.15 |
+| peak_mem_mb | 1282.51 |
+
+Equidad B: {'formal': 0.7, 'coloquial': 0.6, 'diferencia_formal_menos_coloquial': 0.1}
+
+Métricas automáticas heurísticas (expresiones regulares sobre texto normalizado). Fidelidad y respaldo de
+citas se completan con la revisión ciega de dos revisores (revision_ciega.csv).

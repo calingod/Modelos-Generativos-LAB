@@ -1,0 +1,18 @@
+{
+  "finished_at": "2026-11-28T16:27:52",
+  "train_seconds": 616.8,
+  "global_steps": 21,
+  "train_loss": 0.799605321316492,
+  "final_eval": {
+    "eval_loss": 0.7221431732177734,
+    "eval_runtime": 8.8258,
+    "eval_samples_per_second": 2.266,
+    "eval_steps_per_second": 2.266,
+    "epoch": 3.0
+  },
+  "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_ensayo_v1\\checkpoint-21",
+  "best_eval_loss": 0.7221431732177734,
+  "peak_mem_mb": 4622.1,
+  "trainable_params": 4358144,
+  "adapter_dir": "artifacts\\adapter\\qwen15b_qlora_ensayo_v1"
+}

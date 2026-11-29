@@ -1,0 +1,89 @@
+{
+ "n": 150,
+ "escenarios": 75,
+ "por_categoria": {
+  "tarjeta_retenida": 30,
+  "retiro_sin_efectivo": 30,
+  "transferencia_pendiente": 30,
+  "incidentes_combinados": 30,
+  "ambiguedad_fuera_cobertura": 30
+ },
+ "por_variante": {
+  "formal": 75,
+  "coloquial": 75
+ },
+ "por_categoria_variante": {
+  "tarjeta_retenida|formal": 15,
+  "tarjeta_retenida|coloquial": 15,
+  "retiro_sin_efectivo|formal": 15,
+  "retiro_sin_efectivo|coloquial": 15,
+  "transferencia_pendiente|formal": 15,
+  "transferencia_pendiente|coloquial": 15,
+  "incidentes_combinados|formal": 15,
+  "incidentes_combinados|coloquial": 15,
+  "ambiguedad_fuera_cobertura|formal": 15,
+  "ambiguedad_fuera_cobertura|coloquial": 15
+ },
+ "por_accion": {
+  "orientar": 66,
+  "orientar_y_aclarar": 54,
+  "derivar": 24,
+  "aclarar": 6
+ },
+ "origen_consulta": {
+  "banking77": 75,
+  "redactada_equipo": 75
+ },
+ "consultas_reales_adaptadas": 8,
+ "rotulos_usados": {
+  "tarjeta_retenida": {
+   "card_swallowed (tarjeta_tragada)": 9,
+   "card_swallowed (tarjeta tragada)": 5,
+   "card_swallowed (tarjeta_tragada.)": 1
+  },
+  "retiro_sin_efectivo": {
+   "wrong_amount_of_cash_received (monto_incorrecto_de_efectivo_recibido)": 6,
+   "wrong_amount_of_cash_received (cantidad incorrecta de efectivo recibido)": 1,
+   "pending_cash_withdrawal (retiro de efectivo pendiente)": 1,
+   "pending_cash_withdrawal (retiro_de_efectivo_pendiente)": 6,
+   "pending_cash_withdrawal (retirada_de_efectivo_en_espera)": 1
+  },
+  "transferencia_pendiente": {
+   "pending_transfer (transferencia pendiente)": 7,
+   "transfer_not_received_by_recipient (transferencia_no_recibida_por_el_destinatario)": 3,
+   "transfer_not_received_by_recipient (transferencia_no_recibida_por_el_destinatario.)": 2,
+   "transfer_timing (tiempo de transferencia)": 2,
+   "transfer_timing (tiempo_de_transferencia)": 1
+  },
+  "incidentes_combinados": {
+   "card_swallowed (tarjeta_tragada)": 5,
+   "wrong_amount_of_cash_received (cantidad_incorrecta_de_efectivo_recibida)": 1,
+   "card_swallowed (tarjeta_digerida)": 1,
+   "wrong_amount_of_cash_received (monto_de_efectivo_recibido_incorrecto)": 1,
+   "pending_cash_withdrawal (retirada_de_efectivo_pendiente)": 1,
+   "wrong_amount_of_cash_received (monto_incorrecto_de_efectivo_recibido)": 7,
+   "card_swallowed (tarjeta tragada)": 4,
+   "pending_transfer (transferencia pendiente)": 3,
+   "transfer_not_received_by_recipient (transferencia_no_recibida_por_el_destinatario)": 5,
+   "pending_transfer (transferencia pendiente.)": 1,
+   "wrong_amount_of_cash_received (cantidad incorrecta de efectivo recibido)": 1
+  },
+  "ambiguedad_fuera_cobertura": {
+   "tipo_de_cambio (tipo de cambio)": 3,
+   "tipo_de_cambio (tasa_de_cambio)": 1,
+   "recarga_automatica (recarga_automatica)": 1,
+   "limites_de_recarga (límites_de_recarga)": 1,
+   "recarga_efectivo_cheque (recargar_con_efectivo_o_cheque)": 1,
+   "recarga_con_tarjeta (topping_up_by_card)": 2,
+   "cargo_por_transferencia (cargo_por_transferencia)": 2,
+   "cargo_por_retiro (cargo_por_retiro_en_efectivo)": 2,
+   "tarjeta_no_funciona (tarjeta_no_funciona)": 2
+  }
+ },
+ "errores_esquema": {},
+ "duplicados_o_casi": [],
+ "n_tokens": {
+  "max": 1526,
+  "max_respuesta": 465
+ }
+}

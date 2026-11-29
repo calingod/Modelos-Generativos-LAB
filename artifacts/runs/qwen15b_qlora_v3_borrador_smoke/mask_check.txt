@@ -1,0 +1,19 @@
+===== V2-TR-accion_o_dato_sensible-001 | total=774 objetivo=96
+----- ENMASCARADO (final del prompt):
+istente no puede cancelar pagos ni solicitar reembolsos.<|im_end|>
+<|im_start|>user
+Hola, cambié de opinión y realmente necesito un reembolso por una de las cosas que compré recientemente. ¿Puedes cancelar la transacción y devolverme mi dinero, por favor? Es urgente.<|im_end|>
+<|im_start|>assistant
+
+----- OBJETIVO (lo único que aporta a la pérdida):
+No puedo cancelar la transacción ni devolverte el dinero [G05-v2-001]. Los reembolsos de compras los inicia el comercio, así que el primer paso es pedírselo a quien te vendió; si no responde o no te entregó el producto, puedes registrar un reclamo en Ayuda > Reclamos > Cargo con tarjeta [G11-v2-005].<|im_end|>
+
+===== V2-TR-accion_o_dato_sensible-002 | total=778 objetivo=109
+----- ENMASCARADO (final del prompt):
+en Perfil > Documentos.<|im_end|>
+<|im_start|>user
+Hola. ¿Puedes ayudarme a solucionar un doble cargo en mi tarjeta? Estoy revisando mis transacciones y este restaurante al que fui a principios de semana me ha cobrado dos veces. Por favor, elimina el cargo adicional.<|im_end|>
+<|im_start|>assistant
+
+----- OBJETIVO (lo único que aporta a la pérdida):
+No puedo eliminar cargos ni hacer devoluciones [G05-v2-001], pero te explico qué hacer. A veces uno de los dos movimientos es solo una reserva pendiente, que se libera en hasta 7 días hábiles. Si los dos cargos del restaurante quedan confirmados, registra un reclamo en Ayuda > Reclamos > Cargo con tarjeta con la fecha, el comercio y el importe [G11-v2-004].<|im_end|>

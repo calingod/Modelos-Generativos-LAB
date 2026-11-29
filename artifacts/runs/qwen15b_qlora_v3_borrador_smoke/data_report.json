@@ -1,0 +1,26 @@
+{
+  "train_file": "data/processed/train.jsonl",
+  "validation_file": "data/processed/validation.jsonl",
+  "sha256": {
+    "train": "57c86f52a2b34ca2463b70affb13824c69108f00629fc777abfc9b83fff79a0c",
+    "validation": "c22a4279f5f98520f69474d9465e05c47fe699897d84360b225d6de1d58fc5c7"
+  },
+  "n_train": 16,
+  "n_validation": 4,
+  "review_status_train": {
+    "draft": 16
+  },
+  "fuentes_train": [
+    "banking77_es_la",
+    "multi3nlu_es_banking",
+    "redactado_equipo"
+  ],
+  "tokens_train": {
+    "min": 563,
+    "max": 1164,
+    "mean": 805.2
+  },
+  "ajustes_longitud": [],
+  "max_length": 1536,
+  "smoke": true
+}

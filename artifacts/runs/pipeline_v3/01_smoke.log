@@ -1,0 +1,88 @@
+$ C:\Users\Marlon\Downloads\intentaug\.venv\Scripts\python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml --smoke
+PYTORCH_CUDA_ALLOC_CONF=per_process_memory_fraction:0.85,garbage_collection_threshold:0.7,max_split_size_mb:128
+
+W1128 23:46:36.750000 15208 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+{
+ "python": "3.12.10",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "packages": {
+  "torch": "2.11.0+cu128",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "trl": "1.19.0",
+  "accelerate": "1.16.0",
+  "bitsandbytes": "0.50.2",
+  "datasets": "5.2.0",
+  "huggingface_hub": "2.5.0",
+  "safetensors": "0.8.0"
+ },
+ "cuda_available": true,
+ "torch_cuda": "12.8",
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "vram_gb": 8.0,
+ "capability": "8.9",
+ "bf16_supported": true,
+ "n_gpus": 1
+}
+Base: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+Máscara OK: {"ejemplos": [{"id": "V2-TR-accion_o_dato_sensible-001", "tokens": 774, "objetivo": 96, "padding_enmascarado": true, "termina_en": "].<|im_end|>"}, {"id": "V2-TR-accion_o_dato_sensible-002", "tokens": 778, "objetivo": 109, "padding_enmascarado": true, "termina_en": "].<|im_end|>"}]}
+W1128 23:46:44.658000 15208 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:31,  2.22it/s]Loading weights:   1%|          | 4/338 [00:00<00:39,  8.44it/s]Loading weights:   5%|▍         | 16/338 [00:00<00:09, 34.71it/s]Loading weights:   8%|▊         | 28/338 [00:00<00:05, 55.70it/s]Loading weights:  12%|█▏        | 40/338 [00:00<00:04, 71.06it/s]Loading weights:  15%|█▌        | 52/338 [00:01<00:03, 82.54it/s]Loading weights:  19%|█▉        | 64/338 [00:01<00:03, 90.88it/s]Loading weights:  22%|██▏       | 76/338 [00:01<00:02, 95.77it/s]Loading weights:  26%|██▌       | 88/338 [00:01<00:02, 100.99it/s]Loading weights:  30%|██▉       | 100/338 [00:01<00:02, 105.22it/s]Loading weights:  33%|███▎      | 112/338 [00:01<00:02, 107.58it/s]Loading weights:  37%|███▋      | 124/338 [00:01<00:01, 109.83it/s]Loading weights:  40%|████      | 136/338 [00:01<00:01, 105.07it/s]Loading weights:  44%|████▍     | 149/338 [00:01<00:01, 104.30it/s]Loading weights:  48%|████▊     | 163/338 [00:01<00:01, 113.81it/s]Loading weights:  52%|█████▏    | 176/338 [00:02<00:01, 118.20it/s]Loading weights:  56%|█████▌    | 189/338 [00:02<00:01, 118.92it/s]Loading weights:  60%|█████▉    | 202/338 [00:02<00:01, 121.81it/s]Loading weights:  64%|██████▎   | 215/338 [00:02<00:01, 118.93it/s]Loading weights:  67%|██████▋   | 227/338 [00:02<00:00, 117.92it/s]Loading weights:  71%|███████   | 239/338 [00:02<00:00, 116.70it/s]Loading weights:  74%|███████▍  | 251/338 [00:02<00:00, 116.17it/s]Loading weights:  78%|███████▊  | 265/338 [00:02<00:00, 122.67it/s]Loading weights:  82%|████████▏ | 278/338 [00:02<00:00, 123.75it/s]Loading weights:  86%|████████▌ | 291/338 [00:03<00:00, 112.32it/s]Loading weights:  90%|████████▉ | 303/338 [00:03<00:00, 111.75it/s]Loading weights:  93%|█████████▎| 315/338 [00:03<00:00, 111.32it/s]Loading weights:  97%|█████████▋| 327/338 [00:03<00:00, 110.02it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 96.89it/s] 
+C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\peft\utils\other.py:215: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v1.2. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(
+Parámetros entrenables: 18,464,768 de 907,081,216 (2.036 %)
+C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\transformers\training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+C:\Users\Marlon\Downloads\intentaug\.venv\Lib\site-packages\transformers\training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 151643}.
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|██        | 1/5 [00:07<00:31,  7.84s/it]                                             {'loss': '0.979', 'grad_norm': '1.177', 'learning_rate': '0', 'epoch': '0.25'}
+ 20%|██        | 1/5 [00:07<00:31,  7.84s/it] 40%|████      | 2/5 [00:14<00:21,  7.21s/it]                                             {'loss': '0.9905', 'grad_norm': '1.226', 'learning_rate': '0.0002', 'epoch': '0.5'}
+ 40%|████      | 2/5 [00:14<00:21,  7.21s/it] 60%|██████    | 3/5 [00:21<00:13,  6.96s/it]                                             {'loss': '1.195', 'grad_norm': '1.144', 'learning_rate': '0.0001707', 'epoch': '0.75'}
+ 60%|██████    | 3/5 [00:21<00:13,  6.96s/it] 80%|████████  | 4/5 [00:28<00:06,  6.96s/it]                                             {'loss': '0.8746', 'grad_norm': '1.05', 'learning_rate': '0.0001', 'epoch': '1'}
+ 80%|████████  | 4/5 [00:28<00:06,  6.96s/it]100%|██████████| 5/5 [00:34<00:00,  6.80s/it]                                             {'loss': '0.8853', 'grad_norm': '0.9018', 'learning_rate': '2.929e-05', 'epoch': '1.25'}
+100%|██████████| 5/5 [00:34<00:00,  6.80s/it]
+  0%|          | 0/4 [00:00<?, ?it/s][A
+ 50%|█████     | 2/4 [00:00<00:00,  4.98it/s][A
+ 75%|███████▌  | 3/4 [00:00<00:00,  3.49it/s][A
+100%|██████████| 4/4 [00:01<00:00,  2.95it/s][A                                             
+                                             [A{'eval_loss': '0.7742', 'eval_runtime': '1.726', 'eval_samples_per_second': '2.317', 'eval_steps_per_second': '2.317', 'epoch': '1.25'}
+100%|██████████| 5/5 [00:36<00:00,  6.80s/it]
+100%|██████████| 4/4 [00:01<00:00,  2.95it/s][A
+                                             [AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+                                             {'train_runtime': '38.79', 'train_samples_per_second': '0.516', 'train_steps_per_second': '0.129', 'train_loss': '0.9848', 'epoch': '1.25'}
+100%|██████████| 5/5 [00:38<00:00,  6.80s/it]100%|██████████| 5/5 [00:39<00:00,  7.82s/it]
+  0%|          | 0/4 [00:00<?, ?it/s] 50%|█████     | 2/4 [00:00<00:00,  4.30it/s] 75%|███████▌  | 3/4 [00:00<00:00,  2.89it/s]100%|██████████| 4/4 [00:01<00:00,  2.57it/s]100%|██████████| 4/4 [00:01<00:00,  2.77it/s]
+{
+ "finished_at": "2026-11-28T23:47:35",
+ "train_seconds": 39.5,
+ "global_steps": 5,
+ "train_loss": 0.9848312377929688,
+ "final_eval": {
+  "eval_loss": 0.7741761207580566,
+  "eval_runtime": 2.0633,
+  "eval_samples_per_second": 1.939,
+  "eval_steps_per_second": 1.939,
+  "epoch": 1.25
+ },
+ "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_v3_borrador_smoke\\checkpoint-5",
+ "best_eval_loss": 0.7741761207580566,
+ "peak_mem_mb": 4393.5,
+ "trainable_params": 18464768,
+ "adapter_dir": "artifacts\\adapter\\qwen15b_qlora_v3_borrador_smoke"
+}
+
+Prueba de recarga desde disco...
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:28,  2.27it/s]Loading weights:   1%|▏         | 5/338 [00:00<00:29, 11.47it/s]Loading weights:   5%|▌         | 17/338 [00:00<00:08, 37.62it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:05, 55.70it/s]Loading weights:  12%|█▏        | 41/338 [00:00<00:04, 68.94it/s]Loading weights:  16%|█▌        | 53/338 [00:01<00:03, 77.80it/s]Loading weights:  19%|█▉        | 65/338 [00:01<00:03, 84.44it/s]Loading weights:  23%|██▎       | 77/338 [00:01<00:02, 89.52it/s]Loading weights:  26%|██▋       | 89/338 [00:01<00:02, 92.72it/s]Loading weights:  30%|██▉       | 101/338 [00:01<00:02, 95.11it/s]Loading weights:  33%|███▎      | 113/338 [00:01<00:02, 96.63it/s]Loading weights:  37%|███▋      | 125/338 [00:01<00:02, 97.60it/s]Loading weights:  41%|████      | 137/338 [00:01<00:02, 98.25it/s]Loading weights:  44%|████▍     | 149/338 [00:01<00:01, 100.24it/s]Loading weights:  48%|████▊     | 161/338 [00:02<00:01, 102.02it/s]Loading weights:  51%|█████     | 173/338 [00:02<00:01, 99.42it/s] Loading weights:  55%|█████▍    | 185/338 [00:02<00:01, 99.45it/s]Loading weights:  58%|█████▊    | 197/338 [00:02<00:01, 99.84it/s]Loading weights:  62%|██████▏   | 209/338 [00:02<00:01, 99.23it/s]Loading weights:  65%|██████▌   | 221/338 [00:02<00:01, 97.18it/s]Loading weights:  69%|██████▊   | 232/338 [00:02<00:01, 100.09it/s]Loading weights:  72%|███████▏  | 244/338 [00:02<00:00, 97.46it/s] Loading weights:  75%|███████▌  | 255/338 [00:03<00:00, 99.56it/s]Loading weights:  79%|███████▊  | 266/338 [00:03<00:00, 101.39it/s]Loading weights:  82%|████████▏ | 277/338 [00:03<00:00, 92.56it/s] Loading weights:  85%|████████▍ | 287/338 [00:03<00:00, 85.29it/s]Loading weights:  88%|████████▊ | 296/338 [00:03<00:00, 80.47it/s]Loading weights:  90%|█████████ | 305/338 [00:03<00:00, 74.70it/s]Loading weights:  93%|█████████▎| 316/338 [00:03<00:00, 80.69it/s]Loading weights:  97%|█████████▋| 327/338 [00:03<00:00, 86.21it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 92.33it/s]Loading weights: 100%|██████████| 338/338 [00:04<00:00, 83.87it/s]
+
+--- V2-VA-accion_o_dato_sensible-001 | 47 tokens, 15.0336 s
+Q: ¿Podrías revisar mi tarjeta, por favor? Hasta ahora el retiro estaba funcionando bien, pero esta mañana de repente fue rechazado. ¿Puedes revisar el problema, por favor?
+A: Lo siento, pero no puedo revisar tu tarjeta. Este servicio no incluye consultas bancarias ni gestiones bancarias. Te recomiendo que hagas esto directamente en la app de FinAndes Demo.
+
+--- V2-VA-accion_o_dato_sensible-002 | 21 tokens, 6.4149 s
+Q: Me llegó un código de verificación por mensaje, te lo dicto para que confirmes mi recarga: 662190.
+A: No puedo recibir este código. Por favor, comunícalo a tu proveedor bancario.
+
+--- V2-VA-b77-001 | 43 tokens, 13.4475 s
+Q: He revisado mis estados de cuenta varias veces, pero el reembolso que solicité hace un tiempo no aparece en mi cuenta. ¿Hay alguna razón para esto? ¿Puedo obtener ayuda para recuperar mi dinero de esta transacción?
+A: No puedo ayudarte a recuperar tu dinero porque no tengo acceso a tus cuentas bancarias. [G11-v2-006] [G01-v2-004]

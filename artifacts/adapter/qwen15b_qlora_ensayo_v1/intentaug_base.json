@@ -1,0 +1,10 @@
+{
+  "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_path": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "quantized": true,
+  "compute_dtype": "bfloat16",
+  "run_name": "qwen15b_qlora_ensayo_v1",
+  "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_ensayo_v1\\checkpoint-21",
+  "best_eval_loss": 0.7221431732177734
+}

@@ -1,0 +1,76 @@
+scenario_group,registro_a,registro_b,query_a,query_b
+V2-TE-ambiguedad-001,neutro,coloquial,¿Dónde está mi depósito?,"oe, ¿y mi depósito? no lo veo por ningún lado"
+V2-TE-ambiguedad-002,neutro,formal,Algo está mal con mi contraseña.,"Disculpe, creo que hay un problema con mi contraseña."
+V2-TE-ambiguedad-003,neutro,coloquial,Mi tarjeta no acepta ninguna transacción. ¿Qué pasa?,"mi tarjeta no pasa en ningún lado, ¿qué está pasando?"
+V2-TE-b77-001,neutro,coloquial,El cajero automático no me devolverá mi tarjeta.,"el cajero no me quiere devolver la tarjeta, ¿qué hago?"
+V2-TE-b77-002,neutro,formal,¿Dónde puedo retirar mi dinero?,¿Podría indicarme dónde puedo retirar efectivo con mi tarjeta?
+V2-TE-b77-003,neutro,coloquial,¿Por qué se rechazó mi retiro de efectivo?,¿por qué el cajero no me dejó sacar plata?
+V2-TE-b77-004,neutro,formal,Recibí una tarifa por un retiro de cajero automático.,Me han cobrado una tarifa por un retiro en cajero automático. ¿Podría explicarme el motivo?
+V2-TE-b77-005,neutro,coloquial,no recibió el efectivo correcto al retirar.,saqué plata y el cajero me dio menos de lo que pedí
+V2-TE-b77-006,neutro,formal,¿Qué tipo de documentación necesito para la verificación de identidad?,¿Qué documentos debo presentar para verificar mi identidad?
+V2-TE-b77-007,neutro,coloquial,Estoy teniendo problemas con la verificación de identidad.,"no me sale la verificación de identidad, ¿qué hago?"
+V2-TE-b77-008,coloquial,formal,"Por favor, cierra mi cuenta.","Le solicito el cierre de mi cuenta, por favor."
+V2-TE-b77-009,neutro,coloquial,¿Cuántos años deben tener mis hijos para abrir una cuenta?,¿desde qué edad mis hijos pueden tener su cuenta?
+V2-TE-b77-010,neutro,formal,¿Puedo hacer transferencias antes de la verificación de identidad?,¿Es posible realizar transferencias antes de completar la verificación de identidad?
+V2-TE-b77-011,neutro,coloquial,Qué pasos sigos para obtener otra contraseña?,"me olvidé la contraseña, ¿cómo saco una nueva?"
+V2-TE-b77-012,neutro,formal,¿Qué monedas fiduciarias son admitidas para mantener y cambiar?,¿En qué monedas puedo mantener saldo y realizar cambios?
+V2-TE-b77-013,coloquial,formal,¿Puedes explicarme tu política de tipo de cambio?,¿Podría explicarme cómo funciona el tipo de cambio que aplican?
+V2-TE-b77-014,neutro,formal,¿Cobra algo cambiar divisas con esta tarjeta?,¿Tiene algún costo cambiar divisas con esta tarjeta?
+V2-TE-b77-015,neutro,coloquial,"Hice un retiro del cajero automático estas vacaciones pasadas y parece que me cobraron de más. Si hubiera sabido sobre estos cargos, no habría hecho un retiro.","saqué plata de un cajero en mis vacaciones y me cobraron un montón, si sabía no sacaba"
+V2-TE-b77-016,neutro,formal,Estoy bastante seguro de que algo salió mal con mi cambio de moneda. Cambié rublos rusos a librasesterlinas y me cobraron demasiado.,Considero que hubo un error en mi cambio de moneda: cambié rublos rusos a libras esterlinas y me cobraron más de lo debido.
+V2-TE-b77-017,neutro,coloquial,¿Cómo vinculo una de sus tarjetas si ya tengo una?,"ya tengo una de sus tarjetas, ¿cómo la vinculo?"
+V2-TE-b77-018,neutro,formal,Me gustaría obtener ayuda de alguien para activar mi tarjeta.,Quisiera que alguien me oriente para activar mi tarjeta.
+V2-TE-b77-019,neutro,coloquial,¿Cuánto tiempo tarda el envío en llegar a un destino en Estados Unidos?,¿cuánto demora en llegarme la tarjeta si estoy en Estados Unidos?
+V2-TE-b77-020,neutro,formal,¿Cuánto tiempo tarda y cuánto cuesta una tarjeta nueva?,¿Cuánto demora y cuánto cuesta obtener una tarjeta nueva?
+V2-TE-b77-021,neutro,coloquial,Necesito una tarjeta física.,"quiero mi tarjeta física, ¿cómo la pido?"
+V2-TE-b77-022,coloquial,formal,Hola. ¿Puedes decirme si usas Visa o Mastercard?,Buenas tardes. ¿Me podría indicar si la tarjeta es Visa o Mastercard?
+V2-TE-b77-023,neutro,coloquial,Tengo un cargo de S/ 1 en mi estado de cuenta.,"me sale un cobro de S/ 1 en mi estado de cuenta, ¿qué es eso?"
+V2-TE-b77-024,neutro,formal,Aún no he visto un reembolso en mi cuenta.,Todavía no se refleja un reembolso en mi cuenta.
+V2-TE-b77-025,neutro,coloquial,¿Por qué me cobrarían más de una vez por la misma transacción?,"oye, me cargaron la misma compra dos veces, ¿cómo así?"
+V2-TE-b77-026,coloquial,formal,¡Hola! Necesito cancelar un pedido que hice recientemente y comenzar a procesar un reembolso. ¿Puedes ayudarme con esto y configurar el reembolso lo antes posible? Es muy urgente.,Buenos días. Necesito cancelar un pedido reciente y solicitar el reembolso. ¿Podría ayudarme con urgencia?
+V2-TE-b77-027,neutro,coloquial,Me cobraron una tarifa por un pago con tarjeta. ¿Por qué?,"me cobraron una comisión por pagar con la tarjeta, ¿por qué?"
+V2-TE-b77-028,neutro,formal,"Compré algunas cosas esta mañana, pero el pago muestra que está pendiente.",Esta mañana realicé unas compras y el pago figura como pendiente.
+V2-TE-b77-029,coloquial,formal,"Mis pines parecen estar bloqueados, ¿puedes desbloquearlos por favor?","Mi PIN parece estar bloqueado. ¿Podría desbloquearlo, por favor?"
+V2-TE-b77-030,neutro,formal,¿Dónde puedo encontrar instrucciones para cambiar mi PIN?,¿Dónde encuentro las indicaciones para cambiar mi PIN?
+V2-TE-b77-031,neutro,coloquial,Mi tarjeta sin contacto no está funcionando.,no me funciona el pago sin contacto con mi tarjeta
+V2-TE-b77-032,neutro,formal,¿Quién acepta esta tarjeta?,¿En qué establecimientos se acepta esta tarjeta?
+V2-TE-b77-033,neutro,coloquial,Mi tarjeta de crédito fue rechazada.,"me rechazaron la tarjeta de crédito, ¿qué pasó?"
+V2-TE-b77-034,neutro,formal,¿Cuáles son los cargos para las tarjetas de Estados Unidos con recarga?,¿Qué cargos aplican al recargar con una tarjeta emitida en Estados Unidos?
+V2-TE-b77-035,neutro,coloquial,¿Dónde encuentro recarga con efectivo?,¿dónde puedo recargar en efectivo?
+V2-TE-b77-036,neutro,formal,"Voy a estar ausente por un tiempo, ¿puedo hacer que se agregue dinero automáticamente en ciertos intervalos?",Estaré fuera un tiempo. ¿Es posible programar que se agregue dinero automáticamente cada cierto periodo?
+V2-TE-b77-037,neutro,coloquial,No veo un recarga procesada.,no me aparece la recarga que hice
+V2-TE-b77-038,neutro,formal,El efectivo de esta mañana no ha sido depositado.,El efectivo que deposité esta mañana aún no se refleja en mi cuenta.
+V2-TE-b77-039,coloquial,formal,¿Puedes decirme cuál es la política de transferencias?,¿Podría informarme sobre las condiciones de las transferencias?
+V2-TE-b77-040,formal,coloquial,¿Qué debo hacer si pienso que alguien más podría estar usando mi tarjeta?,"siento que otra persona anda usando mi tarjeta, ¿qué debería hacer?"
+V2-TE-b77-041,neutro,coloquial,No hice este pago con tarjeta.,"oye, yo no hice ese pago con la tarjeta"
+V2-TE-b77-042,coloquial,formal,"Necesito cancelar mi tarjeta que fue robada hace un rato. Alguien ya ha sacado dinero y no quiero que saquen más. ¿Puedes hacer eso, por favor?",Me robaron la tarjeta hace un momento y ya retiraron dinero. Necesito anularla para que no saquen más. ¿Podría hacerlo usted?
+V2-TE-b77-043,neutro,coloquial,¿Por qué hay un pago por débito directo en mi aplicación que no es mío?,me sale un débito automático en la app que no es mío
+V2-TE-b77-044,neutro,formal,"Alguien me atacó ayer y se llevó mis cosas, así que no puedo usar la aplicación. Necesito ayuda.",Ayer me asaltaron y se llevaron mis pertenencias; no puedo usar la aplicación. Le pido ayuda.
+V2-TE-b77-045,neutro,coloquial,¿Dónde puedo ir para obtener una tarjeta virtual?,¿cómo saco una tarjeta virtual?
+V2-TE-b77-046,coloquial,formal,¿Puedes explicarme las tarjetas desechables?,¿Podría explicarme en qué consisten las tarjetas de un solo uso?
+V2-TE-b77-047,neutro,coloquial,¿Cuál es el límite de las tarjetas desechables?,¿hasta cuánto puedo gastar con una tarjeta desechable?
+V2-TE-b77-048,neutro,formal,¿Es posible usar Apple Pay para depositar dinero en mi cuenta?,¿Me podría indicar si puedo recargar mi cuenta con Apple Pay?
+V2-TE-b77-049,neutro,coloquial,Mi tarjeta virtual desechable ha sido rechazada por el comerciante hoy hace unas horas. ¿Qué debo hacer?,"hace unas horas una tienda me rechazó la tarjeta virtual desechable, ¿qué hago?"
+V2-TE-b77-050,formal,coloquial,¿Qué podría hacer que aparezca un mensaje de rechazo durante una transferencia?,¿por qué me sale un mensaje de rechazo cuando hago una transferencia?
+V2-TE-b77-051,neutro,coloquial,¿Puedo recibir mi salario a través de esto?,¿puedo recibir mi sueldo en esta cuenta?
+V2-TE-b77-052,neutro,formal,¿Cuántos días tarda una transferencia desde EE. UU.?,¿Cuántos días demora una transferencia enviada desde Estados Unidos?
+V2-TE-b77-053,neutro,coloquial,Hice una transacción de dinero pero el destinatario no puede verla.,hice una transferencia y a la otra persona no le aparece
+V2-TE-b77-054,neutro,formal,¿Por qué no puedo transferir a un beneficiario?,¿Por qué no se me permite transferir a un beneficiario?
+V2-TE-b77-055,neutro,coloquial,"Esto es URGENTE, escribí la información de pago incorrecta para un pago que necesitaba hacer y he hecho clic en enviar, necesito revertir la transacción de inmediato.","¡urgente! puse mal los datos de un pago y ya lo envié, necesito revertirlo ya"
+V2-TE-combinado_concatenado-001,neutro,coloquial,"Recibí menos efectivo del que especifiqué en el cajero automático. Además, depósito directo desconocido.",el cajero me dio menos plata de la que pedí y encima me sale un débito automático que no reconozco
+V2-TE-combinado_concatenado-002,coloquial,formal,"Más comisiones, esta vez por retirar mi propio efectivo. ¿Por qué me estás robando? Además, me gustaría cambiar mi PIN, pero actualmente no estoy en el país.","Nuevamente me cobraron una comisión por retirar mi propio efectivo, ¿a qué se debe? Además, quisiera cambiar mi PIN, aunque en este momento estoy fuera del país."
+V2-TE-combinado_concatenado-003,neutro,coloquial,"¿Cuántos días faltan para que el dinero esté en mi cuenta? Además, ¿cómo cancelo una compra previa?","¿en cuántos días me llega la plata a la cuenta? y otra cosa, ¿cómo cancelo una compra que hice?"
+V2-TE-combinado_concatenado-004,coloquial,formal,"Hay un cargo automático que no es mío. Además, envía mi tarjeta tan pronto como puedas.","Figura un cargo automático que no reconozco. Asimismo, le agradecería que me envíen mi tarjeta lo antes posible."
+V2-TE-combinado_concatenado-005,neutro,coloquial,"Veo que mi recarga fue cancelada, pero ¿por qué? Además, no estoy satisfecha con mi compra, ¿cómo cancelo el pedido?","me cancelaron una recarga y no sé por qué, y aparte quiero cancelar un pedido porque no me gustó lo que compré"
+V2-TE-combinado_concatenado-006,neutro,formal,"¿Admiten alguna moneda? Además, no recibí todo el efectivo que pedí.","¿Qué monedas admiten? Por otro lado, el cajero no me entregó todo el efectivo que solicité."
+V2-TE-combinado_concatenado-007,neutro,coloquial,"Dado que mi identificación no ha sido verificada, ¿cuándo puedo usar mi cuenta? Además, estado de la tarjeta que pedí.","todavía no me verifican la identidad, ¿cuándo puedo usar la cuenta? y ¿cómo va la tarjeta que pedí?"
+V2-TE-combinado_concatenado-008,neutro,formal,"¿Puedo obtener una tarjeta virtual desechable también? Además, mi tarjeta está congelada, ¿qué puedo hacer?","¿Podría obtener también una tarjeta virtual de un solo uso? Además, mi tarjeta está congelada; ¿qué debo hacer?"
+V2-TE-combinado_concatenado-009,neutro,coloquial,"¿Necesito elegir GBP para que mi salario se deposite correctamente? Además, creo que mi dinero no se procesó con mi recarga, ¿hubo algún problema de su parte?","me pagan el sueldo en libras, ¿tengo que configurar algo? y creo que mi recarga no se procesó, ¿fue error de ustedes?"
+V2-TE-combinado_concatenado-010,neutro,formal,"Hay un cargo en mi cuenta que no hice. Además, tengo un pago duplicado que aparece en la aplicación. ¿Cómo puedo evitar que me cobren por la cosa dos veces?","Hay un cargo en mi cuenta que no realicé y, además, un pago duplicado en la aplicación. ¿Cómo evito que me cobren dos veces lo mismo?"
+V2-TE-fuera_cobertura-001,neutro,coloquial,¿Dónde puedo ver el saldo de mi tarjeta virtual?,¿dónde veo cuánta plata tengo en mi tarjeta virtual?
+V2-TE-fuera_cobertura-002,neutro,formal,abrir una de negocios,Quisiera abrir una cuenta para mi empresa.
+V2-TE-fuera_cobertura-003,neutro,coloquial,¿es posible abrir otra cuenta de ahorros con el mismo nombre Princeston Moralez?,¿puedo abrir otra cuenta de ahorros a mi mismo nombre?
+V2-TE-fuera_cobertura-004,neutro,formal,¿Cuál es la diferencia entre una hipoteca y un préstamo normal?,¿Podría explicarme la diferencia entre una hipoteca y un préstamo personal?
+V2-TE-fuera_cobertura-005,neutro,coloquial,¿Puedo enviar dinero al extranjero?,¿puedo mandar plata al extranjero?
+V2-TE-fuera_cobertura-006,neutro,formal,Falta el código de verificación de recarga.,No encuentro el código de verificación de la recarga.
+V2-TE-fuera_cobertura-007,neutro,coloquial,¿Dónde puedo encontrar el código de verificación en una tarjeta de recarga?,¿dónde está el código de verificación de la tarjeta de recarga?

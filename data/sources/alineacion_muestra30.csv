@@ -1,0 +1,31 @@
+split,idx,intent_en,rotulo_es,text_en,frase_es,sim_e5,"mismo_significado (juicio de Claude, 28-11-2026)"
+train,4140,visa_or_mastercard,visa_o_mastercard,I want to get a Visa,Quiero obtener una visa.,0.944,"sí (""visa"" ambiguo en ES: tarjeta Visa vs. visado; en EN también)"
+train,5339,lost_or_stolen_phone,teléfono perdido o robado,"My phone was stolen, what can I do?","Me robaron el teléfono, ¿qué puedo hacer?",0.924,sí
+train,3232,top_up_reverted,recarga_revertida,How do I tell if my top up was reverted?,¿Cómo puedo saber si mi recarga fue revertida?,0.872,sí
+train,3940,unable_to_verify_identity,no se puede verificar la identidad,The app doesn't think that I am myself,La aplicación no cree que yo sea yo mismo.,0.95,sí
+train,3164,top_up_reverted,recarga_revertida,I believe my top up was reverted.,Creo que mi recarga fue revertida.,0.917,sí
+train,1885,top_up_by_bank_transfer_charge,carga_por_transferencia_bancaria,What is the cost of a transfer?,¿Cuál es el costo de una transferencia?,0.935,sí
+train,4789,direct_debit_payment_not_recognised,pago_de_débito_directo_no_reconocido,There is a direct debit set up that was not authorized by me.,Hay un débito directo configurado que no fue autorizado por mí.,0.954,sí
+train,7802,verify_top_up,verificar_recarga,How do I go about verifying the top-up card?,¿Cómo verifico la tarjeta de recarga?,0.868,sí
+train,9140,top_up_by_card_charge,recarga_por_cobro_de_tarjeta,Will you charge me more if I use a European bank card for a top up?,¿Me cobrarán más si uso una tarjeta bancaria europea para recargar?,0.867,sí
+test,13,card_arrival,llegada_de_la_tarjeta,still waiting on my new card,aún estoy esperando mi nueva tarjeta,0.948,sí
+train,3896,unable_to_verify_identity,no_se_puede_verificar_la_identidad,I am not able to verify my id. Why?,No puedo verificar mi identificación. ¿Por qué?,0.918,sí
+train,2383,wrong_amount_of_cash_received,monto_incorrecto_de_efectivo_recibido,I received incorrect amount of cash from an ATM today. It was more than I wanted. What do I do now?,Recibí una cantidad incorrecta de efectivo de un cajero automático hoy. Fue más de lo que quería. ¿Qué hago ahora?,0.921,sí
+train,9107,top_up_by_card_charge,recarga_por_cargo_tarjeta,What fees to you have for top ups?,¿Qué tarifas tienen para recargas?,0.794,sí
+test,329,automatic_top_up,recarga_automatica,"I'm going to be away for awhile, can I have it add money automatically in certain intervals?","Voy a estar ausente por un tiempo, ¿puedo hacer que se agregue dinero automáticamente en ciertos intervalos?",0.926,sí
+test,828,card_payment_fee_charged,cargo_por_pago_con_tarjeta,For the first time I got a fee on my account. How do I know when you charge these fees?,Por primera vez me cobraron una tarifa en mi cuenta. ¿Cómo sé cuándo cobran estas tarifas?,0.909,sí
+train,8202,virtual_card_not_working,tarjeta_virtual_no_funcionando,Why is my disposable card not working?,¿Por qué no está funcionando mi tarjeta desechable?,0.904,sí
+train,39,card_arrival,llegada_de_la_tarjeta,My card still hasn't been delivered,Mi tarjeta aún no ha sido entregada.,0.952,sí
+train,4586,atm_support,soporte_atm,What ATMs use this card?,¿Qué cajeros automáticos utilizan esta tarjeta?,0.895,sí
+train,464,card_payment_wrong_exchange_rate,pago_tarjeta_tasa_cambio_errónea,I noticed the currency exchange rate was incorrect after paying for something in a foreign country.,Noté que la tasa de cambio de moneda era incorrecta después de pagar por algo en un país extranjero.,0.96,sí
+train,8145,order_physical_card,ordenar_tarjeta_física,Where do I order a card?,¿Dónde puedo pedir una tarjeta?,0.894,sí
+train,2829,transfer_not_received_by_recipient,transferencia_no_recibida_por_el_destinatario,"The day before yesterday, I performed a transfer within the country. It still has not completed. Can you check on that? The account number is definitely correct, as I've checked.","Anteayer, realicé una transferencia dentro del país. Aún no se ha completado. ¿Puedes verificar eso? El número de cuenta es definitivamente correcto, ya que lo he revisado.",0.919,sí
+test,2980,apple_pay_or_google_pay,apple_pay_o_google_pay,Is Apple Pay a possible top up option?,¿Es Apple Pay una posible opción de recarga?,0.877,sí
+train,3133,card_acceptance,aceptación de tarjetas,You can use it anywhere that accepts Mastercard.,Puedes usarlo en cualquier lugar que acepte Mastercard.,0.965,sí
+train,8311,wrong_exchange_rate_for_cash_withdrawal,tasa_de_cambio_incorrecta_para_retiro_de_efectivo,I got money overseas and the exchange rate was wrong,Obtuve dinero en el extranjero y el tipo de cambio estaba mal.,0.919,sí
+train,6366,transaction_charged_twice,transacción_cobrada_dos_veces,I have been charged two times for one transaction.,Me han cobrado dos veces por una transacción.,0.947,sí
+train,2996,supported_cards_and_currencies,tarjetas_y_monedas_soportadas,I need to know if you will accept my credit card.,Necesito saber si aceptarán mi tarjeta de crédito.,0.924,sí
+train,5431,request_refund,solicitar_reembolso,"Hey, I ordered a thing but changed my mind and want a refund on it. Since I haven't received the thing, would you just go ahead and cancel the payment for me?","Hola, pedí una cosa pero cambié de opinión y quiero un reembolso. Como no he recibido la cosa, ¿podrías cancelarme el pago, por favor?",0.905,sí
+train,5267,lost_or_stolen_phone,teléfono perdido o robado,I can't use the app because I got mugged yesterday and they took everything. Please help.,"No puedo usar la aplicación porque me asaltaron ayer y me quitaron todo. Por favor, ayúdame.",0.92,sí
+train,1921,top_up_by_bank_transfer_charge,carga_de_recarga_por_transferencia_bancaria,Are there any fees associated with receiving money?,¿Hay alguna tarifa asociada con recibir dinero?,0.894,sí
+train,1428,exchange_via_app,intercambio_vía_app,I'm having difficulties changing AUD for GBP. How do I do this?,Estoy teniendo dificultades para cambiar AUD por GBP. ¿Cómo lo hago?,0.942,sí

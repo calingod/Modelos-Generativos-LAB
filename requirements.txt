@@ -1,0 +1,18 @@
+# IntentAug — dependencias (versiones verificadas juntas el 2026-11-28: importación, APIs,
+# entrenamiento LoRA en CPU con modelo diminuto, índice Chroma y demo Gradio).
+# PyTorch NO va aquí: instálelo según su plataforma (ver README). En Colab ya viene instalado.
+# Probado con torch 2.15.0 (CPU) y, en Windows 11 con RTX 4060, con torch 2.11.0+cu128.
+# Python >= 3.11 (transformers 5.24 lo exige); en Windows se usó Python 3.12.10.
+transformers==5.24.1
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.50.2
+trl==1.19.0
+datasets==5.2.0
+huggingface_hub==2.5.0
+safetensors==0.8.0
+sentence-transformers==6.3.0
+chromadb==1.5.9
+gradio==6.32.0
+pyyaml
+numpy

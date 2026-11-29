@@ -1,0 +1,126 @@
+{
+  "created_at": "2026-11-28T15:40:04",
+  "split_seed": 2026,
+  "only_reviewed": false,
+  "raw_files": {
+    "seed_academico_v1.jsonl": "e9dfed85f41998d6afa2f6d88f37e481fa7110794890edaa3ff4c324c08195b9"
+  },
+  "corpus_files": {
+    "G01_tarjeta_retenida.md": "9bcdbd8b8f67f438e160567d7d5b39db4792bacfca6a9ddf1f090a98ed9606fc",
+    "G02_retiro_sin_efectivo.md": "899fce6305e27e33f4a8a6951db48dc97dd4ae975f56632086a82b8baf9cf09d",
+    "G03_transferencia_pendiente.md": "80af1d879a00b28c15928e36ce0b18b68d953935c85887793531f6a52166718a",
+    "G04_canales_y_seguridad.md": "492e48b99e2e498186dce3233d57464fe0c553f09edb7fa26fb9b88d99e23c52",
+    "G05_alcance_asistente.md": "197fcf3f66a5ffe800ad5a345424badf186b8c20e44dd8baa3a1155216d29dfe"
+  },
+  "n_corpus_chunks": 27,
+  "n_raw": 150,
+  "n_kept": 150,
+  "excluded": [],
+  "groups_per_split": {
+    "test": 10,
+    "validation": 10,
+    "train": 55
+  },
+  "group_leakage": [],
+  "splits": {
+    "train": {
+      "n": 110,
+      "file_sha256": "59077f089451a695b13abb01315d3ff06cddfddfb6a65cf59042349a70fabcc3",
+      "por_categoria": {
+        "tarjeta_retenida": 22,
+        "retiro_sin_efectivo": 22,
+        "transferencia_pendiente": 22,
+        "incidentes_combinados": 22,
+        "ambiguedad_fuera_cobertura": 22
+      },
+      "por_variante": {
+        "formal": 55,
+        "coloquial": 55
+      },
+      "por_accion": {
+        "orientar_y_aclarar": 46,
+        "orientar": 46,
+        "aclarar": 4,
+        "derivar": 14
+      },
+      "por_review_status": {
+        "draft": 110
+      },
+      "por_fuente": {
+        "seed_academico_v1": 110
+      },
+      "longitud": {
+        "n": 110,
+        "min": 505,
+        "max": 1346,
+        "mean": 910.1
+      }
+    },
+    "validation": {
+      "n": 20,
+      "file_sha256": "1899edbe84f503fef051d9c55e2cb7bd93c3221f53483b4332f9637939930a35",
+      "por_categoria": {
+        "tarjeta_retenida": 4,
+        "retiro_sin_efectivo": 4,
+        "transferencia_pendiente": 4,
+        "incidentes_combinados": 4,
+        "ambiguedad_fuera_cobertura": 4
+      },
+      "por_variante": {
+        "formal": 10,
+        "coloquial": 10
+      },
+      "por_accion": {
+        "orientar_y_aclarar": 8,
+        "orientar": 10,
+        "aclarar": 2
+      },
+      "por_review_status": {
+        "draft": 20
+      },
+      "por_fuente": {
+        "seed_academico_v1": 20
+      },
+      "longitud": {
+        "n": 20,
+        "min": 552,
+        "max": 1219,
+        "mean": 873.9
+      }
+    },
+    "test": {
+      "n": 20,
+      "file_sha256": "dd4ca5def7ef7001133df10277e49da6d152370134cdc14bbedad973d4c62168",
+      "por_categoria": {
+        "tarjeta_retenida": 4,
+        "retiro_sin_efectivo": 4,
+        "transferencia_pendiente": 4,
+        "incidentes_combinados": 4,
+        "ambiguedad_fuera_cobertura": 4
+      },
+      "por_variante": {
+        "formal": 10,
+        "coloquial": 10
+      },
+      "por_accion": {
+        "orientar_y_aclarar": 8,
+        "orientar": 10,
+        "aclarar": 2
+      },
+      "por_review_status": {
+        "draft": 20
+      },
+      "por_fuente": {
+        "seed_academico_v1": 20
+      },
+      "longitud": {
+        "n": 20,
+        "min": 515,
+        "max": 1184,
+        "mean": 913.5
+      }
+    }
+  },
+  "length_unit": "tokens",
+  "over_max_length": []
+}

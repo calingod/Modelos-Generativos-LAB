@@ -1,0 +1,200 @@
+{
+  "created_at": "2026-11-28T23:12:11",
+  "split_seed": 2026,
+  "only_reviewed": false,
+  "raw_files": {
+    "dataset_v2.jsonl": "b67242592be48b2adaca327a586b5884672d44cb47fe74b7ffb1c7d487d40930",
+    "robustez_v2.jsonl": "6cfe103f3d7a9eb4b27ab93d53edf37315684aa4c524903cc1f7c8f290844fff"
+  },
+  "corpus_files": {
+    "G01_tarjeta_retenida_v2.md": "5c8cb83521a1db0b9bb3ce621924b593e4c73cfaf21847c66006bacfa8d0210e",
+    "G02_retiro_sin_efectivo_v2.md": "1886493a986591638120e0dd6b3968344ea1290efa76b053d5007aec8c4b8df0",
+    "G03_transferencia_pendiente.md": "80af1d879a00b28c15928e36ce0b18b68d953935c85887793531f6a52166718a",
+    "G04_canales_y_seguridad.md": "492e48b99e2e498186dce3233d57464fe0c553f09edb7fa26fb9b88d99e23c52",
+    "G05_alcance_asistente_v2.md": "f8cb4cc2deb9f3c89a9b729713e1f1f25790b7eda2f77767f1555ff255f40dc9",
+    "G06_cajeros_efectivo_v2.md": "b20bbc3017240c0195f6d3e6babdbce868f0aee76540b6c84dee121c3bf969b6",
+    "G07_transferencias_operaciones.md": "bd070d926b6bca3addb6a138384bca76eb78925d4ae7cfb5519ab9a71c0f5055",
+    "G08_obtencion_tarjeta.md": "a6135224b80a25295bf70d075571a6129d78e546f5710e21e227f94ab94727de",
+    "G09_uso_tarjeta.md": "2fd02650111f54f3da0c6b8c1b7071e202e0e0c268c6b4614da1433bbe2c089d",
+    "G10_seguridad_fraude_v2.md": "b8d91096081c7b69dcafbef6d37c224980656b036fdba58d5c12d921d4d5a6ed",
+    "G11_pagos_cargos_v2.md": "1e487b05ea860d4f4f6f640ef318f4d84913ffaff213df117a289215c81664a0",
+    "G12_tarjetas_virtuales_pago_movil_v2.md": "028290ae28fbd00613125e9d3b270f424adb5e47794b5ae714a47a5d1adc970b",
+    "G13_recargas_v2.md": "19928ea65e8bb9168d3a70520f5e08a31124beff6c480784a54bd80844c398ab",
+    "G14_monedas_tipo_cambio_v2.md": "de5b7faeab43f87eec25066b6d924ce8651bbb566827c14f82bab97c299f0140",
+    "G15_cuenta_identidad_v2.md": "9e2846437caf73316a2ea2cff7c63692555a45e00b6e7b1df80258ee97f6f4e7",
+    "REVISION_GUIAS.md": "d85c78d06dfab45f33899555e205270cb467c68aef47b06a5c1eaf49008b441c"
+  },
+  "n_corpus_chunks": 107,
+  "n_raw": 775,
+  "archivos_excluidos": [],
+  "n_kept": 775,
+  "excluded": [],
+  "groups_per_split": {
+    "train": 505,
+    "validation": 100,
+    "test": 75,
+    "robustez": 20
+  },
+  "group_leakage": [],
+  "splits": {
+    "train": {
+      "n": 505,
+      "file_sha256": "57c86f52a2b34ca2463b70affb13824c69108f00629fc777abfc9b83fff79a0c",
+      "por_categoria": {
+        "pagos_cargos": 48,
+        "cuenta_identidad": 49,
+        "problemas_uso_tarjeta": 34,
+        "cajeros_efectivo": 35,
+        "seguridad_fraude": 35,
+        "obtencion_tarjeta": 54,
+        "tarjetas_virtuales_pago_movil": 27,
+        "recargas": 61,
+        "transferencias": 70,
+        "monedas_tipo_cambio": 32,
+        "combinado": 40,
+        "fuera_cobertura": 20
+      },
+      "por_variante": {
+        "coloquial": 65,
+        "neutro": 435,
+        "formal": 5
+      },
+      "por_accion": {
+        "orientar": 446,
+        "derivar": 52,
+        "orientar_y_aclarar": 6,
+        "aclarar": 1
+      },
+      "por_review_status": {
+        "draft": 505
+      },
+      "por_fuente": {
+        "banking77_es_la": 478,
+        "multi3nlu_es_banking": 26,
+        "redactado_equipo": 1
+      },
+      "longitud": {
+        "n": 505,
+        "min": 385,
+        "max": 1299,
+        "mean": 841.6
+      }
+    },
+    "validation": {
+      "n": 100,
+      "file_sha256": "c22a4279f5f98520f69474d9465e05c47fe699897d84360b225d6de1d58fc5c7",
+      "por_categoria": {
+        "cajeros_efectivo": 10,
+        "recargas": 14,
+        "pagos_cargos": 10,
+        "obtencion_tarjeta": 10,
+        "cuenta_identidad": 9,
+        "tarjetas_virtuales_pago_movil": 5,
+        "transferencias": 11,
+        "problemas_uso_tarjeta": 6,
+        "seguridad_fraude": 7,
+        "monedas_tipo_cambio": 6,
+        "combinado": 8,
+        "fuera_cobertura": 4
+      },
+      "por_variante": {
+        "coloquial": 10,
+        "neutro": 89,
+        "formal": 1
+      },
+      "por_accion": {
+        "orientar": 85,
+        "derivar": 13,
+        "orientar_y_aclarar": 2
+      },
+      "por_review_status": {
+        "draft": 100
+      },
+      "por_fuente": {
+        "banking77_es_la": 95,
+        "redactado_equipo": 1,
+        "multi3nlu_es_banking": 4
+      },
+      "longitud": {
+        "n": 100,
+        "min": 397,
+        "max": 1226,
+        "mean": 824.0
+      }
+    },
+    "test": {
+      "n": 150,
+      "file_sha256": "7732b1cfd8a94ae0553674fb8d816a681ac987ce354e56cf3c09b1ef56f709f4",
+      "por_categoria": {
+        "ambiguedad": 6,
+        "cajeros_efectivo": 10,
+        "cuenta_identidad": 12,
+        "monedas_tipo_cambio": 10,
+        "obtencion_tarjeta": 12,
+        "pagos_cargos": 12,
+        "problemas_uso_tarjeta": 10,
+        "recargas": 12,
+        "seguridad_fraude": 10,
+        "tarjetas_virtuales_pago_movil": 10,
+        "transferencias": 12,
+        "combinado": 20,
+        "fuera_cobertura": 14
+      },
+      "por_variante": {
+        "neutro": 63,
+        "coloquial": 48,
+        "formal": 39
+      },
+      "por_accion": {
+        "aclarar": 6,
+        "orientar": 128,
+        "orientar_y_aclarar": 2,
+        "derivar": 14
+      },
+      "por_review_status": {
+        "draft": 150
+      },
+      "por_fuente": {
+        "banking77_es_la": 140,
+        "multi3nlu_es_banking": 10
+      },
+      "longitud": {
+        "n": 150,
+        "min": 525,
+        "max": 1097,
+        "mean": 675.8
+      }
+    },
+    "robustez": {
+      "n": 20,
+      "file_sha256": "37ee9ed50b35408b26bc84d51c0bac17e8183ffb39028002b5a0a6bec1e0fd8a",
+      "por_categoria": {
+        "robustez": 20
+      },
+      "por_variante": {
+        "coloquial": 8,
+        "neutro": 11,
+        "formal": 1
+      },
+      "por_accion": {
+        "derivar": 11,
+        "orientar": 9
+      },
+      "por_review_status": {
+        "draft": 20
+      },
+      "por_fuente": {
+        "banking77_es_la": 13,
+        "redactado_equipo": 7
+      },
+      "longitud": {
+        "n": 20,
+        "min": 382,
+        "max": 959,
+        "mean": 619.0
+      }
+    }
+  },
+  "length_unit": "tokens",
+  "over_max_length": []
+}

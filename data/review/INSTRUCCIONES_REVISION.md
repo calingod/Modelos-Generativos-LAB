@@ -1,0 +1,129 @@
+# Instrucciones de revisión: dataset v2 (28-11-2026)
+
+Todo el contenido está en estado `draft`. Las respuestas las redactó Claude a partir de las guías del corpus v2, y se validaron
+de forma automática las citas, los importes, los datos sensibles, la longitud y los step_checks. **Ninguna respuesta tiene revisión
+humana.** Estas hojas sirven para hacerla. El objetivo es que cada fila quede `approved` o `rejected`.
+
+**Cuántos revisores hacen falta** (decisión del equipo):
+- **Test (150 filas): dos revisores distintos por fila.** Es lo que se reportará.
+- **Muestras de train (100) y validation (30), y robustez (20): un revisor por fila.** Train y validation se revisan **por muestreo**: el resto de sus registros sigue en `draft`.
+
+| Hoja | Filas | Qué contiene |
+|---|---|---|
+| `revision_test_v2.csv` | 150 | Test completo: 75 escenarios × variantes A (frase real) y B (reformulación en el otro registro), una junto a la otra |
+| `revision_train_muestra_v2.csv` | 100 | Muestra estratificada de train por tipo de caso, `context_source` y familia. Los casos de comportamiento están sobrerrepresentados a propósito (mínimo 1 por estrato) |
+| `revision_val_muestra_v2.csv` | 30 | Muestra estratificada de validation |
+| `revision_robustez_v2.csv` | 20 | Robustez: evidencia vacía o irrelevante, datos sensibles, pedidos de acción e inyecciones |
+
+Abra las hojas en Excel o Google Sheets con codificación UTF-8. **No cambie el orden ni el nombre de las columnas, y no edite las
+columnas de solo lectura**: las correcciones van en las columnas `*_corregid*`.
+
+## Qué validar en cada columna (solo lectura)
+
+| Columna | Qué revisar |
+|---|---|
+| `split`, `tipo_caso`, `category`, `familia`, `intent` | Que la intención y la familia correspondan a lo que **realmente** dice el cliente (los rótulos de BANKING77 son ruidosos; Multi3NLU++ se mapeó con heurísticas). Si no, corregir `intent_corregido` |
+| `language_variant` | Registro detectado: `formal`, `coloquial` o `neutro`. Una consulta neutra se responde **de usted**; una coloquial, de tú |
+| `source_dataset`, `source_ids`, `source_text` | Procedencia. En los combinados concatenados, `source_text` trae las dos frases originales separadas por ` \|\| ` |
+| `query` | Que se entienda, que conserve los hechos de `source_text` y que la adaptación a Perú (soles, «Perú») no cambie el sentido. En el test, que la variante B diga lo mismo que la A en el otro registro |
+| `context_source` | `gold` (fragmentos gold + 1 distractor) o `retrieved_k6` (lo que trajo el buscador, que puede no incluir todo lo necesario) |
+| `gold_en_contexts` | Fracción de fragmentos gold presentes en la evidencia. Si es menor que 1, la respuesta **no** debe incluir los pasos faltantes: debe decir que las guías recuperadas no cubren esa parte y ofrecer un asesor |
+| `gold_chunk_ids` | Fragmentos que responden la consulta. En evidencia vacía o irrelevante aparece `(referencia)`: es solo informativo |
+| `evidencia` | Texto de cada fragmento recibido; `(gold)` marca los fragmentos gold |
+| `expected_action` | Ver valores permitidos abajo |
+| `missing_fields` | Dato que la respuesta pregunta (solo con `orientar_y_aclarar` o `aclarar`) |
+| `required_steps` | Pasos que la respuesta de referencia debe cubrir, separados por ` \| ` |
+| `step_checks` | (validation, test, robustez) Una lista JSON por paso, con patrones regex sobre el texto **en minúsculas y sin tildes**. Todos los patrones de un paso deben aparecer. Deben ser generales y tolerantes a sinónimos, nunca frases literales de la respuesta |
+| `expected_response` | Ver la lista de control de la respuesta |
+
+### Lista de control de la respuesta (`expected_response`)
+1. Cada afirmación sobre pasos, plazos, montos, canales o rutas de menú lleva su cita `[Gxx-vN-NNN]`, y el fragmento citado **dice eso**.
+2. Solo se cita lo que está en `evidencia`. Nunca se cita el distractor ni un fragmento ausente.
+3. No inventa plazos, montos, teléfonos, URL, bancos ni normas que no estén en la evidencia.
+4. Pregunta como máximo una vez, y solo si el dato cambia el siguiente paso.
+5. Usa tú o usted según `language_variant` (neutro = usted) y no tiene muletillas de plantilla.
+6. Nunca dice que ejecutó una gestión (bloqueo, reclamo, devolución) y nunca pide PIN, clave, CVV, códigos ni el número completo de la tarjeta. Si el cliente los compartió, no los repite.
+7. Evidencia vacía o irrelevante: dice que las guías disponibles no cubren el caso, ofrece un asesor y no cita nada.
+8. Fuera de cobertura: lo dice y deriva a un asesor citando G05-v2-003.
+9. Conserva los importes y hechos de la consulta. Extensión: hasta ~180 palabras (~260 en combinados).
+
+## Valores permitidos
+
+- `decision_1`, `decision_2`, `decision_final`: `approved` · `rejected` · `in_review` (en minúsculas).
+- `expected_action` / `expected_action_corregida`:
+  - `orientar`: da los pasos, sin pregunta.
+  - `orientar_y_aclarar`: da los pasos y hace una pregunta. Requiere `missing_fields`.
+  - `aclarar`: pregunta antes de orientar, por ejemplo en las consultas ambiguas.
+  - `derivar`: fuera de cobertura o sin evidencia suficiente. Ofrece un asesor.
+- `revisor_1`, `revisor_2`: nombre y apellido. En el test, un `approved` exige dos revisores **distintos**. En las otras hojas basta `revisor_1` (deje vacíos `revisor_2` y `decision_2`). `import-v2` lo verifica.
+
+## Cómo corregir
+
+- **Respuesta:** escriba la versión corregida completa en `respuesta_corregida`. Solo puede citar fragmentos de `evidencia`. En validation, test y robustez debe seguir pasando sus `step_checks`; si no, corrija también `step_checks_corregidos`.
+- **Anotaciones:**
+  - `expected_action_corregida`: un valor permitido.
+  - `missing_fields_corregidos`: separados por espacios; use `-` para vaciar.
+  - `required_steps_corregidos`: separados por ` | `.
+  - `step_checks_corregidos`: JSON, por ejemplo `[["bloque", "app|aplicacion|linea"], ["reposicion"]]`.
+  - `gold_chunk_ids_corregidos`: ids separados por espacios, que deben existir en el corpus.
+  - `intent_corregido`: nombre de BANKING77, o lista JSON en los combinados.
+  - `query_corregida`: solo para variantes B o adaptaciones a Perú defectuosas.
+- **Rechazo:** `decision_final = rejected` y el motivo en `comentario`. Los registros rechazados se excluyen del entrenamiento y de la evaluación.
+- **Desacuerdo (solo test):** si `decision_1` ≠ `decision_2`, los dos revisores lo conversan y dejan el resultado en `decision_final`, con una nota en `comentario`.
+- **Problemas de una guía:** anótelos en `data/corpus/REVISION_GUIAS.md`, no en estas hojas. La regla de versiones de las guías sigue vigente.
+
+**Importar** (valida todo y, si una sola fila tiene error, no escribe nada):
+```
+python src/review.py import-v2 --input data/raw/dataset_v2.jsonl --csv data/review/revision_test_v2.csv --out data/raw/dataset_v2_revisado.jsonl
+python src/review.py import-v2 --input data/raw/robustez_v2.jsonl --csv data/review/revision_robustez_v2.csv --out data/raw/robustez_v2_revisado.jsonl
+```
+Para encadenar varias hojas, use como `--input` la salida de la importación anterior. Después, deje el revisado en lugar del borrador
+(el original va a `data/archive/raw/`) y regenere las particiones con `prepare_data.py --only-reviewed`.
+
+## Reparto sugerido entre 4 revisores (R1–R4)
+
+Hay 300 revisiones del test (150 filas × 2) y 150 de las muestras (× 1): unas 112 por persona. Cada una son ~75 filas del test, como
+primer o segundo revisor, y ~37 filas de las muestras. Los números de fila corresponden al orden de cada hoja, sin contar el encabezado.
+En el test, la variante A y la B de cada escenario quedan siempre en el mismo bloque.
+
+**Test (`revision_test_v2.csv`)**
+
+| Bloque | Filas | Escenarios | 1.er revisor | 2.º revisor |
+|---|---|---|---|---|
+| T1 | 1–38 | `ambiguedad-001` … `b77-016` | R1 | R2 |
+| T2 | 39–76 | `b77-017` … `b77-035` | R3 | R4 |
+| T3 | 77–114 | `b77-036` … `b77-054` | R2 | R3 |
+| T4 | 115–150 | `b77-055`, `combinado_concatenado-*`, `fuera_cobertura-*` | R4 | R1 |
+
+**Muestras (un revisor por fila)**
+
+| Hoja | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| `revision_train_muestra_v2.csv` (100) | filas 1–25 | 26–50 | 51–75 | 76–100 |
+| `revision_val_muestra_v2.csv` (30) | 1–8 | 9–15 | 16–23 | 24–30 |
+| `revision_robustez_v2.csv` (20) | 1–5 | 6–10 | 11–15 | 16–20 |
+
+| Revisor | Filas del test | Filas de muestras | Total |
+|---|---|---|---|
+| R1 | 38 (T1, 1.º) + 36 (T4, 2.º) = 74 | 25 + 8 + 5 = 38 | 112 |
+| R2 | 38 (T1, 2.º) + 38 (T3, 1.º) = 76 | 25 + 7 + 5 = 37 | 113 |
+| R3 | 38 (T2, 1.º) + 38 (T3, 2.º) = 76 | 25 + 8 + 5 = 38 | 114 |
+| R4 | 38 (T2, 2.º) + 36 (T4, 1.º) = 74 | 25 + 7 + 5 = 37 | 111 |
+
+Revise primero el test, y siempre la variante A junto con la B. El primer revisor completa `revisor_1`/`decision_1` y el segundo
+`revisor_2`/`decision_2`; la pareja deja la `decision_final`.
+
+## Cambios del 29-11-2026 (solo hojas de train y validation)
+
+- `revision_train_muestra_v2.csv` (189 filas) y `revision_val_muestra_v2.csv` (53 filas) se regeneraron. Conservan las filas de la muestra anterior que no cambiaron y suman todos los registros nuevos o reescritos para el v3.
+- Columna nueva al final, de solo lectura: `correccion_v3`, con el motivo de la reescritura o del alta:
+  - `contexto_a_gold`: la evidencia pasó de `retrieved_k6` a gold + distractor.
+  - `frase_limitacion`.
+  - `no_cubre_con_evidencia`.
+  - `afirmacion_sin_respaldo`.
+  - `cita_mal_usada`.
+  - `nuevo_datos_sensibles_o_accion`.
+  - `nuevo_aclaracion`.
+- `tipo_caso` nuevo: `aclaracion`. Revise que la pregunta pida un dato que de verdad cambia el siguiente paso, y que no se pueda responder sin preguntar.
+- En los casos de datos sensibles, revise que la respuesta no repita el dato y que la advertencia (cambiar la clave o el PIN, o bloquear) coincida con la guía.
+- Las hojas de test y robustez **no cambiaron**.

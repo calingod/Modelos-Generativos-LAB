@@ -1,0 +1,50 @@
+# Ajuste v3 BORRADOR (28-11-2026): copia de train_qlora_v2.yaml. Mismos hiperparámetros; cambian el run_name, los datos
+# (data/processed/ v2: 505 train / 100 validation, todos draft, respuestas redactadas por Claude) y max_length 1536.
+# Cualquier cambio queda registrado en artifacts/runs/<run_name>/run_config.json.
+run_name: qwen15b_qlora_v3_borrador
+
+model:
+  id: Qwen/Qwen2.5-1.5B-Instruct
+  revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306   # revisión del informe; el script verifica que resuelva
+  local_path: null          # ruta local opcional (modelo ya descargado o pruebas offline)
+  attn_implementation: sdpa
+
+quantization:
+  enabled: true             # false solo para pruebas en CPU con modelos diminutos
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: auto       # auto -> bf16 si la GPU lo soporta (RTX 4060 sí, T4 no) ; si no fp16
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]   # v2: todas las capas lineales (QLoRA)
+
+data:
+  train: data/processed/train.jsonl
+  validation: data/processed/validation.jsonl
+  max_length: 1536          # máx. real de los datos v2: 1 299 tokens (manifest)
+
+training:
+  output_root: artifacts/runs
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 4    # v2: batch efectivo = 4 (v1: 16)
+  learning_rate: 2.0e-4
+  num_train_epochs: 3
+  lr_scheduler_type: cosine
+  warmup_steps: 0.05                 # < 1 se interpreta como fracción de los pasos totales
+  weight_decay: 0.0
+  max_grad_norm: 0.3
+  optim: paged_adamw_8bit            # en CPU (sin bitsandbytes) el script usa adamw_torch
+  logging_steps: 1
+  eval_strategy: epoch
+  save_strategy: epoch
+  save_total_limit: 3
+  gradient_checkpointing: true
+  seed: 42
+
+generation:
+  max_new_tokens: 512   # 384 hasta el 28-11-2026: referencias combinadas llegan a 465 tokens
+  do_sample: false

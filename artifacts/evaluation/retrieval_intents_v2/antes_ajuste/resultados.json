@@ -1,0 +1,2354 @@
+{
+ "n_frases": 760,
+ "n_intenciones": 76,
+ "semilla": 2026,
+ "indice": {
+  "embedder": "intfloat/multilingual-e5-small",
+  "embedder_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "n_chunks": 107
+ },
+ "configs": {
+  "dense_k4": {
+   "global": {
+    "n": 760,
+    "acierto_guia": 0.862,
+    "guia_top1": 0.649,
+    "recall_seccion": 0.621,
+    "completa": 0.554,
+    "frag_medios": 4.0
+   },
+   "por_familia": {
+    "cajeros_efectivo": {
+     "n": 60,
+     "acierto_guia": 0.717,
+     "guia_top1": 0.35,
+     "recall_seccion": 0.344,
+     "completa": 0.15,
+     "frag_medios": 4.0
+    },
+    "cuenta_identidad": {
+     "n": 90,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.811,
+     "recall_seccion": 0.789,
+     "completa": 0.767,
+     "frag_medios": 4.0
+    },
+    "monedas_tipo_cambio": {
+     "n": 60,
+     "acierto_guia": 0.883,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.567,
+     "completa": 0.483,
+     "frag_medios": 4.0
+    },
+    "obtencion_tarjeta": {
+     "n": 90,
+     "acierto_guia": 0.944,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.606,
+     "completa": 0.567,
+     "frag_medios": 4.0
+    },
+    "pagos_cargos": {
+     "n": 70,
+     "acierto_guia": 0.886,
+     "guia_top1": 0.714,
+     "recall_seccion": 0.757,
+     "completa": 0.757,
+     "frag_medios": 4.0
+    },
+    "problemas_uso_tarjeta": {
+     "n": 60,
+     "acierto_guia": 0.967,
+     "guia_top1": 0.617,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "recargas": {
+     "n": 110,
+     "acierto_guia": 0.836,
+     "guia_top1": 0.718,
+     "recall_seccion": 0.545,
+     "completa": 0.482,
+     "frag_medios": 4.0
+    },
+    "seguridad_fraude": {
+     "n": 60,
+     "acierto_guia": 0.833,
+     "guia_top1": 0.583,
+     "recall_seccion": 0.575,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "tarjetas_virtuales_pago_movil": {
+     "n": 50,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.58,
+     "recall_seccion": 0.76,
+     "completa": 0.76,
+     "frag_medios": 4.0
+    },
+    "transferencias": {
+     "n": 110,
+     "acierto_guia": 0.827,
+     "guia_top1": 0.664,
+     "recall_seccion": 0.479,
+     "completa": 0.318,
+     "frag_medios": 4.0
+    }
+   },
+   "por_intencion": {
+    "Refund_not_showing_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "activate_my_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "age_limit": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "apple_pay_or_google_pay": {
+     "n": 10,
+     "acierto_guia": 0.0,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "atm_support": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "automatic_top_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "balance_not_updated_after_bank_transfer": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "beneficiary_not_allowed": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 4.0
+    },
+    "cancel_transfer": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 4.0
+    },
+    "card_about_to_expire": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 4.0
+    },
+    "card_acceptance": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "card_arrival": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.6,
+     "completa": 0.4,
+     "frag_medios": 4.0
+    },
+    "card_delivery_estimate": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "card_linking": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "card_not_working": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 4.0
+    },
+    "card_payment_fee_charged": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "card_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "card_payment_wrong_exchange_rate": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.5,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "card_swallowed": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.3,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "cash_withdrawal_charge": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.2,
+     "completa": 0.1,
+     "frag_medios": 4.0
+    },
+    "cash_withdrawal_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.3,
+     "guia_top1": 0.1,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "change_pin": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "compromised_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.45,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "contactless_not_working": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "country_support": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.2,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "declined_card_payment": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "declined_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.5,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "declined_transfer": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.35,
+     "completa": 0.1,
+     "frag_medios": 4.0
+    },
+    "direct_debit_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 4.0
+    },
+    "disposable_card_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "edit_personal_details": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "exchange_charge": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "exchange_rate": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.45,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "exchange_via_app": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "extra_charge_on_statement": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "failed_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.7,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "fiat_currency_support": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "get_disposable_virtual_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "get_physical_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "getting_spare_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "getting_virtual_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "lost_or_stolen_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "lost_or_stolen_phone": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "order_physical_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.65,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "passcode_forgotten": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "pending_card_payment": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "pending_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.3,
+     "completa": 0.1,
+     "frag_medios": 4.0
+    },
+    "pending_top_up": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 4.0
+    },
+    "pending_transfer": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.35,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "pin_blocked": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "receiving_money": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 4.0
+    },
+    "request_refund": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 4.0
+    },
+    "reverted_card_payment?": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 4.0
+    },
+    "supported_cards_and_currencies": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.35,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "terminate_account": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "top_up_by_bank_transfer_charge": {
+     "n": 10,
+     "acierto_guia": 0.4,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 4.0
+    },
+    "top_up_by_card_charge": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "top_up_by_cash_or_cheque": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.8,
+     "completa": 0.6,
+     "frag_medios": 4.0
+    },
+    "top_up_failed": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "top_up_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "top_up_reverted": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 4.0
+    },
+    "topping_up_by_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.25,
+     "completa": 0.1,
+     "frag_medios": 4.0
+    },
+    "transaction_charged_twice": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "transfer_fee_charged": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 4.0
+    },
+    "transfer_into_account": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.6,
+     "completa": 0.2,
+     "frag_medios": 4.0
+    },
+    "transfer_not_received_by_recipient": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.1,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "transfer_timing": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.467,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "unable_to_verify_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 4.0
+    },
+    "verify_my_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "verify_source_of_funds": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "virtual_card_not_working": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.3,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 4.0
+    },
+    "visa_or_mastercard": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "why_verify_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 4.0
+    },
+    "wrong_amount_of_cash_received": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.267,
+     "completa": 0.0,
+     "frag_medios": 4.0
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.25,
+     "completa": 0.1,
+     "frag_medios": 4.0
+    }
+   }
+  },
+  "dense_k6": {
+   "global": {
+    "n": 760,
+    "acierto_guia": 0.905,
+    "guia_top1": 0.649,
+    "recall_seccion": 0.69,
+    "completa": 0.63,
+    "frag_medios": 6.0
+   },
+   "por_familia": {
+    "cajeros_efectivo": {
+     "n": 60,
+     "acierto_guia": 0.817,
+     "guia_top1": 0.35,
+     "recall_seccion": 0.392,
+     "completa": 0.183,
+     "frag_medios": 6.0
+    },
+    "cuenta_identidad": {
+     "n": 90,
+     "acierto_guia": 0.944,
+     "guia_top1": 0.811,
+     "recall_seccion": 0.85,
+     "completa": 0.822,
+     "frag_medios": 6.0
+    },
+    "monedas_tipo_cambio": {
+     "n": 60,
+     "acierto_guia": 0.917,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.717,
+     "completa": 0.65,
+     "frag_medios": 6.0
+    },
+    "obtencion_tarjeta": {
+     "n": 90,
+     "acierto_guia": 0.967,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.633,
+     "completa": 0.589,
+     "frag_medios": 6.0
+    },
+    "pagos_cargos": {
+     "n": 70,
+     "acierto_guia": 0.943,
+     "guia_top1": 0.714,
+     "recall_seccion": 0.786,
+     "completa": 0.786,
+     "frag_medios": 6.0
+    },
+    "problemas_uso_tarjeta": {
+     "n": 60,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.617,
+     "recall_seccion": 0.967,
+     "completa": 0.967,
+     "frag_medios": 6.0
+    },
+    "recargas": {
+     "n": 110,
+     "acierto_guia": 0.873,
+     "guia_top1": 0.718,
+     "recall_seccion": 0.618,
+     "completa": 0.564,
+     "frag_medios": 6.0
+    },
+    "seguridad_fraude": {
+     "n": 60,
+     "acierto_guia": 0.867,
+     "guia_top1": 0.583,
+     "recall_seccion": 0.608,
+     "completa": 0.533,
+     "frag_medios": 6.0
+    },
+    "tarjetas_virtuales_pago_movil": {
+     "n": 50,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.58,
+     "recall_seccion": 0.78,
+     "completa": 0.78,
+     "frag_medios": 6.0
+    },
+    "transferencias": {
+     "n": 110,
+     "acierto_guia": 0.891,
+     "guia_top1": 0.664,
+     "recall_seccion": 0.616,
+     "completa": 0.509,
+     "frag_medios": 6.0
+    }
+   },
+   "por_intencion": {
+    "Refund_not_showing_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "activate_my_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "age_limit": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "apple_pay_or_google_pay": {
+     "n": 10,
+     "acierto_guia": 0.0,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "atm_support": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 6.0
+    },
+    "automatic_top_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "balance_not_updated_after_bank_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 6.0
+    },
+    "beneficiary_not_allowed": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "cancel_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "card_about_to_expire": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "card_acceptance": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "card_arrival": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.65,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "card_delivery_estimate": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "card_linking": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.2,
+     "completa": 0.2,
+     "frag_medios": 6.0
+    },
+    "card_not_working": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "card_payment_fee_charged": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 6.0
+    },
+    "card_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "card_payment_wrong_exchange_rate": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.75,
+     "completa": 0.5,
+     "frag_medios": 6.0
+    },
+    "card_swallowed": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.3,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "cash_withdrawal_charge": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.35,
+     "completa": 0.1,
+     "frag_medios": 6.0
+    },
+    "cash_withdrawal_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.3,
+     "guia_top1": 0.1,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "change_pin": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "compromised_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.45,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "contactless_not_working": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "country_support": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.25,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "declined_card_payment": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "declined_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.55,
+     "completa": 0.3,
+     "frag_medios": 6.0
+    },
+    "declined_transfer": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.35,
+     "completa": 0.1,
+     "frag_medios": 6.0
+    },
+    "direct_debit_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "disposable_card_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "edit_personal_details": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "exchange_charge": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "exchange_rate": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.55,
+     "completa": 0.5,
+     "frag_medios": 6.0
+    },
+    "exchange_via_app": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "extra_charge_on_statement": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 6.0
+    },
+    "failed_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.85,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "fiat_currency_support": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "get_disposable_virtual_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "get_physical_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.2,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "getting_spare_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "getting_virtual_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 6.0
+    },
+    "lost_or_stolen_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "lost_or_stolen_phone": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "order_physical_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.75,
+     "completa": 0.6,
+     "frag_medios": 6.0
+    },
+    "passcode_forgotten": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "pending_card_payment": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "pending_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.35,
+     "completa": 0.1,
+     "frag_medios": 6.0
+    },
+    "pending_top_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 6.0
+    },
+    "pending_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.6,
+     "completa": 0.3,
+     "frag_medios": 6.0
+    },
+    "pin_blocked": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "receiving_money": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "request_refund": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "reverted_card_payment?": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "supported_cards_and_currencies": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.4,
+     "completa": 0.1,
+     "frag_medios": 6.0
+    },
+    "terminate_account": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "top_up_by_bank_transfer_charge": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "top_up_by_card_charge": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 6.0
+    },
+    "top_up_by_cash_or_cheque": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.9,
+     "completa": 0.8,
+     "frag_medios": 6.0
+    },
+    "top_up_failed": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "top_up_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "top_up_reverted": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "topping_up_by_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.4,
+     "completa": 0.2,
+     "frag_medios": 6.0
+    },
+    "transaction_charged_twice": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "transfer_fee_charged": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 6.0
+    },
+    "transfer_into_account": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.85,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "transfer_not_received_by_recipient": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.125,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "transfer_timing": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.7,
+     "completa": 0.4,
+     "frag_medios": 6.0
+    },
+    "unable_to_verify_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 6.0
+    },
+    "verify_my_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "verify_source_of_funds": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "virtual_card_not_working": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.3,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "visa_or_mastercard": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 6.0
+    },
+    "why_verify_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 6.0
+    },
+    "wrong_amount_of_cash_received": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.3,
+     "completa": 0.1,
+     "frag_medios": 6.0
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.4,
+     "completa": 0.3,
+     "frag_medios": 6.0
+    }
+   }
+  },
+  "doc": {
+   "global": {
+    "n": 760,
+    "acierto_guia": 0.808,
+    "guia_top1": 0.649,
+    "recall_seccion": 0.799,
+    "completa": 0.788,
+    "frag_medios": 15.91
+   },
+   "por_familia": {
+    "cajeros_efectivo": {
+     "n": 60,
+     "acierto_guia": 0.617,
+     "guia_top1": 0.35,
+     "recall_seccion": 0.617,
+     "completa": 0.617,
+     "frag_medios": 13.5
+    },
+    "cuenta_identidad": {
+     "n": 90,
+     "acierto_guia": 0.844,
+     "guia_top1": 0.811,
+     "recall_seccion": 0.844,
+     "completa": 0.844,
+     "frag_medios": 16.63
+    },
+    "monedas_tipo_cambio": {
+     "n": 60,
+     "acierto_guia": 0.833,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.833,
+     "completa": 0.833,
+     "frag_medios": 14.38
+    },
+    "obtencion_tarjeta": {
+     "n": 90,
+     "acierto_guia": 0.889,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.889,
+     "completa": 0.889,
+     "frag_medios": 16.81
+    },
+    "pagos_cargos": {
+     "n": 70,
+     "acierto_guia": 0.857,
+     "guia_top1": 0.714,
+     "recall_seccion": 0.857,
+     "completa": 0.857,
+     "frag_medios": 15.4
+    },
+    "problemas_uso_tarjeta": {
+     "n": 60,
+     "acierto_guia": 0.85,
+     "guia_top1": 0.617,
+     "recall_seccion": 0.85,
+     "completa": 0.85,
+     "frag_medios": 15.87
+    },
+    "recargas": {
+     "n": 110,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.718,
+     "recall_seccion": 0.768,
+     "completa": 0.736,
+     "frag_medios": 17.34
+    },
+    "seguridad_fraude": {
+     "n": 60,
+     "acierto_guia": 0.767,
+     "guia_top1": 0.583,
+     "recall_seccion": 0.767,
+     "completa": 0.767,
+     "frag_medios": 14.68
+    },
+    "tarjetas_virtuales_pago_movil": {
+     "n": 50,
+     "acierto_guia": 0.72,
+     "guia_top1": 0.58,
+     "recall_seccion": 0.72,
+     "completa": 0.72,
+     "frag_medios": 15.5
+    },
+    "transferencias": {
+     "n": 110,
+     "acierto_guia": 0.818,
+     "guia_top1": 0.664,
+     "recall_seccion": 0.786,
+     "completa": 0.745,
+     "frag_medios": 16.52
+    }
+   },
+   "por_intencion": {
+    "Refund_not_showing_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 14.2
+    },
+    "activate_my_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 18.1
+    },
+    "age_limit": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 20.0
+    },
+    "apple_pay_or_google_pay": {
+     "n": 10,
+     "acierto_guia": 0.0,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.0,
+     "completa": 0.0,
+     "frag_medios": 16.7
+    },
+    "atm_support": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 12.6
+    },
+    "automatic_top_up": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 16.6
+    },
+    "balance_not_updated_after_bank_transfer": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.2
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+     "n": 10,
+     "acierto_guia": 0.4,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 16.2
+    },
+    "beneficiary_not_allowed": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.6
+    },
+    "cancel_transfer": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 17.2
+    },
+    "card_about_to_expire": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 17.5
+    },
+    "card_acceptance": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.1
+    },
+    "card_arrival": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 16.4
+    },
+    "card_delivery_estimate": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 16.2
+    },
+    "card_linking": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.8
+    },
+    "card_not_working": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 16.2
+    },
+    "card_payment_fee_charged": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.8,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.2
+    },
+    "card_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 14.6
+    },
+    "card_payment_wrong_exchange_rate": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 15.7
+    },
+    "card_swallowed": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 14.6
+    },
+    "cash_withdrawal_charge": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 13.5
+    },
+    "cash_withdrawal_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.3,
+     "guia_top1": 0.1,
+     "recall_seccion": 0.3,
+     "completa": 0.3,
+     "frag_medios": 13.1
+    },
+    "change_pin": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 16.2
+    },
+    "compromised_card": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 14.5
+    },
+    "contactless_not_working": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 15.3
+    },
+    "country_support": {
+     "n": 10,
+     "acierto_guia": 0.4,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 16.1
+    },
+    "declined_card_payment": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 16.1
+    },
+    "declined_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.2,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 13.6
+    },
+    "declined_transfer": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 15.7
+    },
+    "direct_debit_payment_not_recognised": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 15.0
+    },
+    "disposable_card_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 14.1
+    },
+    "edit_personal_details": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 18.1
+    },
+    "exchange_charge": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 14.7
+    },
+    "exchange_rate": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 13.6
+    },
+    "exchange_via_app": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 13.4
+    },
+    "extra_charge_on_statement": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 16.3
+    },
+    "failed_transfer": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 0.85,
+     "completa": 0.7,
+     "frag_medios": 15.9
+    },
+    "fiat_currency_support": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 14.6
+    },
+    "get_disposable_virtual_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.4
+    },
+    "get_physical_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.2,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 17.0
+    },
+    "getting_spare_card": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.7,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.6
+    },
+    "getting_virtual_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 15.9
+    },
+    "lost_or_stolen_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 15.4
+    },
+    "lost_or_stolen_phone": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.5
+    },
+    "order_physical_card": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 18.1
+    },
+    "passcode_forgotten": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 14.1
+    },
+    "pending_card_payment": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.9
+    },
+    "pending_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 12.6
+    },
+    "pending_top_up": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.9,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 17.6
+    },
+    "pending_transfer": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.0
+    },
+    "pin_blocked": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 15.3
+    },
+    "receiving_money": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 17.5
+    },
+    "request_refund": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.6,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 15.0
+    },
+    "reverted_card_payment?": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 16.0
+    },
+    "supported_cards_and_currencies": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.45,
+     "completa": 0.1,
+     "frag_medios": 17.7
+    },
+    "terminate_account": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 16.0
+    },
+    "top_up_by_bank_transfer_charge": {
+     "n": 10,
+     "acierto_guia": 0.4,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.4,
+     "completa": 0.4,
+     "frag_medios": 17.6
+    },
+    "top_up_by_card_charge": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 17.1
+    },
+    "top_up_by_cash_or_cheque": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 18.2
+    },
+    "top_up_failed": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 16.8
+    },
+    "top_up_limits": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 17.0
+    },
+    "top_up_reverted": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 0.9,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 17.4
+    },
+    "topping_up_by_card": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.5,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 18.5
+    },
+    "transaction_charged_twice": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.2
+    },
+    "transfer_fee_charged": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 15.8
+    },
+    "transfer_into_account": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.7,
+     "completa": 0.4,
+     "frag_medios": 18.1
+    },
+    "transfer_not_received_by_recipient": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.0,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 16.3
+    },
+    "transfer_timing": {
+     "n": 10,
+     "acierto_guia": 0.9,
+     "guia_top1": 0.8,
+     "recall_seccion": 0.9,
+     "completa": 0.9,
+     "frag_medios": 16.4
+    },
+    "unable_to_verify_identity": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.7,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 15.3
+    },
+    "verify_my_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 17.5
+    },
+    "verify_source_of_funds": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 17.4
+    },
+    "virtual_card_not_working": {
+     "n": 10,
+     "acierto_guia": 0.7,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.7,
+     "completa": 0.7,
+     "frag_medios": 15.4
+    },
+    "visa_or_mastercard": {
+     "n": 10,
+     "acierto_guia": 0.8,
+     "guia_top1": 0.4,
+     "recall_seccion": 0.8,
+     "completa": 0.8,
+     "frag_medios": 15.6
+    },
+    "why_verify_identity": {
+     "n": 10,
+     "acierto_guia": 1.0,
+     "guia_top1": 1.0,
+     "recall_seccion": 1.0,
+     "completa": 1.0,
+     "frag_medios": 15.2
+    },
+    "wrong_amount_of_cash_received": {
+     "n": 10,
+     "acierto_guia": 0.6,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.6,
+     "completa": 0.6,
+     "frag_medios": 14.1
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+     "n": 10,
+     "acierto_guia": 0.5,
+     "guia_top1": 0.3,
+     "recall_seccion": 0.5,
+     "completa": 0.5,
+     "frag_medios": 14.3
+    }
+   }
+  }
+ },
+ "peores_10_dense_k6": [
+  {
+   "intent": "apple_pay_or_google_pay",
+   "familia": "tarjetas_virtuales_pago_movil",
+   "guia": "G12",
+   "secciones": "G12-v1-006",
+   "n": 10,
+   "acierto_guia": 0.0,
+   "guia_top1": 0.0,
+   "recall_seccion": 0.0,
+   "completa": 0.0,
+   "frag_medios": 6.0,
+   "dense_k4": 0.0,
+   "doc": 0.0,
+   "top1_guia_en_fallos": {
+    "G13": 7,
+    "G10": 3
+   },
+   "top1_fragmento": {
+    "G10-v1-006": 3,
+    "G13-v1-010": 3,
+    "G13-v1-002": 2
+   }
+  },
+  {
+   "intent": "cash_withdrawal_not_recognised",
+   "familia": "seguridad_fraude",
+   "guia": "G10",
+   "secciones": "G10-v1-005",
+   "n": 10,
+   "acierto_guia": 0.3,
+   "guia_top1": 0.1,
+   "recall_seccion": 0.0,
+   "completa": 0.0,
+   "frag_medios": 6.0,
+   "dense_k4": 0.3,
+   "doc": 0.3,
+   "top1_guia_en_fallos": {
+    "G06": 4,
+    "G02": 3
+   },
+   "top1_fragmento": {
+    "G06-v1-003": 4,
+    "G02-v1-001": 3,
+    "G04-v1-004": 1
+   }
+  },
+  {
+   "intent": "top_up_by_bank_transfer_charge",
+   "familia": "recargas",
+   "guia": "G13",
+   "secciones": "G13-v1-005",
+   "n": 10,
+   "acierto_guia": 0.5,
+   "guia_top1": 0.3,
+   "recall_seccion": 0.4,
+   "completa": 0.4,
+   "frag_medios": 6.0,
+   "dense_k4": 0.4,
+   "doc": 0.4,
+   "top1_guia_en_fallos": {
+    "G07": 4,
+    "G03": 1
+   },
+   "top1_fragmento": {
+    "G07-v1-005": 3,
+    "G13-v1-005": 2,
+    "G07-v1-007": 2
+   }
+  },
+  {
+   "intent": "wrong_exchange_rate_for_cash_withdrawal",
+   "familia": "monedas_tipo_cambio",
+   "guia": "G14",
+   "secciones": "G14-v1-006;G14-v1-007",
+   "n": 10,
+   "acierto_guia": 0.5,
+   "guia_top1": 0.3,
+   "recall_seccion": 0.4,
+   "completa": 0.3,
+   "frag_medios": 6.0,
+   "dense_k4": 0.5,
+   "doc": 0.5,
+   "top1_guia_en_fallos": {
+    "G13": 2,
+    "G06": 2,
+    "G02": 1
+   },
+   "top1_fragmento": {
+    "G06-v1-006": 3,
+    "G14-v1-006": 3,
+    "G13-v1-008": 2
+   }
+  },
+  {
+   "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+   "familia": "recargas",
+   "guia": "G13",
+   "secciones": "G13-v1-004",
+   "n": 10,
+   "acierto_guia": 0.6,
+   "guia_top1": 0.3,
+   "recall_seccion": 0.2,
+   "completa": 0.2,
+   "frag_medios": 6.0,
+   "dense_k4": 0.6,
+   "doc": 0.4,
+   "top1_guia_en_fallos": {
+    "G11": 2,
+    "G02": 1,
+    "G15": 1
+   },
+   "top1_fragmento": {
+    "G13-v1-008": 2,
+    "G13-v1-004": 1,
+    "G07-v1-003": 1
+   }
+  },
+  {
+   "intent": "country_support",
+   "familia": "cuenta_identidad",
+   "guia": "G15",
+   "secciones": "G15-v1-003;G15-v1-002",
+   "n": 10,
+   "acierto_guia": 0.6,
+   "guia_top1": 0.4,
+   "recall_seccion": 0.25,
+   "completa": 0.0,
+   "frag_medios": 6.0,
+   "dense_k4": 0.5,
+   "doc": 0.4,
+   "top1_guia_en_fallos": {
+    "G08": 2,
+    "G09": 1,
+    "G04": 1
+   },
+   "top1_fragmento": {
+    "G15-v1-003": 4,
+    "G11-v1-008": 1,
+    "G08-v1-007": 1
+   }
+  },
+  {
+   "intent": "declined_transfer",
+   "familia": "transferencias",
+   "guia": "G07",
+   "secciones": "G07-v1-003;G07-v1-005",
+   "n": 10,
+   "acierto_guia": 0.6,
+   "guia_top1": 0.5,
+   "recall_seccion": 0.35,
+   "completa": 0.1,
+   "frag_medios": 6.0,
+   "dense_k4": 0.6,
+   "doc": 0.6,
+   "top1_guia_en_fallos": {
+    "G09": 2,
+    "G10": 1,
+    "G08": 1
+   },
+   "top1_fragmento": {
+    "G07-v1-003": 5,
+    "G09-v1-003": 3,
+    "G10-v1-004": 1
+   }
+  },
+  {
+   "intent": "extra_charge_on_statement",
+   "familia": "pagos_cargos",
+   "guia": "G11",
+   "secciones": "G11-v1-008",
+   "n": 10,
+   "acierto_guia": 0.7,
+   "guia_top1": 0.5,
+   "recall_seccion": 0.6,
+   "completa": 0.6,
+   "frag_medios": 6.0,
+   "dense_k4": 0.5,
+   "doc": 0.5,
+   "top1_guia_en_fallos": {
+    "G10": 1,
+    "G08": 1,
+    "G07": 1
+   },
+   "top1_fragmento": {
+    "G11-v1-008": 5,
+    "G08-v1-007": 2,
+    "G10-v1-004": 1
+   }
+  },
+  {
+   "intent": "card_swallowed",
+   "familia": "cajeros_efectivo",
+   "guia": "G01",
+   "secciones": "G01-v1-002;G01-v1-004;G01-v1-005",
+   "n": 10,
+   "acierto_guia": 0.8,
+   "guia_top1": 0.6,
+   "recall_seccion": 0.3,
+   "completa": 0.0,
+   "frag_medios": 6.0,
+   "dense_k4": 0.7,
+   "doc": 0.7,
+   "top1_guia_en_fallos": {
+    "G10": 1,
+    "G13": 1
+   },
+   "top1_fragmento": {
+    "G01-v1-004": 4,
+    "G01-v1-003": 2,
+    "G02-v1-001": 1
+   }
+  },
+  {
+   "intent": "top_up_by_card_charge",
+   "familia": "recargas",
+   "guia": "G13",
+   "secciones": "G13-v1-005",
+   "n": 10,
+   "acierto_guia": 0.8,
+   "guia_top1": 0.8,
+   "recall_seccion": 0.3,
+   "completa": 0.3,
+   "frag_medios": 6.0,
+   "dense_k4": 0.8,
+   "doc": 0.8,
+   "top1_guia_en_fallos": {
+    "G11": 2
+   },
+   "top1_fragmento": {
+    "G13-v1-008": 4,
+    "G13-v1-003": 2,
+    "G11-v1-008": 2
+   }
+  }
+ ]
+}

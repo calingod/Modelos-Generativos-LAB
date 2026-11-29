@@ -1,0 +1,49 @@
+intent,tipo,familia,nota,n_frases_es
+transfer_payment_deposit,dominio,transferencias,también pagos (pagos_cargos) y depósitos (recargas) según la frase,513
+request_info,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,429
+wrong_notworking_notshowing,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,295
+card,dominio,obtencion_tarjeta,genérica de tarjeta: obtención o uso según el modificador,235
+make_open_apply_setup_get_activate,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,231
+account,dominio,cuenta_identidad,,230
+how_much,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,134
+affirm,acto_dialogo,-,acto conversacional; no requiere guía,131
+deny,acto_dialogo,-,acto conversacional; no requiere guía,131
+more_higher_after,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,122
+change,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,120
+cancel_close_leave_freeze,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,111
+fees_interests,dominio,pagos_cargos,comisiones sí; intereses de créditos/ahorros fuera de cobertura,104
+international,dominio,monedas_tipo_cambio,pagos/retiros en el extranjero; transferencias internacionales fuera de cobertura,90
+limits,dominio,cajeros_efectivo,"límites de retiro, transferencia o recarga según la frase",80
+less_lower_before,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,73
+balance,dominio,fuera_de_cobertura,consultar el saldo exige acceso a la cuenta; el asistente no consulta saldos (G05-v2),71
+dont_know,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,71
+current,dominio,cuenta_identidad,cuenta corriente/de uso diario,70
+overdraft,dominio,fuera_de_cobertura,sobregiros,69
+savings,dominio,fuera_de_cobertura,productos de ahorro/depósitos a plazo,69
+loan,dominio,fuera_de_cobertura,préstamos,68
+why,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,67
+when,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,67
+appointment,dominio,transversal_G04,cita con asesor: atención humana (G04),65
+handoff,acto_dialogo,transversal_G04,pedir hablar con una persona (G04 Atención humana),65
+contactless,dominio,problemas_uso_tarjeta,,63
+thank,acto_dialogo,-,acto conversacional; no requiere guía,59
+mortgage,dominio,fuera_de_cobertura,hipotecas,58
+debit,dominio,obtencion_tarjeta,tarjeta de débito,58
+how,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,56
+refund,dominio,pagos_cargos,,54
+direct_debit,dominio,pagos_cargos,"débito automático; si no se reconoce, seguridad_fraude",54
+lost_stolen,dominio,seguridad_fraude,,51
+withdrawal,dominio,cajeros_efectivo,,49
+new,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,48
+greet,acto_dialogo,-,acto conversacional; no requiere guía,47
+arrival,dominio,obtencion_tarjeta,llegada de tarjeta o de dinero; con transfer_* va a transferencias,44
+pin,dominio,problemas_uso_tarjeta,,43
+credit,dominio,fuera_de_cobertura,tarjetas de crédito nuevas / crédito,43
+acknowledge,acto_dialogo,-,acto conversacional; no requiere guía,39
+cheque,dominio,fuera_de_cobertura,FinAndes Demo no opera con cheques,39
+end_call,acto_dialogo,-,acto conversacional; no requiere guía,35
+standing_order,dominio,transferencias,orden de pago periódica; FinAndes Demo solo tiene transferencias diferidas programadas,34
+business,dominio,fuera_de_cobertura,cuentas para empresas,29
+existing,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,21
+how_long,modificador_generico,-,se combina con una intención de dominio; no tiene familia propia,17
+repeat,acto_dialogo,-,acto conversacional; no requiere guía,10

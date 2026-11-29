@@ -1,0 +1,31 @@
+{
+ "fecha": "2026-11-29",
+ "motivo": "Reequilibrio de context_source del v3 final: como máximo ~15 % de train (y lo mismo en validation) con evidencia incompleta o sin gold (retrieved_k6 incompleto + evidencia vacía o irrelevante). Estos registros retrieved_k6 sin el gold completo pasan a gold + distractor (la evidencia de dataset_v2_seleccion.jsonl) y su respuesta se reescribe completa (lote_18_v3_contextos). Se priorizaron las derivaciones totales.",
+ "train": [
+  "V2-TR-b77-137",
+  "V2-TR-b77-362",
+  "V2-TR-b77-365",
+  "V2-TR-b77-318",
+  "V2-TR-b77-057",
+  "V2-TR-b77-036",
+  "V2-TR-b77-109",
+  "V2-TR-b77-110",
+  "V2-TR-b77-322",
+  "V2-TR-combinado_concatenado-022",
+  "V2-TR-b77-028",
+  "V2-TR-combinado_concatenado-007",
+  "V2-TR-b77-084",
+  "V2-TR-b77-163",
+  "V2-TR-b77-096"
+ ],
+ "validation": [
+  "V2-VA-b77-011",
+  "V2-VA-b77-054",
+  "V2-VA-b77-060",
+  "V2-VA-b77-062",
+  "V2-VA-b77-047",
+  "V2-VA-combinado_concatenado-003",
+  "V2-VA-b77-017",
+  "V2-VA-b77-080"
+ ]
+}

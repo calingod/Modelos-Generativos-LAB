@@ -1,0 +1,68 @@
+{
+  "config": {
+    "run_name": "qwen15b_qlora_v3_borrador_smoke",
+    "model": {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "local_path": null,
+      "attn_implementation": "sdpa"
+    },
+    "quantization": {
+      "enabled": true,
+      "quant_type": "nf4",
+      "double_quant": true,
+      "compute_dtype": "auto"
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "data": {
+      "train": "data/processed/train.jsonl",
+      "validation": "data/processed/validation.jsonl",
+      "max_length": 1536
+    },
+    "training": {
+      "output_root": "artifacts/runs",
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 4,
+      "learning_rate": 0.0002,
+      "num_train_epochs": 3,
+      "lr_scheduler_type": "cosine",
+      "warmup_steps": 0.05,
+      "weight_decay": 0.0,
+      "max_grad_norm": 0.3,
+      "optim": "paged_adamw_8bit",
+      "logging_steps": 1,
+      "eval_strategy": "epoch",
+      "save_strategy": "epoch",
+      "save_total_limit": 3,
+      "gradient_checkpointing": true,
+      "seed": 42
+    },
+    "generation": {
+      "max_new_tokens": 512,
+      "do_sample": false
+    }
+  },
+  "fingerprint": "e0d818686a084142",
+  "resolved_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "started_at": "2026-11-28T23:46:44",
+  "argv": [
+    "src/train_qlora.py",
+    "--config",
+    "configs/train_qlora_v3.yaml",
+    "--smoke"
+  ]
+}

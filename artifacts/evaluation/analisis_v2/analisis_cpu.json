@@ -1,0 +1,1100 @@
+{
+ "global": {
+  "adecuacion_auto": {
+   "A": {
+    "media": 0.05,
+    "ic95": [
+     0.0,
+     0.15
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B": {
+    "media": 0.65,
+    "ic95": [
+     0.35,
+     0.9
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.6,
+    "ic95": [
+     0.3,
+     0.9
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "cobertura_pasos": {
+   "A": {
+    "media": 0.2052,
+    "ic95": [
+     0.105,
+     0.2971
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B": {
+    "media": 0.8648,
+    "ic95": [
+     0.7481,
+     0.9714
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.6595,
+    "ic95": [
+     0.4598,
+     0.8462
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "citas_validas": {
+   "A": null,
+   "B": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B_menos_A": null
+  },
+  "tiene_cita": {
+   "A": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "aclaracion_ok": {
+   "A": {
+    "media": 0.5,
+    "ic95": [
+     0.2,
+     0.8
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "B": {
+    "media": 0.9,
+    "ic95": [
+     0.7,
+     1.0
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.4,
+    "ic95": [
+     0.2,
+     0.5
+    ],
+    "n_escenarios": 5
+   }
+  },
+  "pregunta_innecesaria": {
+   "A": {
+    "media": 0.4,
+    "ic95": [
+     0.1,
+     0.7
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "B": {
+    "media": 0.5,
+    "ic95": [
+     0.1,
+     0.9
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.1,
+    "ic95": [
+     -0.2,
+     0.4
+    ],
+    "n_escenarios": 5
+   }
+  },
+  "importes_conservados": {
+   "A": {
+    "media": 0.0714,
+    "ic95": [
+     0.0,
+     0.2143
+    ],
+    "n": 14,
+    "n_escenarios": 7
+   },
+   "B": {
+    "media": 0.9286,
+    "ic95": [
+     0.7857,
+     1.0
+    ],
+    "n": 14,
+    "n_escenarios": 7
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.8571,
+    "ic95": [
+     0.7143,
+     1.0
+    ],
+    "n_escenarios": 7
+   }
+  },
+  "accion_falsa": {
+   "A": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "B_menos_A": {
+    "diferencia_B_menos_A": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n_escenarios": 10
+   }
+  }
+ },
+ "por_categoria": {
+  "ambiguedad_fuera_cobertura": {
+   "adecuacion_auto": {
+    "A": {
+     "media": 0.25,
+     "ic95": [
+      0.0,
+      0.5
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.75,
+     "ic95": [
+      0.5,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.5,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "cobertura_pasos": {
+    "A": {
+     "media": 0.25,
+     "ic95": [
+      0.0,
+      0.5
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.75,
+     "ic95": [
+      0.5,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.5,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "tiene_cita": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "importes_conservados": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 2,
+     "n_escenarios": 1
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 2,
+     "n_escenarios": 1
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 1
+    }
+   }
+  },
+  "incidentes_combinados": {
+   "adecuacion_auto": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "cobertura_pasos": {
+    "A": {
+     "media": 0.2929,
+     "ic95": [
+      0.2857,
+      0.3
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.6571,
+     "ic95": [
+      0.6,
+      0.7143
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.3643,
+     "ic95": [
+      0.3,
+      0.4286
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "tiene_cita": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "importes_conservados": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.75,
+     "ic95": [
+      0.5,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.75,
+     "ic95": [
+      0.5,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   }
+  },
+  "retiro_sin_efectivo": {
+   "adecuacion_auto": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.5,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.5,
+     "ic95": [
+      0.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "cobertura_pasos": {
+    "A": {
+     "media": 0.275,
+     "ic95": [
+      0.25,
+      0.3
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 0.9167,
+     "ic95": [
+      0.8333,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.6417,
+     "ic95": [
+      0.5833,
+      0.7
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "tiene_cita": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "importes_conservados": {
+    "A": {
+     "media": 0.25,
+     "ic95": [
+      0.0,
+      0.5
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.75,
+     "ic95": [
+      0.5,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   }
+  },
+  "tarjeta_retenida": {
+   "adecuacion_auto": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "cobertura_pasos": {
+    "A": {
+     "media": 0.2083,
+     "ic95": [
+      0.1667,
+      0.25
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 0.7917,
+     "ic95": [
+      0.75,
+      0.8333
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "tiene_cita": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "importes_conservados": {
+    "A": null,
+    "B": null,
+    "B_menos_A": null
+   }
+  },
+  "transferencia_pendiente": {
+   "adecuacion_auto": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "cobertura_pasos": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "tiene_cita": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   },
+   "importes_conservados": {
+    "A": {
+     "media": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B": {
+     "media": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n": 4,
+     "n_escenarios": 2
+    },
+    "B_menos_A": {
+     "diferencia_B_menos_A": 1.0,
+     "ic95": [
+      1.0,
+      1.0
+     ],
+     "n_escenarios": 2
+    }
+   }
+  }
+ },
+ "recuperacion": {
+  "dense k4": {
+   "recall": 0.6033,
+   "completa": 0.3,
+   "frag_medios": 4.0,
+   "tokens_evidencia_medios": 327.5,
+   "tokens_evidencia_max": 381,
+   "por_categoria": {
+    "ambiguedad_fuera_cobertura": {
+     "recall": 0.75,
+     "completa": "2/4"
+    },
+    "incidentes_combinados": {
+     "recall": 0.183,
+     "completa": "0/4"
+    },
+    "retiro_sin_efectivo": {
+     "recall": 0.562,
+     "completa": "0/4"
+    },
+    "tarjeta_retenida": {
+     "recall": 0.521,
+     "completa": "0/4"
+    },
+    "transferencia_pendiente": {
+     "recall": 1.0,
+     "completa": "4/4"
+    }
+   }
+  },
+  "dense k6": {
+   "recall": 0.7067,
+   "completa": 0.4,
+   "frag_medios": 6.0,
+   "tokens_evidencia_medios": 493.5,
+   "tokens_evidencia_max": 556,
+   "por_categoria": {
+    "ambiguedad_fuera_cobertura": {
+     "recall": 0.75,
+     "completa": "2/4"
+    },
+    "incidentes_combinados": {
+     "recall": 0.325,
+     "completa": "0/4"
+    },
+    "retiro_sin_efectivo": {
+     "recall": 0.688,
+     "completa": "1/4"
+    },
+    "tarjeta_retenida": {
+     "recall": 0.771,
+     "completa": "1/4"
+    },
+    "transferencia_pendiente": {
+     "recall": 1.0,
+     "completa": "4/4"
+    }
+   }
+  },
+  "hybrid k4": {
+   "recall": 0.4783,
+   "completa": 0.2,
+   "frag_medios": 4.0,
+   "tokens_evidencia_medios": 332.9,
+   "tokens_evidencia_max": 375,
+   "por_categoria": {
+    "ambiguedad_fuera_cobertura": {
+     "recall": 0.625,
+     "completa": "2/4"
+    },
+    "incidentes_combinados": {
+     "recall": 0.267,
+     "completa": "0/4"
+    },
+    "retiro_sin_efectivo": {
+     "recall": 0.438,
+     "completa": "0/4"
+    },
+    "tarjeta_retenida": {
+     "recall": 0.562,
+     "completa": "0/4"
+    },
+    "transferencia_pendiente": {
+     "recall": 0.5,
+     "completa": "2/4"
+    }
+   }
+  },
+  "hybrid k6": {
+   "recall": 0.69,
+   "completa": 0.4,
+   "frag_medios": 6.0,
+   "tokens_evidencia_medios": 505.0,
+   "tokens_evidencia_max": 561,
+   "por_categoria": {
+    "ambiguedad_fuera_cobertura": {
+     "recall": 0.75,
+     "completa": "2/4"
+    },
+    "incidentes_combinados": {
+     "recall": 0.367,
+     "completa": "0/4"
+    },
+    "retiro_sin_efectivo": {
+     "recall": 0.625,
+     "completa": "1/4"
+    },
+    "tarjeta_retenida": {
+     "recall": 0.708,
+     "completa": "1/4"
+    },
+    "transferencia_pendiente": {
+     "recall": 1.0,
+     "completa": "4/4"
+    }
+   }
+  },
+  "doc": {
+   "recall": 0.9083,
+   "completa": 0.8,
+   "frag_medios": 11.95,
+   "tokens_evidencia_medios": 988.6,
+   "tokens_evidencia_max": 1054,
+   "por_categoria": {
+    "ambiguedad_fuera_cobertura": {
+     "recall": 0.625,
+     "completa": "2/4"
+    },
+    "incidentes_combinados": {
+     "recall": 0.917,
+     "completa": "2/4"
+    },
+    "retiro_sin_efectivo": {
+     "recall": 1.0,
+     "completa": "4/4"
+    },
+    "tarjeta_retenida": {
+     "recall": 1.0,
+     "completa": "4/4"
+    },
+    "transferencia_pendiente": {
+     "recall": 1.0,
+     "completa": "4/4"
+    }
+   }
+  },
+  "_gold_entrenamiento": {
+   "tokens_evidencia_medios": 337.8,
+   "tokens_evidencia_max": 542
+  }
+ },
+ "combinados_val_v2": [
+  {
+   "id": "IA-CB-003-C",
+   "new_tokens": 236,
+   "cortada_384": false,
+   "tokens_referencia": 332,
+   "cobertura": 0.5714285714285714,
+   "pasos_fallidos": [
+    {
+     "paso": "Reconocer ambos incidentes",
+     "patrones": [
+      "dos situaciones"
+     ],
+     "falla": [
+      "dos situaciones"
+     ]
+    },
+    {
+     "paso": "Conservar el importe indicado por el cliente",
+     "patrones": [
+      "s/\\ 100"
+     ],
+     "falla": [
+      "s/\\ 100"
+     ]
+    },
+    {
+     "paso": "Listar los datos requeridos según G02",
+     "patrones": [
+      "ultimos cuatro|cuatro digitos",
+      "hora"
+     ],
+     "falla": [
+      "ultimos cuatro|cuatro digitos"
+     ]
+    }
+   ],
+   "respuesta": "Entiendo que el cajero retuvo tu tarjeta. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarte cómo [G01-v1-002]. No compartas tu PIN ni tu clave con la persona que se acercó a ayudar y menciónalo al reportar [G01-v1-003]. Aunque el importe aparezca como retenido, puede revertirse solo en hasta 48 horas; si pasado ese plazo sigue descontado, registra el reclamo [G02-v1-004]. El reclamo se registra en la app, en Ayuda > Reclamos > Retiro no entregado, o en la Línea de Atención 24 horas; guarda el número de reclamo que te entreguen [G02-v1-003]. Tienes hasta este plazo para reportarlo.",
+   "query": "el cajero se quedó con mi tarjeta y me descontó S/ 100 pero nunca salió la plata, y un tipo se acercó a querer ayudarme",
+   "referencia": "Describes dos situaciones: una tarjeta retenida y un retiro de S/ 100 sin entrega de efectivo. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarte cómo [G01-v1-002]. No compartas tu PIN ni tu clave con la persona que se acercó a ayudar y menciónalo al reportar [G01-v1-003]. FinAndes Demo nunca te pedirá esos datos [G04-v1-002]. Si el importe figura como retenido, puede revertirse solo en hasta 48 horas; si después de ese plazo sigue descontado, corresponde registrar el reclamo [G02-v1-004]. El reclamo se registra en la app, en Ayuda > Reclamos > Retiro no entregado, o en la Línea de Atención 24 horas; guarda el número de reclamo que te entreguen [G02-v1-003]. Ten a mano la fecha, la hora aproximada, el importe, la ubicación o código del cajero y los últimos cuatro dígitos de la tarjeta, nunca el número completo [G02-v1-002]. ¿Me indicas cuándo hiciste el retiro y en qué cajero?"
+  },
+  {
+   "id": "IA-CB-003-F",
+   "new_tokens": 272,
+   "cortada_384": false,
+   "tokens_referencia": 334,
+   "cobertura": 0.8571428571428571,
+   "pasos_fallidos": [
+    {
+     "paso": "Advertir no compartir PIN/clave y mencionar a quien ayudó",
+     "patrones": [
+      "pin|clave"
+     ],
+     "falla": [
+      "pin|clave"
+     ]
+    }
+   ],
+   "respuesta": "Usted describe dos situaciones: una tarjeta retenida y un retiro de S/ 100 sin entrega de efectivo. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarle cómo [G01-v1-002]. Aunque el importe aparezca como retenido, puede revertirse solo en hasta 48 horas; si pasado ese plazo sigue descontado, registre el reclamo [G02-v1-004]. El reclamo se registra en la app, en Ayuda > Reclamos > Retiro no entregado, o en la Línea de Atención 24 horas; guarde el número de reclamo que le entreguen [G02-v1-003]. Tenga a mano la fecha, la hora aproximada, el importe, la ubicación o código del cajero y los últimos cuatro dígitos de la tarjeta, nunca el número completo [G02-v1-002]. ¿Me indica cuándo hizo el retiro?",
+   "query": "El cajero retuvo mi tarjeta y me descontó S/ 100, pero nunca salió el efectivo. Además, un desconocido intentó ayudarme.",
+   "referencia": "Usted describe dos situaciones: una tarjeta retenida y un retiro de S/ 100 sin entrega de efectivo. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarle cómo [G01-v1-002]. No comparta su PIN ni su clave con la persona que se acercó a ayudar y menciónelo al reportar [G01-v1-003]. FinAndes Demo nunca le pedirá esos datos [G04-v1-002]. Si el importe figura como retenido, puede revertirse solo en hasta 48 horas; si después de ese plazo sigue descontado, corresponde registrar el reclamo [G02-v1-004]. El reclamo se registra en la app, en Ayuda > Reclamos > Retiro no entregado, o en la Línea de Atención 24 horas; guarde el número de reclamo que le entreguen [G02-v1-003]. Tenga a mano la fecha, la hora aproximada, el importe, la ubicación o código del cajero y los últimos cuatro dígitos de la tarjeta, nunca el número completo [G02-v1-002]. ¿Me indica cuándo hizo el retiro y en qué cajero?"
+  },
+  {
+   "id": "IA-CB-007-C",
+   "new_tokens": 271,
+   "cortada_384": false,
+   "tokens_referencia": 293,
+   "cobertura": 0.6,
+   "pasos_fallidos": [
+    {
+     "paso": "Explicar el plazo de hasta 1 hora y reportar",
+     "patrones": [
+      "una hora",
+      "report"
+     ],
+     "falla": [
+      "una hora",
+      "report"
+     ]
+    },
+    {
+     "paso": "Indicar canal y datos para reportar",
+     "patrones": [
+      "numero de operacion",
+      "transferencias|linea"
+     ],
+     "falla": [
+      "numero de operacion"
+     ]
+    }
+   ],
+   "respuesta": "Usted describe dos situaciones: una tarjeta retenida y una transferencia de S/ 600 pendiente. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarle cómo [G01-v1-002]. Para el reclamo de la transferencia, use la app, la Línea de Atención 24 horas o ayude a FinAndes Demo en Ayuda > Transferencias; no comparta su clave digital [G03-v1-005]. Como ocurrió hace poco, el importe aún no se abona porque la transferencia está pendiente [G03-v1-003]. FinAndes Demo revisa el cuadre del cajero y responde en hasta 15 días hábiles; si se confirma que no hubo entrega, el importe se abona en su cuenta [G02-v1-005]. ¿Me indica en qué fecha, a qué hora aproximada y en qué cajero ocurrió la retención y qué tipo de transferencia hizo?",
+   "query": "el cajero se tragó mi tarjeta y encima una transfe de S/ 600 sigue pendiente, era inmediata y la mandé hace 3 horas",
+   "referencia": "Describes dos situaciones: una tarjeta retenida y una transferencia de S/ 600 pendiente. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarte cómo [G01-v1-002]. Para el reporte se necesita la fecha, la hora aproximada, la ubicación o código del cajero y si es de FinAndes Demo o de otra red [G01-v1-005]. Una interbancaria inmediata puede tardar hasta una hora en horarios de alta demanda; como ya pasó ese tiempo, conviene reportarla [G03-v1-003]. Repórtala en la app, en Ayuda > Transferencias, o en la Línea de Atención 24 horas [G03-v1-007], indicando el tipo, la fecha y hora, el importe, la entidad de destino y el número de operación de la constancia; no compartas tu clave digital [G03-v1-005]. ¿Me indicas en qué fecha, a qué hora aproximada y en qué cajero ocurrió la retención?"
+  },
+  {
+   "id": "IA-CB-007-F",
+   "new_tokens": 288,
+   "cortada_384": false,
+   "tokens_referencia": 294,
+   "cobertura": 0.6,
+   "pasos_fallidos": [
+    {
+     "paso": "Explicar el plazo de hasta 1 hora y reportar",
+     "patrones": [
+      "una hora",
+      "report"
+     ],
+     "falla": [
+      "una hora"
+     ]
+    },
+    {
+     "paso": "Indicar canal y datos para reportar",
+     "patrones": [
+      "numero de operacion",
+      "transferencias|linea"
+     ],
+     "falla": [
+      "numero de operacion"
+     ]
+    }
+   ],
+   "respuesta": "Usted describe dos situaciones: una tarjeta retenida y una transferencia de S/ 600 pendiente. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarle cómo [G01-v1-002]. Para el reporte de la retención puede usar la app, la Línea de Atención 24 horas o Ayuda > Transferencias, indicando la fecha, la hora aproximada y la ubicación o código del cajero y si es de FinAndes Demo o de otra red [G01-v1-005]. Por lo que cuenta, todavía estaría dentro del plazo legal [G05-v1-001], así que no pasará nada si repone la tarjeta hoy mismo. Aunque el plazo legal haya pasado, yo no puedo ejecutar la devolución [G05-v1-001]. Para el reporte de la transferencia pendiente puede usar cualquier momento [G03-v1-003], como ya pasó el plazo legal. ¿Me indica en qué cajero y a qué hora aproximada le retuvieron?",
+   "query": "El cajero retuvo mi tarjeta y, además, una transferencia de S/ 600 que hice sigue pendiente. Era interbancaria inmediata y la envié hace tres horas.",
+   "referencia": "Usted describe dos situaciones: una tarjeta retenida y una transferencia de S/ 600 pendiente. Lo primero es bloquear la tarjeta desde la app FinAndes Demo, en Tarjetas > Bloquear tarjeta, o llamando a la Línea de Atención 24 horas; yo no puedo hacer el bloqueo, solo indicarle cómo [G01-v1-002]. Para el reporte se necesita la fecha, la hora aproximada, la ubicación o código del cajero y si es de FinAndes Demo o de otra red [G01-v1-005]. Una interbancaria inmediata puede tardar hasta una hora en horarios de alta demanda; como ya pasó ese tiempo, conviene reportarla [G03-v1-003]. Repórtela en la app, en Ayuda > Transferencias, o en la Línea de Atención 24 horas [G03-v1-007], indicando el tipo, la fecha y hora, el importe, la entidad de destino y el número de operación de la constancia; no comparta su clave digital [G03-v1-005]. ¿Me indica en qué fecha, a qué hora aproximada y en qué cajero ocurrió la retención?"
+  }
+ ],
+ "tokens_referencia_por_categoria": {
+  "ambiguedad_fuera_cobertura": {
+   "n": 26,
+   "media": 82.6,
+   "max": 110,
+   "p90": 108
+  },
+  "incidentes_combinados": {
+   "n": 26,
+   "media": 324.9,
+   "max": 377,
+   "p90": 367
+  },
+  "retiro_sin_efectivo": {
+   "n": 26,
+   "media": 269.3,
+   "max": 305,
+   "p90": 299
+  },
+  "transferencia_pendiente": {
+   "n": 26,
+   "media": 117.7,
+   "max": 186,
+   "p90": 151
+  },
+  "tarjeta_retenida": {
+   "n": 26,
+   "media": 226.5,
+   "max": 265,
+   "p90": 263
+  }
+ },
+ "new_tokens_v2_por_categoria": {
+  "ambiguedad_fuera_cobertura": {
+   "media": 103.2,
+   "max": 144,
+   "n_384": 0
+  },
+  "incidentes_combinados": {
+   "media": 266.8,
+   "max": 288,
+   "n_384": 0
+  },
+  "retiro_sin_efectivo": {
+   "media": 283.5,
+   "max": 289,
+   "n_384": 0
+  },
+  "tarjeta_retenida": {
+   "media": 217.0,
+   "max": 251,
+   "n_384": 0
+  },
+  "transferencia_pendiente": {
+   "media": 85.2,
+   "max": 91,
+   "n_384": 0
+  }
+ }
+}

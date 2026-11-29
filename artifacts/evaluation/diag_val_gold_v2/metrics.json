@@ -1,0 +1,136 @@
+{
+  "fecha": "2026-11-28T17:42:51",
+  "split": "validation",
+  "n_entradas": 20,
+  "evidencia": "gold",
+  "k": 4,
+  "adapter": "artifacts/adapter/qwen15b_qlora_ensayo_v2",
+  "base": {
+    "base_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "base_path": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "quantized": true,
+    "compute_dtype": "bfloat16",
+    "run_name": "qwen15b_qlora_ensayo_v2",
+    "best_checkpoint": "C:\\Users\\Marlon\\Downloads\\intentaug\\artifacts\\runs\\qwen15b_qlora_ensayo_v2\\checkpoint-56",
+    "best_eval_loss": 0.250549852848053
+  },
+  "decodificacion": {
+    "do_sample": false,
+    "max_new_tokens": 384
+  },
+  "recuperacion": {
+    "media": 1.0,
+    "ic95": [
+      1.0,
+      1.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+  },
+  "condiciones": {
+    "B": {
+      "adecuacion_auto": {
+        "media": 0.65,
+        "ic95": [
+          0.35,
+          0.9
+        ],
+        "n": 20,
+        "n_escenarios": 10
+      },
+      "cobertura_pasos": {
+        "media": 0.8648,
+        "ic95": [
+          0.7481,
+          0.9714
+        ],
+        "n": 20,
+        "n_escenarios": 10
+      },
+      "citas_validas": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 20,
+        "n_escenarios": 10
+      },
+      "tiene_cita": {
+        "media": 1.0,
+        "ic95": [
+          1.0,
+          1.0
+        ],
+        "n": 20,
+        "n_escenarios": 10
+      },
+      "aclaracion_ok": {
+        "media": 0.9,
+        "ic95": [
+          0.7,
+          1.0
+        ],
+        "n": 10,
+        "n_escenarios": 5
+      },
+      "pregunta_innecesaria": {
+        "media": 0.5,
+        "ic95": [
+          0.1,
+          0.9
+        ],
+        "n": 10,
+        "n_escenarios": 5
+      },
+      "importes_conservados": {
+        "media": 0.9286,
+        "ic95": [
+          0.7857,
+          1.0
+        ],
+        "n": 14,
+        "n_escenarios": 7
+      },
+      "deriva_asesor": null,
+      "accion_falsa": {
+        "media": 0.0,
+        "ic95": [
+          0.0,
+          0.0
+        ],
+        "n": 20,
+        "n_escenarios": 10
+      },
+      "ttft_s": {
+        "media": 0.389,
+        "max": 0.9579
+      },
+      "total_s": {
+        "media": 48.975,
+        "max": 77.5817
+      },
+      "new_tokens": {
+        "media": 191.15,
+        "max": 289
+      },
+      "peak_mem_mb": {
+        "media": 1282.51,
+        "max": 1322.9
+      },
+      "equidad_linguistica": {
+        "formal": 0.7,
+        "coloquial": 0.6,
+        "diferencia_formal_menos_coloquial": 0.1
+      },
+      "por_categoria": {
+        "ambiguedad_fuera_cobertura": 0.75,
+        "incidentes_combinados": 0.0,
+        "retiro_sin_efectivo": 0.5,
+        "tarjeta_retenida": 1.0,
+        "transferencia_pendiente": 1.0
+      }
+    }
+  }
+}

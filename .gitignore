@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+tests/tmp/
+artifacts/runs/*/checkpoint-*
+artifacts/chroma/
+.ipynb_checkpoints/
+
+# Pesos y archivos locales
+*.safetensors
+*.pt
+*.bin
+artifacts/chroma/
+.claude/
+.env

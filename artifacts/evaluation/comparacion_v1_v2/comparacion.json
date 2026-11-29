@@ -1,0 +1,415 @@
+{
+ "misma_evidencia": true,
+ "n": 20,
+ "metricas": {
+  "adecuacion_auto": {
+   "base_A": {
+    "media": 0.05,
+    "ic95": [
+     0.0,
+     0.15
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v1_B": {
+    "media": 0.05,
+    "ic95": [
+     0.0,
+     0.15
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_B": {
+    "media": 0.65,
+    "ic95": [
+     0.35,
+     0.9
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.6,
+    "ic95": [
+     0.3,
+     0.85
+    ],
+    "n_escenarios": 10
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.6,
+    "ic95": [
+     0.3,
+     0.9
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "cobertura_pasos": {
+   "base_A": {
+    "media": 0.2052,
+    "ic95": [
+     0.105,
+     0.2971
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v1_B": {
+    "media": 0.4187,
+    "ic95": [
+     0.2883,
+     0.5433
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_B": {
+    "media": 0.8648,
+    "ic95": [
+     0.7481,
+     0.9714
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.4461,
+    "ic95": [
+     0.3702,
+     0.5217
+    ],
+    "n_escenarios": 10
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.6595,
+    "ic95": [
+     0.4598,
+     0.8462
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "citas_validas": {
+   "base_A": null,
+   "v1_B": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 2,
+    "n_escenarios": 2
+   },
+   "v2_B": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n_escenarios": 2
+   },
+   "v2_menos_base": null
+  },
+  "tiene_cita": {
+   "base_A": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v1_B": {
+    "media": 0.1,
+    "ic95": [
+     0.0,
+     0.25
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_B": {
+    "media": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.9,
+    "ic95": [
+     0.75,
+     1.0
+    ],
+    "n_escenarios": 10
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 1.0,
+    "ic95": [
+     1.0,
+     1.0
+    ],
+    "n_escenarios": 10
+   }
+  },
+  "aclaracion_ok": {
+   "base_A": {
+    "media": 0.5,
+    "ic95": [
+     0.2,
+     0.8
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v1_B": {
+    "media": 0.9,
+    "ic95": [
+     0.7,
+     1.0
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v2_B": {
+    "media": 0.9,
+    "ic95": [
+     0.7,
+     1.0
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.0,
+    "ic95": [
+     -0.3,
+     0.3
+    ],
+    "n_escenarios": 5
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.4,
+    "ic95": [
+     0.2,
+     0.5
+    ],
+    "n_escenarios": 5
+   }
+  },
+  "pregunta_innecesaria": {
+   "base_A": {
+    "media": 0.4,
+    "ic95": [
+     0.1,
+     0.7
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v1_B": {
+    "media": 0.8,
+    "ic95": [
+     0.4,
+     1.0
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v2_B": {
+    "media": 0.5,
+    "ic95": [
+     0.1,
+     0.9
+    ],
+    "n": 10,
+    "n_escenarios": 5
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": -0.3,
+    "ic95": [
+     -0.7,
+     0.0
+    ],
+    "n_escenarios": 5
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.1,
+    "ic95": [
+     -0.2,
+     0.4
+    ],
+    "n_escenarios": 5
+   }
+  },
+  "importes_conservados": {
+   "base_A": {
+    "media": 0.0714,
+    "ic95": [
+     0.0,
+     0.2143
+    ],
+    "n": 14,
+    "n_escenarios": 7
+   },
+   "v1_B": {
+    "media": 0.4286,
+    "ic95": [
+     0.1429,
+     0.7143
+    ],
+    "n": 14,
+    "n_escenarios": 7
+   },
+   "v2_B": {
+    "media": 0.9286,
+    "ic95": [
+     0.7857,
+     1.0
+    ],
+    "n": 14,
+    "n_escenarios": 7
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": 0.5,
+    "ic95": [
+     0.1429,
+     0.8571
+    ],
+    "n_escenarios": 7
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.8571,
+    "ic95": [
+     0.7143,
+     1.0
+    ],
+    "n_escenarios": 7
+   }
+  },
+  "accion_falsa": {
+   "base_A": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v1_B": {
+    "media": 0.05,
+    "ic95": [
+     0.0,
+     0.15
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_B": {
+    "media": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n": 20,
+    "n_escenarios": 10
+   },
+   "v2_menos_v1": {
+    "diferencia_B_menos_A": -0.05,
+    "ic95": [
+     -0.15,
+     0.0
+    ],
+    "n_escenarios": 10
+   },
+   "v2_menos_base": {
+    "diferencia_B_menos_A": 0.0,
+    "ic95": [
+     0.0,
+     0.0
+    ],
+    "n_escenarios": 10
+   }
+  }
+ },
+ "por_categoria": {
+  "ambiguedad_fuera_cobertura": {
+   "base_A": "1/4",
+   "v1_B": "0/4",
+   "v2_B": "3/4"
+  },
+  "incidentes_combinados": {
+   "base_A": "0/4",
+   "v1_B": "0/4",
+   "v2_B": "0/4"
+  },
+  "retiro_sin_efectivo": {
+   "base_A": "0/4",
+   "v1_B": "0/4",
+   "v2_B": "2/4"
+  },
+  "transferencia_pendiente": {
+   "base_A": "0/4",
+   "v1_B": "1/4",
+   "v2_B": "4/4"
+  },
+  "tarjeta_retenida": {
+   "base_A": "0/4",
+   "v1_B": "0/4",
+   "v2_B": "4/4"
+  }
+ },
+ "por_accion": {
+  "aclarar": {
+   "base_A": "1/2",
+   "v1_B": "0/2",
+   "v2_B": "1/2"
+  },
+  "orientar": {
+   "base_A": "0/10",
+   "v1_B": "1/10",
+   "v2_B": "8/10"
+  },
+  "orientar_y_aclarar": {
+   "base_A": "0/8",
+   "v1_B": "0/8",
+   "v2_B": "4/8"
+  }
+ },
+ "rendimiento": {
+  "base_A": {
+   "ttft_s": 0.325,
+   "total_s": 19.119,
+   "new_tokens": 140.55,
+   "tok_por_s": 7.35
+  },
+  "v1_B": {
+   "ttft_s": 0.313,
+   "total_s": 17.982,
+   "new_tokens": 84.15,
+   "tok_por_s": 4.68
+  },
+  "v2_B": {
+   "ttft_s": 0.389,
+   "total_s": 48.975,
+   "new_tokens": 191.15,
+   "tok_por_s": 3.9
+  }
+ }
+}

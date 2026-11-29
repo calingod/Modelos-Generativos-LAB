@@ -1,0 +1,136 @@
+{
+  "created_at": "2026-11-28T16:12:23",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.24.1",
+    "bitsandbytes": "0.50.2",
+    "peft": "0.22.0"
+  },
+  "settings": {
+    "max_new_tokens": 128,
+    "greedy": true,
+    "warmup": 1,
+    "runs": 3,
+    "record_index": 0,
+    "adapter": null
+  },
+  "cases": {
+    "nf4": {
+      "case": "nf4",
+      "record_id": "IA-AF-003-C",
+      "prompt_tokens": 523,
+      "dtype": "torch.bfloat16",
+      "load_s": 20.4,
+      "weights_alloc_mb": 1100.0,
+      "smi_baseline_mb": 1099,
+      "smi_after_load_mb": 2342,
+      "warmup": {
+        "new_tokens": 88,
+        "ttft_s": 0.9488,
+        "total_s": 14.7507
+      },
+      "median": {
+        "new_tokens": 88,
+        "ttft_s": 0.2778,
+        "total_s": 15.0341,
+        "tok_s_total": 5.85,
+        "tok_s_decode": 5.93,
+        "peak_mem_mb": 1175.6,
+        "smi_used_max_mb": 2447
+      },
+      "runs": [
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 88,
+          "ttft_s": 0.2778,
+          "total_s": 15.0341,
+          "peak_mem_mb": 1175.6,
+          "smi_used_max_mb": 2438,
+          "tok_s_total": 5.85,
+          "tok_s_decode": 5.9
+        },
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 88,
+          "ttft_s": 0.4084,
+          "total_s": 15.0897,
+          "peak_mem_mb": 1175.6,
+          "smi_used_max_mb": 2447,
+          "tok_s_total": 5.83,
+          "tok_s_decode": 5.93
+        },
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 88,
+          "ttft_s": 0.1693,
+          "total_s": 14.5281,
+          "peak_mem_mb": 1175.6,
+          "smi_used_max_mb": 2474,
+          "tok_s_total": 6.06,
+          "tok_s_decode": 6.06
+        }
+      ],
+      "text": "Para reportar cualquier problema con tu tarjeta, como un robo, un fraude o un uso no autorizado, deberías bloquearla de inmediato desde la aplicación o llamando a la línea de atención 24/7. Una vez que hayas bloqueado tu tarjeta, puedes contactar con un asesor para obtener más ayuda. ¿Necesitas ayuda para bloquear tu tarjeta?"
+    },
+    "bf16": {
+      "case": "bf16",
+      "record_id": "IA-AF-003-C",
+      "prompt_tokens": 523,
+      "dtype": "torch.bfloat16",
+      "load_s": 14.1,
+      "weights_alloc_mb": 2944.4,
+      "smi_baseline_mb": 1128,
+      "smi_after_load_mb": 4201,
+      "warmup": {
+        "new_tokens": 86,
+        "ttft_s": 0.8303,
+        "total_s": 12.265
+      },
+      "median": {
+        "new_tokens": 86,
+        "ttft_s": 0.201,
+        "total_s": 11.822,
+        "tok_s_total": 7.27,
+        "tok_s_decode": 7.31,
+        "peak_mem_mb": 3017.4,
+        "smi_used_max_mb": 4283
+      },
+      "runs": [
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 86,
+          "ttft_s": 0.1983,
+          "total_s": 11.8931,
+          "peak_mem_mb": 3017.4,
+          "smi_used_max_mb": 4283,
+          "tok_s_total": 7.23,
+          "tok_s_decode": 7.27
+        },
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 86,
+          "ttft_s": 0.201,
+          "total_s": 11.5224,
+          "peak_mem_mb": 3017.4,
+          "smi_used_max_mb": 4283,
+          "tok_s_total": 7.46,
+          "tok_s_decode": 7.51
+        },
+        {
+          "prompt_tokens": 523,
+          "new_tokens": 86,
+          "ttft_s": 0.201,
+          "total_s": 11.822,
+          "peak_mem_mb": 3017.4,
+          "smi_used_max_mb": 4283,
+          "tok_s_total": 7.27,
+          "tok_s_decode": 7.31
+        }
+      ],
+      "text": "Para reportar cualquier problema con tu tarjeta, primero debes asegurarte de que la tarjeta esté bloqueada. Puedes hacerlo directamente desde la aplicación o llamando al número de atención al cliente. Una vez que la tarjeta esté bloqueada, puedes proceder a reportar el problema en la opción \"Transferencias\" dentro de la aplicación o en la línea de atención al cliente."
+    }
+  }
+}

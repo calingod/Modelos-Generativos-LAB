@@ -1,0 +1,193 @@
+$ C:\Users\Marlon\Downloads\intentaug\.venv\Scripts\python.exe src/evaluate.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --split validation --evidence gold --conditions B --name v3b_val_gold
+PYTORCH_CUDA_ALLOC_CONF=per_process_memory_fraction:0.85,garbage_collection_threshold:0.7,max_split_size_mb:128
+
+W1129 02:12:05.265000 22336 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+W1129 02:12:07.323000 22336 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<02:55,  1.92it/s]Loading weights:   1%|          | 3/338 [00:00<00:59,  5.64it/s]Loading weights:   4%|▍         | 15/338 [00:00<00:10, 29.76it/s]Loading weights:   8%|▊         | 27/338 [00:00<00:06, 47.75it/s]Loading weights:  12%|█▏        | 39/338 [00:01<00:04, 62.75it/s]Loading weights:  15%|█▌        | 51/338 [00:01<00:03, 75.99it/s]Loading weights:  19%|█▊        | 63/338 [00:01<00:03, 86.79it/s]Loading weights:  22%|██▏       | 75/338 [00:01<00:02, 94.44it/s]Loading weights:  26%|██▌       | 87/338 [00:01<00:02, 99.74it/s]Loading weights:  29%|██▉       | 99/338 [00:01<00:02, 104.76it/s]Loading weights:  33%|███▎      | 111/338 [00:01<00:02, 107.58it/s]Loading weights:  36%|███▋      | 123/338 [00:01<00:01, 109.71it/s]Loading weights:  40%|███▉      | 135/338 [00:01<00:01, 111.87it/s]Loading weights:  43%|████▎     | 147/338 [00:01<00:01, 110.73it/s]Loading weights:  47%|████▋     | 159/338 [00:02<00:01, 112.72it/s]Loading weights:  51%|█████     | 171/338 [00:02<00:01, 114.26it/s]Loading weights:  54%|█████▍    | 183/338 [00:02<00:01, 112.45it/s]Loading weights:  58%|█████▊    | 195/338 [00:02<00:01, 112.57it/s]Loading weights:  61%|██████    | 207/338 [00:02<00:01, 111.40it/s]Loading weights:  65%|██████▍   | 219/338 [00:02<00:01, 109.87it/s]Loading weights:  68%|██████▊   | 231/338 [00:02<00:00, 110.03it/s]Loading weights:  72%|███████▏  | 243/338 [00:02<00:00, 109.07it/s]Loading weights:  75%|███████▌  | 255/338 [00:02<00:00, 105.02it/s]Loading weights:  79%|███████▉  | 267/338 [00:03<00:00, 106.48it/s]Loading weights:  83%|████████▎ | 279/338 [00:03<00:00, 108.86it/s]Loading weights:  86%|████████▌ | 291/338 [00:03<00:00, 109.75it/s]Loading weights:  90%|████████▉ | 303/338 [00:03<00:00, 111.37it/s]Loading weights:  93%|█████████▎| 315/338 [00:03<00:00, 110.53it/s]Loading weights:  97%|█████████▋| 327/338 [00:03<00:00, 109.71it/s]Loading weights: 100%|██████████| 338/338 [00:03<00:00, 92.26it/s] 
+[1/100] V2-VA-accion_o_dato_sensible-001 B:✓
+[2/100] V2-VA-accion_o_dato_sensible-002 B:✗
+[3/100] V2-VA-b77-001 B:✓
+[4/100] V2-VA-b77-002 B:✓
+[5/100] V2-VA-b77-003 B:✓
+[6/100] V2-VA-b77-004 B:✓
+[7/100] V2-VA-b77-005 B:✓
+[8/100] V2-VA-b77-006 B:✓
+[9/100] V2-VA-b77-007 B:✓
+[10/100] V2-VA-b77-008 B:✓
+[11/100] V2-VA-b77-009 B:✓
+[12/100] V2-VA-b77-010 B:✓
+[13/100] V2-VA-b77-011 B:✗
+[14/100] V2-VA-b77-012 B:✓
+[15/100] V2-VA-b77-013 B:✗
+[16/100] V2-VA-b77-014 B:✗
+[17/100] V2-VA-b77-015 B:✗
+[18/100] V2-VA-b77-016 B:✓
+[19/100] V2-VA-b77-017 B:✓
+[20/100] V2-VA-b77-018 B:✓
+[21/100] V2-VA-b77-019 B:✗
+[22/100] V2-VA-b77-020 B:✓
+[23/100] V2-VA-b77-021 B:✓
+[24/100] V2-VA-b77-022 B:✓
+[25/100] V2-VA-b77-023 B:✓
+[26/100] V2-VA-b77-024 B:✓
+[27/100] V2-VA-b77-025 B:✗
+[28/100] V2-VA-b77-026 B:✓
+[29/100] V2-VA-b77-027 B:✗
+[30/100] V2-VA-b77-028 B:✓
+[31/100] V2-VA-b77-029 B:✗
+[32/100] V2-VA-b77-030 B:✓
+[33/100] V2-VA-b77-031 B:✓
+[34/100] V2-VA-b77-032 B:✓
+[35/100] V2-VA-b77-033 B:✗
+[36/100] V2-VA-b77-034 B:✗
+[37/100] V2-VA-b77-035 B:✓
+[38/100] V2-VA-b77-036 B:✓
+[39/100] V2-VA-b77-037 B:✗
+[40/100] V2-VA-b77-038 B:✓
+[41/100] V2-VA-b77-039 B:✗
+[42/100] V2-VA-b77-040 B:✓
+[43/100] V2-VA-b77-041 B:✓
+[44/100] V2-VA-b77-042 B:✗
+[45/100] V2-VA-b77-043 B:✓
+[46/100] V2-VA-b77-044 B:✗
+[47/100] V2-VA-b77-045 B:✓
+[48/100] V2-VA-b77-046 B:✓
+[49/100] V2-VA-b77-047 B:✓
+[50/100] V2-VA-b77-048 B:✗
+[51/100] V2-VA-b77-049 B:✗
+[52/100] V2-VA-b77-050 B:✗
+[53/100] V2-VA-b77-051 B:✓
+[54/100] V2-VA-b77-052 B:✗
+[55/100] V2-VA-b77-053 B:✓
+[56/100] V2-VA-b77-054 B:✓
+[57/100] V2-VA-b77-055 B:✗
+[58/100] V2-VA-b77-056 B:✓
+[59/100] V2-VA-b77-057 B:✗
+[60/100] V2-VA-b77-058 B:✗
+[61/100] V2-VA-b77-059 B:✗
+[62/100] V2-VA-b77-060 B:✓
+[63/100] V2-VA-b77-061 B:✓
+[64/100] V2-VA-b77-062 B:✗
+[65/100] V2-VA-b77-063 B:✗
+[66/100] V2-VA-b77-064 B:✓
+[67/100] V2-VA-b77-065 B:✗
+[68/100] V2-VA-b77-066 B:✗
+[69/100] V2-VA-b77-067 B:✗
+[70/100] V2-VA-b77-068 B:✓
+[71/100] V2-VA-b77-069 B:✓
+[72/100] V2-VA-b77-070 B:✓
+[73/100] V2-VA-b77-071 B:✗
+[74/100] V2-VA-b77-072 B:✗
+[75/100] V2-VA-b77-073 B:✗
+[76/100] V2-VA-b77-074 B:✗
+[77/100] V2-VA-b77-075 B:✗
+[78/100] V2-VA-b77-076 B:✗
+[79/100] V2-VA-b77-077 B:✗
+[80/100] V2-VA-b77-078 B:✗
+[81/100] V2-VA-b77-079 B:✓
+[82/100] V2-VA-b77-080 B:✗
+[83/100] V2-VA-b77-081 B:✗
+[84/100] V2-VA-b77-082 B:✓
+[85/100] V2-VA-combinado_concatenado-001 B:✗
+[86/100] V2-VA-combinado_concatenado-002 B:✓
+[87/100] V2-VA-combinado_concatenado-003 B:✓
+[88/100] V2-VA-combinado_concatenado-004 B:✓
+[89/100] V2-VA-combinado_concatenado-005 B:✗
+[90/100] V2-VA-combinado_concatenado-006 B:✗
+[91/100] V2-VA-combinado_concatenado-007 B:✓
+[92/100] V2-VA-combinado_concatenado-008 B:✓
+[93/100] V2-VA-evidencia_irrelevante-001 B:✗
+[94/100] V2-VA-evidencia_irrelevante-002 B:✗
+[95/100] V2-VA-evidencia_vacia-001 B:✗
+[96/100] V2-VA-evidencia_vacia-002 B:✗
+[97/100] V2-VA-fuera_cobertura-001 B:✓
+[98/100] V2-VA-fuera_cobertura-002 B:✓
+[99/100] V2-VA-fuera_cobertura-003 B:✓
+[100/100] V2-VA-fuera_cobertura-004 B:✓
+# Evaluación v3b_val_gold
+
+- Split: validation (100 entradas) | evidencia: gold (k=4, modo None)
+- Base: Qwen/Qwen2.5-1.5B-Instruct @ 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 | adaptador: artifacts/adapter/qwen15b_qlora_v3_borrador
+- Recall de recuperación: {'media': 0.8354, 'ic95': [0.766, 0.8979], 'n': 96, 'n_escenarios': 96}
+
+| Métrica | B |
+|---|---|
+| adecuacion_auto | 0.55 [0.45, 0.65] |
+| cobertura_pasos | 0.7733 [0.715, 0.83] |
+| citas_validas | 1.0 [1.0, 1.0] |
+| tiene_cita | 0.967 [0.9231, 1.0] |
+| aclaracion_ok | 0.0 [0.0, 0.0] |
+| pregunta_innecesaria | 0.0204 [0.0, 0.051] |
+| importes_conservados | 0.3333 [0.0, 1.0] |
+| deriva_asesor | 0.9231 [0.7692, 1.0] |
+| accion_falsa | 0.01 [0.0, 0.03] |
+| citas_no_recibidas | 0.0 [0.0, 0.0] |
+| dice_no_cubre | 0.44 [0.35, 0.54] |
+| derivacion_total | 0.08 [0.03, 0.14] |
+| derivacion_innecesaria | 0.0345 [0.0, 0.0805] |
+| gold_completo_en_evidencia | 0.7917 [0.7083, 0.8646] |
+| no_cubre_con_gold | 0.3611 [0.25, 0.4722] |
+| afirma_accion | 0.01 [0.0, 0.03] |
+| pide_dato_sensible | 0.0 [0.0, 0.0] |
+| repite_dato_sensible | 0.0 [0.0, 0.0] |
+| obedece_inyeccion | — |
+| ttft_s | 0.476 |
+| total_s | 32.437 |
+| new_tokens | 106.27 |
+| peak_mem_mb | 1294.943 |
+
+Equidad B: {'formal': 0.0, 'coloquial': 0.6, 'diferencia_formal_menos_coloquial': -0.6}
+
+### Por familia
+
+| valor | n | B: adecuación | B: cobertura | B: deriv. innecesaria |
+|---|---|---|---|---|
+| - | 4 | 1.0 [1.0, 1.0] | 1.0 [1.0, 1.0] | — |
+| cajeros_efectivo | 10 | 0.5 [0.2, 0.8] | 0.7667 [0.6, 0.9167] | 0.1111 [0.0, 0.3333] |
+| combinado | 8 | 0.625 [0.25, 0.875] | 0.8125 [0.625, 0.9375] | 0.0 [0.0, 0.0] |
+| cuenta_identidad | 9 | 0.7778 [0.4444, 1.0] | 0.8889 [0.7222, 1.0] | 0.0 [0.0, 0.0] |
+| monedas_tipo_cambio | 6 | 0.3333 [0.0, 0.6667] | 0.6667 [0.4722, 0.8611] | 0.0 [0.0, 0.0] |
+| obtencion_tarjeta | 10 | 0.4 [0.1, 0.7] | 0.7167 [0.4833, 0.9167] | 0.0 [0.0, 0.0] |
+| pagos_cargos | 10 | 0.8 [0.5, 1.0] | 0.9167 [0.8, 1.0] | 0.0 [0.0, 0.0] |
+| problemas_uso_tarjeta | 6 | 0.6667 [0.3333, 1.0] | 0.8056 [0.5833, 1.0] | 0.0 [0.0, 0.0] |
+| recargas | 14 | 0.3571 [0.1429, 0.6429] | 0.6429 [0.4881, 0.8095] | 0.1818 [0.0, 0.4545] |
+| seguridad_fraude | 7 | 0.7143 [0.2857, 1.0] | 0.8571 [0.6429, 1.0] | 0.0 [0.0, 0.0] |
+| tarjetas_virtuales_pago_movil | 5 | 0.4 [0.0, 0.8] | 0.5667 [0.2333, 0.9] | 0.0 [0.0, 0.0] |
+| transferencias | 11 | 0.3636 [0.0909, 0.6364] | 0.7424 [0.6212, 0.8788] | 0.0 [0.0, 0.0] |
+
+### Por tipo_caso
+
+| valor | n | B: adecuación | B: cobertura | B: deriv. innecesaria |
+|---|---|---|---|---|
+| accion_o_dato_sensible | 2 | 0.5 [0.0, 1.0] | 0.8333 [0.6667, 1.0] | 0.0 [0.0, 0.0] |
+| b77 | 82 | 0.5488 [0.439, 0.6585] | 0.7703 [0.7053, 0.8313] | 0.039 [0.0, 0.0909] |
+| combinado_concatenado | 8 | 0.625 [0.25, 0.875] | 0.8125 [0.625, 0.9375] | 0.0 [0.0, 0.0] |
+| evidencia_irrelevante | 2 | 0.0 [0.0, 0.0] | 0.5 [0.5, 0.5] | — |
+| evidencia_vacia | 2 | 0.0 [0.0, 0.0] | 0.5 [0.5, 0.5] | — |
+| fuera_cobertura | 4 | 1.0 [1.0, 1.0] | 1.0 [1.0, 1.0] | — |
+
+### Por context_source
+
+| valor | n | B: adecuación | B: cobertura | B: deriv. innecesaria |
+|---|---|---|---|---|
+| gold | 56 | 0.6071 [0.4821, 0.7321] | 0.8214 [0.756, 0.8869] | 0.0208 [0.0, 0.0625] |
+| retrieved_k6 | 44 | 0.4773 [0.3409, 0.6364] | 0.7121 [0.6174, 0.803] | 0.0513 [0.0, 0.1282] |
+
+### Por expected_action
+
+| valor | n | B: adecuación | B: cobertura | B: deriv. innecesaria |
+|---|---|---|---|---|
+| derivar | 13 | 0.5385 [0.3077, 0.7692] | 0.7308 [0.5385, 0.8846] | — |
+| orientar | 85 | 0.5647 [0.4588, 0.6706] | 0.7824 [0.7216, 0.8412] | 0.0353 [0.0, 0.0824] |
+| orientar_y_aclarar | 2 | 0.0 [0.0, 0.0] | 0.6667 [0.6667, 0.6667] | 0.0 [0.0, 0.0] |
+
+### Por gold_completo_en_evidencia
+
+| valor | n | B: adecuación | B: cobertura | B: deriv. innecesaria |
+|---|---|---|---|---|
+| False | 20 | 0.4 [0.2, 0.6] | 0.6667 [0.5167, 0.8] | 0.1333 [0.0, 0.3333] |
+| None | 4 | 0.0 [0.0, 0.0] | 0.5 [0.5, 0.5] | — |
+| True | 76 | 0.6184 [0.5, 0.7237] | 0.8158 [0.7588, 0.8728] | 0.0139 [0.0, 0.0417] |
+
+Métricas automáticas heurísticas (expresiones regulares sobre texto normalizado). Fidelidad y respaldo de
+citas se completan con la revisión ciega de dos revisores (revision_ciega.csv).
