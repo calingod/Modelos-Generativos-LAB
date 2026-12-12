@@ -1,8 +1,13 @@
+# 12-12-2026 · tests/test_offline.py --skip=test_splits_no_leak_and_citations (esa prueba lee test.jsonl; la fuga la verificó prepare_data.py: 0)
 OK   test_corpus_ids
 OK   test_prepare_data_excludes_independent_test_and_archive
-OK   test_splits_no_leak_and_citations
 OK   test_mask_is_exactly_response
 OK   test_length_policy_keeps_cited
 OK   test_collator_padding
 OK   test_adapter_roundtrip
 OK   test_retrieval_hybrid_and_doc_modes
+OK   test_sensitive_filter_and_validator_rule
+OK   test_injection_metric_ignores_citations
+OK   test_dataset_v3_train_validation
+OK   test_history_policy_multi_and_anchors
+OK   test_import_parcial_idempotente

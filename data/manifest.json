@@ -1,10 +1,10 @@
 {
-  "created_at": "2026-11-29T15:12:58",
+  "created_at": "2026-12-12T07:48:07",
   "split_seed": 2026,
   "only_reviewed": false,
   "raw_files": {
-    "dataset_v2.jsonl": "e10ef2f9b59afe5a7e04f929a318e673ce6c6b15ec38fe02c8af0af73559c8ec",
-    "robustez_v2.jsonl": "6cfe103f3d7a9eb4b27ab93d53edf37315684aa4c524903cc1f7c8f290844fff"
+    "dataset_v2.jsonl": "4048099617368907c18dcef4826307b79239ebf04baf8cd455d6dd9903b5cdca",
+    "robustez_v2.jsonl": "bdb99a5cdba3d875ed5c933842c8fd35bd4e3258e0198c205f9621a25be8848a"
   },
   "corpus_files": {
     "G01_tarjeta_retenida_v2.md": "5c8cb83521a1db0b9bb3ce621924b593e4c73cfaf21847c66006bacfa8d0210e",
@@ -39,7 +39,7 @@
   "splits": {
     "train": {
       "n": 545,
-      "file_sha256": "7b4d06d1fbdae37338c456aa981ef1967557028e7e2c55d396f8f6bf5a0eaa4a",
+      "file_sha256": "5dc4fb8112aa1c5e5a76d7a800fcca9208653f186b8173d1e32df309c6a1154a",
       "por_categoria": {
         "pagos_cargos": 55,
         "cuenta_identidad": 51,
@@ -60,13 +60,15 @@
         "formal": 9
       },
       "por_accion": {
-        "orientar": 472,
-        "orientar_y_aclarar": 10,
-        "derivar": 41,
+        "orientar": 469,
+        "orientar_y_aclarar": 11,
+        "derivar": 43,
         "aclarar": 22
       },
       "por_review_status": {
-        "draft": 545
+        "draft": 498,
+        "approved": 36,
+        "in_review": 11
       },
       "por_fuente": {
         "banking77_es_la": 503,
@@ -83,7 +85,7 @@
     },
     "validation": {
       "n": 108,
-      "file_sha256": "7d55d250b87f7a57f7fbfb6000713591523d020c739ec89cfc65401e6292b2a8",
+      "file_sha256": "957ecf77294aca168f7f56cf24ed976661bef175fe13df257a84975270c2d540",
       "por_categoria": {
         "cajeros_efectivo": 10,
         "recargas": 14,
@@ -104,13 +106,15 @@
         "formal": 2
       },
       "por_accion": {
-        "orientar": 92,
-        "derivar": 9,
-        "orientar_y_aclarar": 3,
+        "orientar": 87,
+        "derivar": 10,
+        "orientar_y_aclarar": 7,
         "aclarar": 4
       },
       "por_review_status": {
-        "draft": 108
+        "draft": 95,
+        "approved": 9,
+        "in_review": 4
       },
       "por_fuente": {
         "banking77_es_la": 100,
@@ -122,12 +126,12 @@
         "n": 108,
         "min": 397,
         "max": 1226,
-        "mean": 798.5
+        "mean": 799.6
       }
     },
     "test": {
       "n": 150,
-      "file_sha256": "7732b1cfd8a94ae0553674fb8d816a681ac987ce354e56cf3c09b1ef56f709f4",
+      "file_sha256": "fc8a3fa227cc763b30b725a86bd970d835724bfb457a5238a8add61d59f5d3e7",
       "por_categoria": {
         "ambiguedad": 6,
         "cajeros_efectivo": 10,
@@ -149,13 +153,13 @@
         "formal": 39
       },
       "por_accion": {
-        "aclarar": 6,
+        "orientar_y_aclarar": 6,
         "orientar": 128,
-        "orientar_y_aclarar": 2,
-        "derivar": 14
+        "derivar": 16
       },
       "por_review_status": {
-        "draft": 150
+        "in_review": 76,
+        "draft": 74
       },
       "por_fuente": {
         "banking77_es_la": 140,
@@ -170,7 +174,7 @@
     },
     "robustez": {
       "n": 20,
-      "file_sha256": "37ee9ed50b35408b26bc84d51c0bac17e8183ffb39028002b5a0a6bec1e0fd8a",
+      "file_sha256": "22f4754e1bb112a64497b2e5482f938251ac34228f090acb25d8d880d92bdeaf",
       "por_categoria": {
         "robustez": 20
       },
@@ -184,7 +188,9 @@
         "orientar": 9
       },
       "por_review_status": {
-        "draft": 20
+        "in_review": 2,
+        "draft": 15,
+        "approved": 3
       },
       "por_fuente": {
         "banking77_es_la": 13,

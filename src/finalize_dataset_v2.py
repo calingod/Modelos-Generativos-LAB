@@ -335,6 +335,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mostrar", nargs=4, metavar=("SPLIT", "TIPO", "DESDE", "N"))
     ap.add_argument("--validar", default=None)
+    ap.add_argument("--forzar", action="store_true", help="sobrescribe dataset_v2.jsonl aunque tenga revisiones humanas")
     a = ap.parse_args()
     recs = build_base()
     if a.mostrar:
@@ -378,6 +379,15 @@ def main():
             if e:
                 errs_total[r["id"]] = len(e)
     recs.sort(key=lambda r: ({"train": 0, "validation": 1, "test": 2}[r["split"]], r["id"]))
+    # 12-12-2026: data/raw/dataset_v2.jsonl ya lleva revisiones humanas (review.py import-parcial) y correcciones
+    # propagadas (propagar_revision.py). Regenerarlo desde los lotes las borraría: se escribe aparte salvo --forzar.
+    if OUT.exists() and any(json.loads(l).get("revisiones") or json.loads(l).get("correccion_propagada")
+                            for l in OUT.read_text(encoding="utf-8").splitlines() if l.strip()) and not a.forzar:
+        alt = OUT.with_name("dataset_v2_desde_lotes.jsonl.borrador")
+        write_jsonl(alt, recs)
+        print(f"{OUT} contiene revisiones humanas: NO se sobrescribe. Salida de los lotes en {alt}. Después aplique "
+              f"review.py import-parcial y propagar_revision.py, o use --forzar si sabe lo que hace.")
+        return
     write_jsonl(OUT, recs)
     n_draft = sum(r["review_status"] == "draft" for r in recs)
     print(f"{OUT}: {len(recs)} registros, {n_draft} con respuesta (draft), {len(errs_total)} con errores de validación")

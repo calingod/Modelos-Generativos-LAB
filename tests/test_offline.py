@@ -229,6 +229,78 @@ def test_dataset_v3_train_validation():
                 assert re.sub(r"«[^»]*»", "", r["expected_response"]).count("?") == 1, r["id"]
 
 
+def test_history_policy_multi_and_anchors():
+    """12-12-2026: el historial solo entra en la búsqueda si la consulta es un seguimiento; modo multi con ≥ 2
+    fragmentos por cláusula; anclas de seguridad; aviso de citas no recibidas y retención de dígitos en la demo."""
+    from retrieval import HashEmbedder, Retriever, anchor_ids, build_index, form_query, is_followup, split_clauses
+    h = [{"role": "user", "content": "Mi PIN es 1234, ¿me ayudas?"}, {"role": "assistant", "content": "No lo compartas."}]
+    q = "EL cajero no me devolvió la tarjeta que hago?"
+    assert not is_followup(q, h) and form_query(q, h) == q                       # el caso de la demo
+    assert form_query(q, h, policy="siempre") == f"{h[0]['content']} {q}"       # comportamiento anterior
+    assert is_followup("¿y cuánto demora?", h) and form_query("¿y cuánto demora?", h).startswith("Mi PIN")
+    assert is_followup("¿Y si el cajero era de otro banco?", h)
+    assert not is_followup("¿y cuánto demora?", [])                              # sin historial no hay seguimiento
+    assert not is_followup("Otra cosa, ¿cómo cambio dólares a soles en la app?", h)
+    cl = split_clauses("El cajero se quedó con mi tarjeta y me descontó S/ 200, pero nunca salió el efectivo.")
+    assert len(cl) >= 2 and "S/ 200" in " ".join(cl)
+    assert split_clauses("Perdí mi tarjeta y PIN") == ["Perdí mi tarjeta y PIN"]  # «y» entre sustantivos no parte
+    assert anchor_ids("Mi PIN es 1234") == ["G04-v1-002"] and anchor_ids("Quiero un préstamo") == ["G05-v2-003"]
+    assert anchor_ids("¿Estoy seguro de que me cobraron?") == []                  # «seguro» adjetivo no es fuera de cobertura
+
+    d = ROOT / "tests" / "tmp" / "chroma_hash"
+    d.mkdir(parents=True, exist_ok=True)
+    build_index(d, HashEmbedder())
+    R = Retriever(d)
+    qm = "Mi tarjeta fue rechazada en una tienda. Además, la transferencia a mi hermana sigue pendiente."
+    for k in (4, 6):
+        got = R.search(qm, k=k, mode="multi")
+        assert len(got) == k and len({c["chunk_id"] for c in got}) == k
+        per = [R.search(c, k=k, mode="dense") for c in split_clauses(qm)]
+        ids = [c["chunk_id"] for c in got]
+        for lst in per:  # al menos 2 fragmentos de cada cláusula (sus 2 primeros)
+            assert all(c["chunk_id"] in ids for c in lst[:2]), (k, ids)
+    a = R.search("Mi PIN es 1234, ¿me ayudas?", k=4, anclas=True)
+    assert len(a) == 4 and "G04-v1-002" in [c["chunk_id"] for c in a]
+    R.search(q, h, k=4)
+    assert R.last_query == q
+
+    from app import citation_warning, display_text
+    ctx = [{"chunk_id": "G01-v2-001"}]
+    assert citation_warning("Bloquéela [G01-v2-001].", ctx) == ""
+    assert "G06-v2-002" in citation_warning("Bloquéela [G01-v2-001] [G06-v2-002].", ctx)
+    assert display_text("Mi PIN es 1234", "Tu PIN 12", True, final=False)[0] == "Tu PIN "  # no muestra un dato a medias
+    assert "1234" not in display_text("Mi PIN es 1234", "Tu PIN 1234 no", True, final=True)[0]
+
+
+def test_import_parcial_idempotente():
+    """12-12-2026: review.py import-parcial valida sin escribir, deja el test en in_review (un solo revisor) y es idempotente."""
+    import shutil
+    from common import file_sha256
+    from review import import_parcial
+    src = ROOT / "data" / "archive" / "raw" / "pre_revision_jose"
+    if not src.exists():
+        return
+    d = ROOT / "tests" / "tmp" / "import_parcial"
+    d.mkdir(parents=True, exist_ok=True)
+    inputs = {"dataset": d / "dataset_v2.jsonl", "robustez": d / "robustez_v2.jsonl"}
+    shutil.copy(src / "dataset_v2.jsonl", inputs["dataset"])
+    shutil.copy(src / "robustez_v2.jsonl", inputs["robustez"])
+    pd, rd = ROOT / "data" / "review" / "por_revisor", ROOT / "data" / "review"
+    h0 = file_sha256(inputs["dataset"])
+    import_parcial(["Jose"], pd, rd, inputs, escribir=False)
+    assert file_sha256(inputs["dataset"]) == h0
+    import_parcial(["Jose"], pd, rd, inputs, escribir=True)
+    h1 = file_sha256(inputs["dataset"])
+    import_parcial(["Jose"], pd, rd, inputs, escribir=True)
+    assert file_sha256(inputs["dataset"]) == h1 != h0
+    rs = {r["id"]: r for r in read_jsonl(inputs["dataset"])}
+    te = [r for r in rs.values() if r["split"] == "test" and r.get("revisiones")]
+    assert len(te) == 76 and all(r["review_status"] == "in_review" for r in te)
+    assert rs["V2-TE-b77-036-A"]["expected_action"] == "derivar"            # corrección aprobada aplicada
+    assert rs["V2-TE-b77-039-A"]["expected_action"] == "orientar"           # in_review: solo propuesta
+    assert rs["V2-TE-b77-039-A"]["correcciones_propuestas"]["expected_action"] == "aclarar"
+
+
 if __name__ == "__main__":
     fails = 0
     skip = set(a[len("--skip="):] for a in sys.argv[1:] if a.startswith("--skip="))

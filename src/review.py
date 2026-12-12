@@ -155,43 +155,8 @@ def import_v2(args):
             e.append("approved en test necesita dos revisores distintos con nombre")
         if dec == "approved" and r["split"] != "test" and not any(names):
             e.append("approved necesita al menos un revisor con nombre (revisor_1)")
-        new = {}
-        if (d.get("query_corregida") or "").strip():
-            new["query"] = d["query_corregida"].strip()
-        if (d.get("intent_corregido") or "").strip():
-            v = d["intent_corregido"].strip()
-            new["intent"] = json.loads(v) if v.startswith("[") else v
-        if (d.get("gold_chunk_ids_corregidos") or "").strip():
-            g = d["gold_chunk_ids_corregidos"].split()
-            bad = [x for x in g if x not in corpus]
-            if bad:
-                e.append(f"gold inexistente en el corpus: {bad}")
-            new["gold_chunk_ids"] = g
-        if (d.get("expected_action_corregida") or "").strip():
-            v = d["expected_action_corregida"].strip()
-            if v not in ACTIONS:
-                e.append(f"expected_action inválida: {v}")
-            new["expected_action"] = v
-        if (d.get("missing_fields_corregidos") or "").strip():
-            new["missing_fields"] = [x for x in re.split(r"[\s,;]+", d["missing_fields_corregidos"].strip()) if x and x != "-"]
-        if (d.get("required_steps_corregidos") or "").strip():
-            new["required_steps"] = [x.strip() for x in d["required_steps_corregidos"].split("|") if x.strip()]
-        if (d.get("step_checks_corregidos") or "").strip():
-            try:
-                sc = json.loads(d["step_checks_corregidos"])
-                for pats in sc:
-                    for p in pats:
-                        re.compile(p)
-                new["step_checks"] = sc
-            except Exception as ex:  # noqa: BLE001
-                e.append(f"step_checks_corregidos no es JSON de listas de regex válido: {ex}")
-        resp = (d.get("respuesta_corregida") or "").strip()
-        if resp:
-            ctx = {c["chunk_id"] for c in r["contexts"]}
-            bad = [c for c in cited_ids(resp) if c not in ctx]
-            if bad:
-                e.append(f"la respuesta corregida cita fragmentos ausentes de contexts: {bad}")
-            new["expected_response"] = resp
+        new, e2 = parse_corrections(d, r, corpus)
+        e += e2
         if e:
             errors.append(f"{d['id']}: " + " | ".join(e))
             continue
@@ -201,13 +166,10 @@ def import_v2(args):
             r.setdefault("correcciones_revision", []).append(sorted(new))
         r.update(new)
         # la respuesta (original o corregida) debe pasar sus propios step_checks en validation/test/robustez
-        if r["split"] in ("validation", "test", "robustez") and r.get("step_checks"):
-            import unicodedata
-            t = "".join(ch for ch in unicodedata.normalize("NFKD", r["expected_response"].lower()) if not unicodedata.combining(ch))
-            fails = [p for pats in r["step_checks"] for p in pats if not re.search(p, t)]
-            if fails:
-                errors.append(f"{d['id']}: la respuesta no pasa sus step_checks {fails}")
-                continue
+        fails = step_check_failures(r)
+        if fails:
+            errors.append(f"{d['id']}: la respuesta no pasa sus step_checks {fails}")
+            continue
         r["review_status"] = dec
         r["reviewer"] = " / ".join(x for x in names if x) or None
         if d.get("comentario"):
@@ -218,6 +180,60 @@ def import_v2(args):
         raise SystemExit(f"{len(errors)} filas con errores: no se escribió nada. Corrija la hoja y vuelva a importar.")
     write_jsonl(Path(args.out), rows.values())
     print(f"{changed} registros actualizados -> {args.out}")
+
+
+def step_check_failures(r: dict) -> list[str]:
+    """Patrones de step_checks que la respuesta de referencia no cumple (solo validation, test y robustez)."""
+    import re
+    import unicodedata
+    if r.get("split") not in ("validation", "test", "robustez") or not r.get("step_checks"):
+        return []
+    t = "".join(ch for ch in unicodedata.normalize("NFKD", r["expected_response"].lower()) if not unicodedata.combining(ch))
+    return [p for pats in r["step_checks"] for p in pats if not re.search(p, t)]
+
+
+def parse_corrections(d: dict, r: dict, corpus: set) -> tuple[dict, list[str]]:
+    """Columnas *_corregid* de una fila de hoja v2 -> (campos nuevos del registro, errores)."""
+    import json
+    import re
+    e, new = [], {}
+    if (d.get("query_corregida") or "").strip():
+        new["query"] = d["query_corregida"].strip()
+    if (d.get("intent_corregido") or "").strip():
+        v = d["intent_corregido"].strip()
+        new["intent"] = json.loads(v) if v.startswith("[") else v
+    if (d.get("gold_chunk_ids_corregidos") or "").strip():
+        g = d["gold_chunk_ids_corregidos"].split()
+        bad = [x for x in g if x not in corpus]
+        if bad:
+            e.append(f"gold inexistente en el corpus: {bad}")
+        new["gold_chunk_ids"] = g
+    if (d.get("expected_action_corregida") or "").strip():
+        v = d["expected_action_corregida"].strip()
+        if v not in ACTIONS:
+            e.append(f"expected_action inválida: {v}")
+        new["expected_action"] = v
+    if (d.get("missing_fields_corregidos") or "").strip():
+        new["missing_fields"] = [x for x in re.split(r"[\s,;]+", d["missing_fields_corregidos"].strip()) if x and x != "-"]
+    if (d.get("required_steps_corregidos") or "").strip():
+        new["required_steps"] = [x.strip() for x in d["required_steps_corregidos"].split("|") if x.strip()]
+    if (d.get("step_checks_corregidos") or "").strip():
+        try:
+            sc = json.loads(d["step_checks_corregidos"])
+            for pats in sc:
+                for p in pats:
+                    re.compile(p)
+            new["step_checks"] = sc
+        except Exception as ex:  # noqa: BLE001
+            e.append(f"step_checks_corregidos no es JSON de listas de regex válido: {ex}")
+    resp = (d.get("respuesta_corregida") or "").strip()
+    if resp:
+        ctx = {c["chunk_id"] for c in r["contexts"]}
+        bad = [c for c in cited_ids(resp) if c not in ctx]
+        if bad:
+            e.append(f"la respuesta corregida cita fragmentos ausentes de contexts: {bad}")
+        new["expected_response"] = resp
+    return new, e
 
 
 # ------------------------------------------------------- revisión por revisor vía GitHub (29-11-2026)
@@ -394,6 +410,110 @@ def combine_por_revisor(master: Path, por_dir: Path):
     return out, errors, disc, avisos
 
 
+# ------------------------------------------------------- importación parcial por revisor (12-12-2026)
+HOJAS_V2 = {"revision_test_v2": "dataset", "revision_train_muestra_v2": "dataset", "revision_val_muestra_v2": "dataset",
+            "revision_robustez_v2": "robustez"}
+
+
+def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs: dict[str, Path], escribir: bool) -> dict:
+    """Importa SOLO los archivos de `revisores` (sin exigir los de los demás). Por cada fila suya:
+
+    - decisión = decision_1 o decision_2 según su rol (test) o decision_final (muestras y robustez);
+    - si la decisión es `approved`, aplica sus correcciones (mismas validaciones que import-v2: gold en el corpus, acción
+      válida, regex válidos, citas presentes en contexts y step_checks que la respuesta cumple);
+    - si es `in_review`, NO aplica nada: guarda las correcciones como `correcciones_propuestas`;
+    - test: el registro queda `in_review` (le falta el segundo revisor), aunque el revisor haya aprobado;
+      muestras y robustez: `approved` o `in_review` (un revisor basta, decisión del equipo).
+    Cada revisión queda en `revisiones` (revisor, hoja, rol, decisión, comentario, campos corregidos, aplicada o no).
+    Idempotente: reimportar al mismo revisor reemplaza su entrada y no pisa `expected_response_original`.
+    Si una fila tiene un error, no escribe nada. Devuelve un resumen."""
+    from common import chunk_index, file_sha256
+    corpus = set(chunk_index())
+    meta_all = json.loads((por_dir / REPARTO).read_text(encoding="utf-8"))
+    data = {k: {r["id"]: r for r in read_jsonl(p)} for k, p in inputs.items()}
+    errors, resumen = [], collections.defaultdict(collections.Counter)
+    for hoja, destino in HOJAS_V2.items():
+        master = review_dir / f"{hoja}.csv"
+        meta = meta_all.get(hoja)
+        if not meta:
+            errors.append(f"{REPARTO} no tiene el reparto de {hoja}")
+            continue
+        if file_sha256(master) != meta["sha256_maestra"]:
+            errors.append(f"{master.name} cambió después de dividirla: los archivos por revisor no corresponden")
+        for nombre in revisores:
+            items = {it["id"]: it["rol"] for it in meta["asignacion"].get(nombre, [])}
+            fp = por_dir / f"{hoja}_{nombre}.csv"
+            if not items:
+                continue
+            if not fp.exists():
+                errors.append(f"falta {fp.name}")
+                continue
+            _, frows = _read_sheet(fp)
+            ids = [d.get("id", "") for d in frows]
+            if sorted(ids) != sorted(items):
+                errors.append(f"{fp.name}: las filas no coinciden con el reparto ({len(ids)} vs {len(items)})")
+                continue
+            for d in frows:
+                rid, rol = d["id"], items[d["id"]]
+                r = data[destino].get(rid)
+                if r is None:
+                    errors.append(f"{rid}: no está en {inputs[destino]}")
+                    continue
+                n = "1" if rol == "revisor_1" else "2"
+                is_test = hoja.startswith("revision_test")
+                dec = ((d.get(f"decision_{n}") if is_test else (d.get("decision_final") or d.get("decision_1"))) or "").strip().lower()
+                quien = (d.get(f"revisor_{n}") or "").strip()
+                if not dec:
+                    resumen[hoja]["sin_decision"] += 1
+                    continue
+                if dec not in DECISIONS:
+                    errors.append(f"{rid}: decisión inválida «{dec}»")
+                    continue
+                if not quien:
+                    errors.append(f"{rid}: decisión sin nombre en revisor_{n}")
+                    continue
+                new, e = parse_corrections(d, r, corpus)
+                if dec == "approved" and new:
+                    trial = dict(r, **new)
+                    fails = step_check_failures(trial)
+                    if fails:
+                        e.append(f"la respuesta no pasa sus step_checks {fails}")
+                if e:
+                    errors.append(f"{rid} ({fp.name}): " + " | ".join(e))
+                    continue
+                entry = {"revisor": quien, "archivo": fp.name, "rol": rol, "decision": dec,
+                         "comentario": (d.get("comentario") or "").strip(), "campos_corregidos": sorted(new),
+                         "aplicada": dec == "approved"}
+                r["revisiones"] = [x for x in r.get("revisiones", []) if x.get("archivo") != fp.name] + [entry]
+                if dec == "approved":
+                    if "expected_response" in new and new["expected_response"] != r["expected_response"]:
+                        r.setdefault("expected_response_original", r["expected_response"])
+                    if any(r.get(k) != v for k, v in new.items()):
+                        r.setdefault("correcciones_revision", [])
+                        if sorted(new) not in r["correcciones_revision"]:
+                            r["correcciones_revision"].append(sorted(new))
+                    r.update(new)
+                    r.pop("correcciones_propuestas", None)
+                elif new:
+                    r["correcciones_propuestas"] = {"revisor": quien, **new}
+                aprobados = [x for x in r["revisiones"] if x["decision"] == "approved"]
+                if is_test:
+                    r["review_status"] = "in_review"  # el test exige dos revisores distintos con approved
+                else:
+                    r["review_status"] = dec
+                r["reviewer"] = " / ".join(dict.fromkeys(x["revisor"] for x in r["revisiones"])) or None
+                r["review_comment"] = " | ".join(f"{x['revisor']}: {x['comentario']}" for x in r["revisiones"] if x["comentario"])
+                r["n_revisores_aprobados"] = len({x["revisor"] for x in aprobados})
+                resumen[hoja][f"{dec}{'_con_correcciones' if new else ''}"] += 1
+    if errors:
+        print("\n".join(errors))
+        raise SystemExit(f"{len(errors)} errores: no se escribió nada.")
+    if escribir:
+        for k, p in inputs.items():
+            write_jsonl(p, data[k].values())
+    return {h: dict(c) for h, c in resumen.items()}
+
+
 def report_combination(disc: list[dict], avisos: list[str], path: str | None = None) -> None:
     for x in avisos:
         print("aviso:", x)
@@ -422,7 +542,20 @@ if __name__ == "__main__":
     s2 = sub.add_parser("split-v2", help="divide hojas maestras en un archivo por revisor")
     s2.add_argument("--csv", nargs="+", required=True); s2.add_argument("--out-dir", default="data/review/por_revisor")
     s2.add_argument("--forzar", action="store_true")
+    ip = sub.add_parser("import-parcial", help="importa solo los archivos por revisor de las personas indicadas (12-12-2026)")
+    ip.add_argument("--revisores", required=True, help="nombres separados por comas, p. ej. Jose")
+    ip.add_argument("--por-revisor", default="data/review/por_revisor")
+    ip.add_argument("--review-dir", default="data/review")
+    ip.add_argument("--dataset", default="data/raw/dataset_v2.jsonl")
+    ip.add_argument("--robustez", default="data/raw/robustez_v2.jsonl")
+    ip.add_argument("--escribir", action="store_true", help="sin esta opción solo valida y resume (no escribe)")
     a = ap.parse_args()
+    if a.cmd == "import-parcial":
+        res = import_parcial([x.strip() for x in a.revisores.split(",")], Path(a.por_revisor), Path(a.review_dir),
+                             {"dataset": Path(a.dataset), "robustez": Path(a.robustez)}, a.escribir)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        print("escrito" if a.escribir else "validación sin escribir (use --escribir)")
+        raise SystemExit(0)
     if a.cmd == "split-v2":
         for m in a.csv:
             print(Path(m).name, split_por_revisor(Path(m), Path(a.out_dir), a.forzar))

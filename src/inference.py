@@ -56,6 +56,60 @@ def load_model(base: str, revision: str | None = None, adapter: str | None = Non
     return model, tok
 
 
+def load_merged(base: str, revision: str | None, adapter: str, compute_dtype: str = "bf16", attn: str = "sdpa"):
+    """SOLO DEMO (12-12-2026): base en bf16 (sin cuantizar) + adaptador fusionado con merge_and_unload().
+    Evita la descuantización NF4 y las capas LoRA separadas en cada paso, para bajar la latencia. Ocupa ~3 GB de VRAM.
+    La evaluación sigue en NF4 sin fusionar (load_model), que es el modelo que se reporta. Sin disable_adapter()."""
+    model, tok = load_model(base, revision, adapter, quantize=False, compute_dtype=compute_dtype, attn=attn)
+    model = model.merge_and_unload()
+    model.eval()
+    model.config.use_cache = True
+    return model, tok
+
+
+def generate_stream(model, tok, messages: list[dict], max_new_tokens: int = 512):
+    """Generación greedy en streaming (misma decodificación que generate()). Produce ("parcial", texto_acumulado) mientras
+    genera y al final ("fin", dict con text, prompt_tokens, new_tokens, ttft_s, total_s, peak_mem_mb)."""
+    import threading
+    from transformers import TextIteratorStreamer
+
+    prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+    enc = tok(prompt, return_tensors="pt", add_special_tokens=False).to(model.device)
+    streamer = TextIteratorStreamer(tok, skip_prompt=True, skip_special_tokens=True)
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    result = {}
+
+    def run():
+        with torch.no_grad():
+            result["out"] = model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, temperature=None,
+                                           top_p=None, top_k=None, eos_token_id=_eos_ids(tok, model),
+                                           pad_token_id=tok.pad_token_id, streamer=streamer)
+    t0 = time.perf_counter()
+    th = threading.Thread(target=run, daemon=True)
+    th.start()
+    text, t_first = "", None
+    for piece in streamer:
+        if piece and t_first is None:
+            t_first = time.perf_counter()
+        text += piece
+        yield "parcial", text
+    th.join()
+    if torch.cuda.is_available():
+        torch.cuda.synchronize()
+    t1 = time.perf_counter()
+    new = result["out"][0, enc["input_ids"].shape[1]:]
+    yield "fin", {
+        "text": tok.decode(new, skip_special_tokens=True).strip(),
+        "prompt_tokens": int(enc["input_ids"].shape[1]),
+        "new_tokens": int(new.shape[0]),
+        "ttft_s": round((t_first or t1) - t0, 4),
+        "total_s": round(t1 - t0, 4),
+        "peak_mem_mb": round(torch.cuda.max_memory_allocated() / 2**20, 1) if torch.cuda.is_available() else None,
+    }
+
+
 def _eos_ids(tok, model):
     ids = model.generation_config.eos_token_id
     ids = list(ids) if isinstance(ids, (list, tuple)) else ([ids] if ids is not None else [])

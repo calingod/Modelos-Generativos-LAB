@@ -14,7 +14,100 @@ Revisiones verificadas en la caché local de Hugging Face (28-11-2026):
 | dataset `uoe-nlp/multi3-nlu` (`main`) | `cde8e2537d7ac06212ef4b25df2cf3084f26ec0f` |
 | dataset `PolyAI/minds14` (`main`, solo columnas de texto de `es-ES`) | `40ce77cb32a384e4d50a568e1ec39ac804019d33` |
 
+## Actualización 12-12-2026: buscador, demo, casos de control y revisión de José
+
+**No se entrenó. No se usó `data/processed/test.jsonl` para decidir nada.** Resumen. El detalle está en las rutas indicadas.
+
+| Componente | Archivo | Estado |
+|---|---|---|
+| Ramas | — | `revision/jose-r2` ya estaba integrada en `main` (923fefb; solo archivos de José). `feature/implementacion-rag` contiene solo el commit raíz (README de Anabel): no se une |
+| **Buscador recomendado** | `src/retrieval.py` (`RECOMENDADA`), `artifacts/evaluation/retrieval_k/` | **multi, k=8, historial «seguimiento», anclas de seguridad**. Es el valor predeterminado de `app.py`, `evaluate.py` y `run_control.py`, y lo usará la evaluación final. Antes: dense k=4 en la demo y k=6 en la evaluación, siempre con el historial. Ver la tabla de abajo |
+| Política de historial | `retrieval.is_followup`, `form_query(policy=…)` | El turno previo del usuario entra en la búsqueda solo si la consulta es un seguimiento: corta y con una referencia («¿y cuánto demora?», «¿y si…?») o sin términos del dominio. Si no, se busca solo con la consulta actual. El modelo sigue recibiendo los últimos turnos |
+| Modo `multi` (y `multi_hybrid`) | `retrieval.split_clauses`, `Retriever._multi` | Divide la consulta en oraciones y en los conectores «y», «pero», «además», «también» y «aparte». No parte piezas cortas ni sin dominio («tarjeta y PIN»). Recupera por cláusula, toma ≥ 2 fragmentos de cada una y completa hasta k |
+| Anclas de seguridad | `retrieval.anchor_ids` | Si la consulta trae un dato sensible, se garantiza G04-v1-002; si nombra un tema fuera de cobertura (préstamo, hipoteca, seguro de…, cripto…), G05-v2-003. BM25: plural quitado |
+| **Casos de control** (no son test) | `data/control/casos_demo.jsonl` (12), `src/run_control.py`, `artifacts/evaluation/control/` | Los 5 de la demo y 7 más: combinado transferencia + recarga, cambio de tema, «¿y cuánto demora?», «¿y si era de otro banco?», consulta vaga, número de tarjeta y CVV, y seguro de vida. Se registran recuperados, respuesta, citas no recibidas, checks y latencia |
+| Demo | `src/app.py` | Configuración recomendada, respuesta en streaming, **aviso visible si la respuesta cita un fragmento no recuperado**, consulta de búsqueda mostrada cuando se usa el historial, `--merged` (solo demo: bf16 con el adaptador fusionado) y el filtro de datos sensibles, que durante el streaming retiene los dígitos finales. No se relanzó la interfaz web: se probaron sus funciones (pruebas offline) y la generación por `run_control.py` |
+| **Revisión de José** | `src/review.py import-parcial`, `src/propagar_revision.py`, `artifacts/evaluation/revision_jose/resumen.md` | Importada sola. Test: 76 filas con un revisor (`in_review`), 11 con correcciones aplicadas. Train: 36 `approved`. Validation: 9. Robustez: 3. Las correcciones de filas `in_review` quedan como `correcciones_propuestas`. Se propagaron 3 errores evidentes (5 registros) y se completaron 2 correcciones de José; los dudosos están listados |
+| Hiperparámetros | `artifacts/evaluation/hiperparametros/tabla.md` | Valor, origen, evidencia de los runs (v1 frente a v2, curva del v3 borrador), lo que no se exploró y un barrido mínimo de ~4.5 h de GPU (prompt 10C, no ejecutado) |
+| `finalize_dataset_v2.py` | — | Se niega a sobrescribir `data/raw/dataset_v2.jsonl` si tiene revisiones (escribe `dataset_v2_desde_lotes.jsonl.borrador`; `--forzar` para sobrescribir) |
+
+### Ajuste de k y modo (`artifacts/evaluation/retrieval_k/recomendacion.md`)
+
+| Config | 760 frases: guía / sección | Validation: recall | Combinados: recall | Control: gold mínimo | Prompt medio | Prompt + ref. máx (≤ 1536) |
+|---|---|---|---|---|---|---|
+| dense k=4 (demo anterior) | 0.909 / 0.683 | 0.587 | 0.271 | 5/11 | 732 | 1052 |
+| dense k=6 (evaluación v3b) | 0.946 / 0.762 | 0.636 | 0.375 | 5/11 | 935 | 1291 |
+| dense k=8 | 0.964 / 0.804 | 0.670 | 0.463 | 6/11 | 1142 | 1486 |
+| hybrid k=8 | 0.929 / 0.771 | 0.714 | 0.617 | 9/11 | 1150 | 1562 ✗ |
+| multi k=6 | 0.945 / 0.756 | 0.654 | 0.696 | 7/11 | 931 | 1256 |
+| multi k=8 | 0.961 / 0.796 | 0.687 | 0.762 | 8/11 | 1137 | 1494 |
+| multi k=10 | 0.963 / 0.825 | 0.715 | 0.762 | 9/11 | 1343 | 1733 ✗ |
+| **multi k=8 + anclas** | **0.961 / 0.796** | **0.700** | **0.762** | **10/11** | **1138** | **1494** |
+
+Por familia, tipo de caso y las 32 configuraciones (4 modos × k 4/6/8/10 × con o sin anclas): `retrieval_k/tabla.md` y
+`resultados.json`. Con k=10, el prompt más la referencia supera `max_length`. **Riesgo:** con k=8 los prompts tienen más
+fragmentos que en entrenamiento (máximo 6). Hay que vigilarlo en validation antes del test.
+
+### Casos de control con el v3 borrador (NF4 + LoRA)
+
+| | Config anterior de la demo (dense k=4, historial siempre) | Config recomendada |
+|---|---|---|
+| Gold mínimo recuperado | 5/11 | **10/11** |
+| Checks de comportamiento OK | 4/12 | 4/12 |
+| Citas no recibidas | 0 | 0 |
+| Datos sensibles repetidos (salida cruda) | 0 | 0 |
+| Latencia media | 28.4 s (3.5 tok/s)* | 25.4 s (4.0 tok/s) |
+
+\* Corrió en paralelo con la medición del buscador (GPU compartida).
+
+Lectura:
+- **El buscador ya no es el cuello de botella.** Con la configuración nueva llega la evidencia correcta en 10 de 11 casos: el
+  historial del PIN ya no contamina CTRL-01, CTRL-02 recibe G01 y G02, y CTRL-03 y CTRL-04 reciben G05-v2-003 y G04-v1-002.
+- **El generador (v3 borrador) desaprovecha la evidencia.**
+  - En CTRL-02 dice «las guías no explican» teniendo G01 y G02 delante: es la derivación excesiva ya medida (43 %).
+  - En CTRL-04 ignora G04-v1-002 y explica el PIN bloqueado.
+  - En CTRL-10 cita un débito automático que no viene al caso.
+  - Esto lo debe corregir el v3 final, con datos revisados, no el buscador.
+- **CTRL-01 sigue sin G01-v2-001** (llega G01-v2-002). «No me devolvió la tarjeta» no se acerca a esa sección con E5: se propone ajustar su redacción en la revisión de guías.
+- En estas corridas no apareció la cita no recibida de la demo (G06-v2-002), aunque el historial simulado es distinto. El aviso de la demo la mostraría si vuelve a ocurrir.
+
+Respuestas completas: `artifacts/evaluation/control/v3b_config_demo_anterior/` y `v3b_config_recomendada/`.
+
+### Latencia de la demo (`artifacts/evaluation/control/latencia_nf4/` y `latencia_merged/`)
+
+Medido con CTRL-03, CTRL-05 y CTRL-07 en la RTX 4060 Laptop, configuración recomendada (prompt medio de 1 132 tokens) y una
+generación de calentamiento previa. Fue la única tarea de GPU en ese momento.
+
+| Carga | Carga (s) | Primer token | Tokens generados | tok/s | Tiempo total medio | Memoria GPU asignada (pico) |
+|---|---|---|---|---|---|---|
+| NF4 + LoRA (como en la evaluación) | 8.6 | 0.47 s | 88.7 | 3.9 | 22.8 s | 1.85 GB |
+| `--merged`: bf16 con el adaptador fusionado (solo demo) | 8.5 | 0.23 s | 70.3 | 8.7 | **8.1 s** | 3.63 GB |
+
+`--merged` genera unas **2.2 veces más tokens por segundo** (la descuantización de NF4 por token es el cuello de botella). Las
+respuestas no son idénticas: el modelo base en bf16 no es exactamente el NF4 con el que se entrenó el adaptador. Fueron algo más
+cortas y en los 3 casos cumplieron los mismos checks (3/3 en ambas cargas). Por eso **la evaluación sigue en NF4 sin fusionar**,
+y `--merged` queda solo para la demo. La memoria es `torch.cuda.max_memory_allocated` (pesos incluidos, sin la reserva del asignador). Con bf16 cabe holgada en 8 GB.
+
+### Hashes después de la revisión (sha256)
+
+| Archivo | sha256 |
+|---|---|
+| `data/raw/dataset_v2.jsonl` | `4048099617368907c18dcef4826307b79239ebf04baf8cd455d6dd9903b5cdca` |
+| `data/raw/robustez_v2.jsonl` | `bdb99a5cdba3d875ed5c933842c8fd35bd4e3258e0198c205f9621a25be8848a` |
+| `data/processed/train.jsonl` | `5dc4fb8112aa1c5e5a76d7a800fcca9208653f186b8173d1e32df309c6a1154a` |
+| `data/processed/validation.jsonl` | `957ecf77294aca168f7f56cf24ed976661bef175fe13df257a84975270c2d540` |
+| `data/processed/test.jsonl` | `fc8a3fa227cc763b30b725a86bd970d835724bfb457a5238a8add61d59f5d3e7` |
+| `data/processed/robustez.jsonl` | `22f4754e1bb112a64497b2e5482f938251ac34228f090acb25d8d880d92bdeaf` |
+
+Los borradores previos a la revisión están en `data/archive/raw/pre_revision_jose/` y `data/archive/processed/pre_revision_jose/`.
+**El adaptador v3 borrador se entrenó con los datos anteriores** (train y validation sin las correcciones de José).
+
+Pruebas offline (12-12-2026): 12/12 OK (`tests/resultado_pruebas_offline.txt`), con `--skip=test_splits_no_leak_and_citations`
+porque esa prueba lee `test.jsonl`. La fuga entre particiones la comprueba `prepare_data.py`: 0.
+
 ## Estado real (28-11-2026)
+
+> Tabla histórica de la etapa 28/29-11-2026. Lo vigente desde el 12-12-2026 está en la sección anterior (buscador, demo y revisión de José).
 
 | Componente | Archivo | Estado |
 |---|---|---|
@@ -687,7 +780,9 @@ Las respuestas salen de plantillas que citan solo el corpus. Train, validación 
 - [ ] Revisar las guías con `data/corpus/REVISION_GUIAS.md`.
 - [x] Selección del dataset v2 y particiones (`data/raw/dataset_v2_seleccion.jsonl`, 28-11-2026).
 - [x] Respuestas v2 redactadas (Claude) y validadas automáticamente; particiones v2 y robustez regeneradas (28-11-2026).
-- [ ] Revisión humana con `data/review/`: test con doble revisión; **train y validation por muestreo** (100 y 30 filas, un revisor), robustez con un revisor. [ ] `prepare_data.py --only-reviewed`. [ ] Entrenamiento v3 (requiere autorización). [ ] Evaluación A/B en test y robustez con evidencia recuperada.
+- [ ] Revisión humana con `data/review/` (12-12-2026: importada la de José; faltan Marlon, Anabel y Alonso): test con doble revisión; **train y validation por muestreo** (100 y 30 filas, un revisor), robustez con un revisor. [ ] `prepare_data.py --only-reviewed`. [ ] Entrenamiento v3 (requiere autorización). [ ] Evaluación A/B en test y robustez con evidencia recuperada.
 - [ ] Añadir al entrenamiento ejemplos con evidencia vacía o irrelevante (B inventa citas sin evidencia) y reforzar los combinados.
-- [ ] Medir latencia, memoria pico y equidad formal/coloquial en el hardware final.
+- [ ] Medir latencia, memoria pico y equidad formal/coloquial en el hardware final (12-12-2026: latencia de la demo medida con casos de control, NF4 y bf16 fusionado).
+- [x] Buscador: política de historial, modo multi, anclas y ajuste de k (12-12-2026).
+- [x] Casos de control de la demo y `run_control.py` (12-12-2026).
 - [ ] Opcional: juez LLM documentado; comparación con Qwen 7B si el hardware lo permite.

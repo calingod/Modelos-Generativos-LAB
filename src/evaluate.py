@@ -230,7 +230,7 @@ def write_metrics_report(out: Path, name: str, info: dict, recs: list[dict], rec
     by_c = {c: [g for g in gens if g["condition"] == c] for c in conds}
     metrics = {"fecha": dt.datetime.now().isoformat(timespec="seconds"), "split": info["split"], "n_entradas": len(recs),
                "evidencia": info["evidencia"], "k": info["k"],
-               "modo_buscador": info["modo_buscador"], "adapter": info["adapter"], "base": info["base"],
+               "modo_buscador": info["modo_buscador"], "buscador": info.get("buscador"), "adapter": info["adapter"], "base": info["base"],
                "decodificacion": info["decodificacion"],
                "recuperacion": bootstrap_ci([dict(x, scenario_group=r["scenario_group"]) for x, r in zip(rec_rows, recs)], "recall"),
                "condiciones": {c: summarize(rows) for c, rows in by_c.items()}}
@@ -334,9 +334,14 @@ def main():
     ap.add_argument("--split", default="test")
     ap.add_argument("--evidence", choices=["retrieved", "gold"], default="retrieved")
     ap.add_argument("--evidence-file", default=None)
-    ap.add_argument("--k", type=int, default=4)
-    ap.add_argument("--mode", default="dense", choices=["dense", "hybrid", "doc"],
+    # 12-12-2026: valores predeterminados = configuración recomendada (retrieval.RECOMENDADA), la misma de la demo.
+    # Antes: --k 4 --mode dense, historial «siempre» y sin anclas (las evaluaciones v3b usaron --k 6 explícito).
+    from retrieval import HISTORY_POLICIES, MODES, RECOMENDADA
+    ap.add_argument("--k", type=int, default=RECOMENDADA["k"])
+    ap.add_argument("--mode", default=RECOMENDADA["mode"], choices=MODES,
                     help="modo del buscador con --evidence retrieved (se pasa explícitamente a Retriever.search)")
+    ap.add_argument("--history-policy", default=RECOMENDADA["history_policy"], choices=HISTORY_POLICIES)
+    ap.add_argument("--sin-anclas", action="store_true", help="desactiva las anclas de seguridad del buscador")
     ap.add_argument("--chroma-dir", default=str(ROOT / "artifacts" / "chroma"))
     ap.add_argument("--conditions", default="A,B")
     ap.add_argument("--limit", type=int, default=None)
@@ -366,9 +371,10 @@ def main():
     else:
         from retrieval import Retriever
         R = Retriever(Path(a.chroma_dir))
-        ev = {r["id"]: R.search(r["query"], r.get("history"), k=a.k, mode=a.mode) for r in recs}
+        ev = {r["id"]: R.search(r["query"], r.get("history"), k=a.k, mode=a.mode, history_policy=a.history_policy,
+                              anclas=not a.sin_anclas) for r in recs}
         info = json.loads((Path(a.chroma_dir) / "index_info.json").read_text(encoding="utf-8"))
-        print(f"evidencia recuperada: mode={a.mode} k={a.k} | índice {info['n_chunks']} fragmentos, E5 @ {info['embedder_revision']}")
+        print(f"evidencia recuperada: mode={a.mode} k={a.k} historial={a.history_policy} anclas={not a.sin_anclas} | índice {info['n_chunks']} fragmentos, E5 @ {info['embedder_revision']}")
     rec_rows = []
     for r in recs:
         gold = set(r.get("gold_chunk_ids") or [])
@@ -422,6 +428,8 @@ def main():
 
     info = {"split": a.split, "evidencia": "archivo" if a.evidence_file else a.evidence, "k": a.k,
             "modo_buscador": a.mode if (a.evidence == "retrieved" and not a.evidence_file) else None, "adapter": a.adapter,
+            "buscador": {"history_policy": a.history_policy, "anclas": not a.sin_anclas}
+            if (a.evidence == "retrieved" and not a.evidence_file) else None,
             "base": meta, "decodificacion": {"do_sample": False, "max_new_tokens": a.max_new_tokens}}
     write_metrics_report(out, name, info, recs, rec_rows, gens, conds)
 
