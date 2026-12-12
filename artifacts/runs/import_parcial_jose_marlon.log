@@ -1,0 +1,126 @@
+{
+ "revision_test_v2": {
+  "approved_con_correcciones": 30,
+  "approved": 108,
+  "in_review": 8,
+  "in_review_con_correcciones": 4
+ },
+ "revision_train_muestra_v2": {
+  "approved": 31,
+  "in_review": 1,
+  "in_review_con_correcciones": 10,
+  "approved_con_correcciones": 5,
+  "sin_decision": 48
+ },
+ "revision_val_muestra_v2": {
+  "approved_con_correcciones": 5,
+  "approved": 4,
+  "in_review": 1,
+  "in_review_con_correcciones": 3,
+  "sin_decision": 14
+ },
+ "revision_robustez_v2": {
+  "in_review_con_correcciones": 2,
+  "approved_con_correcciones": 3,
+  "sin_decision": 5
+ },
+ "discrepancias": [
+  {
+   "id": "V2-TE-ambiguedad-001-A",
+   "Jose": "approved ['expected_action', 'step_checks']",
+   "Marlon": "approved",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-ambiguedad-001-B",
+   "Jose": "approved ['expected_action', 'step_checks']",
+   "Marlon": "approved",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-ambiguedad-002-A",
+   "Jose": "approved ['expected_action', 'step_checks']",
+   "Marlon": "approved",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-ambiguedad-002-B",
+   "Jose": "approved ['expected_action', 'step_checks']",
+   "Marlon": "approved",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-001-A",
+   "Jose": "approved",
+   "Marlon": "approved ['expected_response']",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-001-B",
+   "Jose": "approved",
+   "Marlon": "approved ['expected_response']",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-005-A",
+   "Jose": "in_review",
+   "Marlon": "approved",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-005-B",
+   "Jose": "in_review",
+   "Marlon": "approved ['query']",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-009-A",
+   "Jose": "approved",
+   "Marlon": "approved ['expected_response']",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-009-B",
+   "Jose": "approved",
+   "Marlon": "approved ['expected_response']",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-011-A",
+   "Jose": "in_review",
+   "Marlon": "approved",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-011-B",
+   "Jose": "approved ['expected_response', 'query']",
+   "Marlon": "approved",
+   "resuelto": "approved"
+  },
+  {
+   "id": "V2-TE-b77-015-A",
+   "Jose": "in_review",
+   "Marlon": "approved ['expected_response', 'gold_chunk_ids', 'required_steps', 'step_checks']",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-015-B",
+   "Jose": "in_review",
+   "Marlon": "approved ['expected_response', 'gold_chunk_ids', 'required_steps', 'step_checks']",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-016-A",
+   "Jose": "in_review",
+   "Marlon": "approved ['expected_response', 'gold_chunk_ids', 'required_steps', 'step_checks']",
+   "resuelto": "líder"
+  },
+  {
+   "id": "V2-TE-b77-016-B",
+   "Jose": "in_review",
+   "Marlon": "approved ['expected_response', 'gold_chunk_ids', 'required_steps', 'step_checks']",
+   "resuelto": "líder"
+  }
+ ]
+}
+escrito

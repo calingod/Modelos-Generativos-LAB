@@ -16,6 +16,7 @@ import argparse
 import collections
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -415,7 +416,24 @@ HOJAS_V2 = {"revision_test_v2": "dataset", "revision_train_muestra_v2": "dataset
             "revision_robustez_v2": "robustez"}
 
 
-def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs: dict[str, Path], escribir: bool) -> dict:
+_REMAP_CACHE: dict | None = None
+
+
+def _remap_old_ids(text: str) -> str:
+    """Las hojas de revisión citan los chunk_id de la versión de las guías vigente al exportarlas. Tras una revisión de
+    guías (data/corpus/revision_guias/remap_*.json, versión vieja -> nueva, mismo número de sección) se traducen."""
+    global _REMAP_CACHE
+    if _REMAP_CACHE is None:
+        _REMAP_CACHE = {}
+        for f in sorted((Path(__file__).resolve().parents[1] / "data" / "corpus" / "revision_guias").glob("remap_*.json")):
+            _REMAP_CACHE.update(json.loads(f.read_text(encoding="utf-8")))
+    if not _REMAP_CACHE:
+        return text
+    return re.sub(r"\bG\d{2}-v\d+-\d{3}[a-z]?\b", lambda m: _REMAP_CACHE.get(m.group(0), m.group(0)), text)
+
+
+def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs: dict[str, Path], escribir: bool,
+                   lider: str | None = None) -> dict:
     """Importa SOLO los archivos de `revisores` (sin exigir los de los demás). Por cada fila suya:
 
     - decisión = decision_1 o decision_2 según su rol (test) o decision_final (muestras y robustez);
@@ -426,6 +444,9 @@ def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs
       muestras y robustez: `approved` o `in_review` (un revisor basta, decisión del equipo).
     Cada revisión queda en `revisiones` (revisor, hoja, rol, decisión, comentario, campos corregidos, aplicada o no).
     Idempotente: reimportar al mismo revisor reemplaza su entrada y no pisa `expected_response_original`.
+    Test (12-12-2026, 10B): `approved` si dos revisores distintos aprobaron; si `lider` aprobó y el otro revisor dejó la fila
+    `in_review`, decide el líder (`resolucion_lider`) y queda `approved`. Los revisores se aplican en el orden dado, así que
+    el último (el líder) prevalece en los campos que ambos corrigieron. Las discrepancias se devuelven en el resumen.
     Si una fila tiene un error, no escribe nada. Devuelve un resumen."""
     from common import chunk_index, file_sha256
     corpus = set(chunk_index())
@@ -472,6 +493,7 @@ def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs
                 if not quien:
                     errors.append(f"{rid}: decisión sin nombre en revisor_{n}")
                     continue
+                d = {k: _remap_old_ids(v) if isinstance(v, str) else v for k, v in d.items()}
                 new, e = parse_corrections(d, r, corpus)
                 if dec == "approved" and new:
                     trial = dict(r, **new)
@@ -481,7 +503,7 @@ def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs
                 if e:
                     errors.append(f"{rid} ({fp.name}): " + " | ".join(e))
                     continue
-                entry = {"revisor": quien, "archivo": fp.name, "rol": rol, "decision": dec,
+                entry = {"revisor": quien, "revisor_id": nombre, "archivo": fp.name, "rol": rol, "decision": dec,
                          "comentario": (d.get("comentario") or "").strip(), "campos_corregidos": sorted(new),
                          "aplicada": dec == "approved"}
                 r["revisiones"] = [x for x in r.get("revisiones", []) if x.get("archivo") != fp.name] + [entry]
@@ -498,7 +520,17 @@ def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs
                     r["correcciones_propuestas"] = {"revisor": quien, **new}
                 aprobados = [x for x in r["revisiones"] if x["decision"] == "approved"]
                 if is_test:
-                    r["review_status"] = "in_review"  # el test exige dos revisores distintos con approved
+                    # el test exige dos revisores distintos con approved, o la decisión del líder ante una discrepancia
+                    rid_ = lambda x: x.get("revisor_id") or x["revisor"]  # noqa: E731
+                    otros = [x for x in r["revisiones"] if rid_(x) != lider]
+                    if len({rid_(x) for x in aprobados}) >= 2:
+                        r["review_status"] = "approved"
+                        r.pop("resolucion_lider", None)
+                    elif lider and any(rid_(x) == lider for x in aprobados) and any(x["decision"] != "approved" for x in otros):
+                        r["review_status"] = "approved"
+                        r["resolucion_lider"] = {"lider": lider, "motivo": "discrepancia entre revisores: decide el líder"}
+                    else:
+                        r["review_status"] = "in_review"
                 else:
                     r["review_status"] = dec
                 r["reviewer"] = " / ".join(dict.fromkeys(x["revisor"] for x in r["revisiones"])) or None
@@ -508,10 +540,21 @@ def import_parcial(revisores: list[str], por_dir: Path, review_dir: Path, inputs
     if errors:
         print("\n".join(errors))
         raise SystemExit(f"{len(errors)} errores: no se escribió nada.")
+    discrepancias = []
+    for k in data:
+        for r in data[k].values():
+            rv = [x for x in r.get("revisiones", []) if x.get("revisor_id") in revisores]
+            if len({x["revisor_id"] for x in rv}) >= 2:
+                decs = {x["revisor_id"]: (x["decision"], tuple(x["campos_corregidos"])) for x in rv}
+                if len(set(decs.values())) > 1:
+                    discrepancias.append({"id": r["id"], **{n: f"{d} {list(c) if c else ''}".strip() for n, (d, c) in decs.items()},
+                                          "resuelto": "líder" if r.get("resolucion_lider") else r["review_status"]})
     if escribir:
         for k, p in inputs.items():
             write_jsonl(p, data[k].values())
-    return {h: dict(c) for h, c in resumen.items()}
+    out = {h: dict(c) for h, c in resumen.items()}
+    out["discrepancias"] = discrepancias
+    return out
 
 
 def report_combination(disc: list[dict], avisos: list[str], path: str | None = None) -> None:
@@ -549,10 +592,11 @@ if __name__ == "__main__":
     ip.add_argument("--dataset", default="data/raw/dataset_v2.jsonl")
     ip.add_argument("--robustez", default="data/raw/robustez_v2.jsonl")
     ip.add_argument("--escribir", action="store_true", help="sin esta opción solo valida y resume (no escribe)")
+    ip.add_argument("--lider", default=None, help="revisor que decide las discrepancias del test (aplicar su archivo al final)")
     a = ap.parse_args()
     if a.cmd == "import-parcial":
         res = import_parcial([x.strip() for x in a.revisores.split(",")], Path(a.por_revisor), Path(a.review_dir),
-                             {"dataset": Path(a.dataset), "robustez": Path(a.robustez)}, a.escribir)
+                             {"dataset": Path(a.dataset), "robustez": Path(a.robustez)}, a.escribir, a.lider)
         print(json.dumps(res, ensure_ascii=False, indent=1))
         print("escrito" if a.escribir else "validación sin escribir (use --escribir)")
         raise SystemExit(0)

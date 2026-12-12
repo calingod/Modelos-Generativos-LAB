@@ -1,0 +1,1060 @@
+{
+ "etiqueta": "antes",
+ "n_chunks": 107,
+ "configs": {
+  "dense_k6": {
+   "frases760": {
+    "guia": 0.946,
+    "seccion": 0.762
+   },
+   "por_familia": {
+    "cajeros_efectivo": {
+     "guia": 0.9,
+     "seccion": 0.672
+    },
+    "cuenta_identidad": {
+     "guia": 0.944,
+     "seccion": 0.856
+    },
+    "monedas_tipo_cambio": {
+     "guia": 0.983,
+     "seccion": 0.792
+    },
+    "obtencion_tarjeta": {
+     "guia": 0.967,
+     "seccion": 0.639
+    },
+    "pagos_cargos": {
+     "guia": 0.971,
+     "seccion": 0.814
+    },
+    "problemas_uso_tarjeta": {
+     "guia": 1.0,
+     "seccion": 0.967
+    },
+    "recargas": {
+     "guia": 0.936,
+     "seccion": 0.741
+    },
+    "seguridad_fraude": {
+     "guia": 0.983,
+     "seccion": 0.742
+    },
+    "tarjetas_virtuales_pago_movil": {
+     "guia": 0.98,
+     "seccion": 0.97
+    },
+    "transferencias": {
+     "guia": 0.864,
+     "seccion": 0.609
+    }
+   },
+   "por_intent": {
+    "Refund_not_showing_up": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "activate_my_card": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "age_limit": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "apple_pay_or_google_pay": {
+     "guia": 1.0,
+     "seccion": 0.95
+    },
+    "atm_support": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "automatic_top_up": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "balance_not_updated_after_bank_transfer": {
+     "guia": 1.0,
+     "seccion": 0.4
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "beneficiary_not_allowed": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "cancel_transfer": {
+     "guia": 0.8,
+     "seccion": 0.8
+    },
+    "card_about_to_expire": {
+     "guia": 1.0,
+     "seccion": 0.4
+    },
+    "card_acceptance": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "card_arrival": {
+     "guia": 0.9,
+     "seccion": 0.65
+    },
+    "card_delivery_estimate": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "card_linking": {
+     "guia": 1.0,
+     "seccion": 0.2
+    },
+    "card_not_working": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "card_payment_fee_charged": {
+     "guia": 1.0,
+     "seccion": 0.3
+    },
+    "card_payment_not_recognised": {
+     "guia": 0.9,
+     "seccion": 0.4
+    },
+    "card_payment_wrong_exchange_rate": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "card_swallowed": {
+     "guia": 0.8,
+     "seccion": 0.567
+    },
+    "cash_withdrawal_charge": {
+     "guia": 0.9,
+     "seccion": 0.6
+    },
+    "cash_withdrawal_not_recognised": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "change_pin": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "compromised_card": {
+     "guia": 1.0,
+     "seccion": 0.45
+    },
+    "contactless_not_working": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "country_support": {
+     "guia": 0.6,
+     "seccion": 0.3
+    },
+    "declined_card_payment": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "declined_cash_withdrawal": {
+     "guia": 0.8,
+     "seccion": 0.5
+    },
+    "declined_transfer": {
+     "guia": 0.6,
+     "seccion": 0.35
+    },
+    "direct_debit_payment_not_recognised": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "disposable_card_limits": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "edit_personal_details": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "exchange_charge": {
+     "guia": 1.0,
+     "seccion": 0.5
+    },
+    "exchange_rate": {
+     "guia": 1.0,
+     "seccion": 0.75
+    },
+    "exchange_via_app": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "extra_charge_on_statement": {
+     "guia": 0.9,
+     "seccion": 0.8
+    },
+    "failed_transfer": {
+     "guia": 1.0,
+     "seccion": 0.85
+    },
+    "fiat_currency_support": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "get_disposable_virtual_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "get_physical_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "getting_spare_card": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "getting_virtual_card": {
+     "guia": 0.9,
+     "seccion": 0.9
+    },
+    "lost_or_stolen_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "lost_or_stolen_phone": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "order_physical_card": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "passcode_forgotten": {
+     "guia": 0.9,
+     "seccion": 0.7
+    },
+    "pending_card_payment": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "pending_cash_withdrawal": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "pending_top_up": {
+     "guia": 1.0,
+     "seccion": 0.5
+    },
+    "pending_transfer": {
+     "guia": 1.0,
+     "seccion": 0.625
+    },
+    "pin_blocked": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "receiving_money": {
+     "guia": 0.8,
+     "seccion": 0.7
+    },
+    "request_refund": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "reverted_card_payment?": {
+     "guia": 0.9,
+     "seccion": 0.8
+    },
+    "supported_cards_and_currencies": {
+     "guia": 0.9,
+     "seccion": 0.5
+    },
+    "terminate_account": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_by_bank_transfer_charge": {
+     "guia": 0.7,
+     "seccion": 0.6
+    },
+    "top_up_by_card_charge": {
+     "guia": 0.8,
+     "seccion": 0.6
+    },
+    "top_up_by_cash_or_cheque": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "top_up_failed": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_limits": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_reverted": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "topping_up_by_card": {
+     "guia": 0.9,
+     "seccion": 0.45
+    },
+    "transaction_charged_twice": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "transfer_fee_charged": {
+     "guia": 0.8,
+     "seccion": 0.5
+    },
+    "transfer_into_account": {
+     "guia": 0.7,
+     "seccion": 0.75
+    },
+    "transfer_not_received_by_recipient": {
+     "guia": 0.9,
+     "seccion": 0.125
+    },
+    "transfer_timing": {
+     "guia": 0.9,
+     "seccion": 0.7
+    },
+    "unable_to_verify_identity": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "verify_my_identity": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "verify_source_of_funds": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "virtual_card_not_working": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "visa_or_mastercard": {
+     "guia": 0.8,
+     "seccion": 0.0
+    },
+    "why_verify_identity": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "wrong_amount_of_cash_received": {
+     "guia": 0.9,
+     "seccion": 0.567
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+     "guia": 0.9,
+     "seccion": 0.7
+    }
+   },
+   "control_minimo_ok": 4,
+   "control_n": 11,
+   "control_recall": 0.551,
+   "control": [
+    {
+     "id": "CTRL-01-pin-luego-cajero",
+     "recall": 0.333,
+     "minimo_ok": false,
+     "got": [
+      "G01-v2-002",
+      "G06-v2-002",
+      "G02-v2-002",
+      "G01-v2-005",
+      "G10-v2-007",
+      "G13-v2-009"
+     ]
+    },
+    {
+     "id": "CTRL-02-cajero-tarjeta-y-efectivo",
+     "recall": 0.2,
+     "minimo_ok": false,
+     "got": [
+      "G02-v2-002",
+      "G06-v2-002",
+      "G13-v2-009",
+      "G02-v2-001",
+      "G06-v2-005",
+      "G10-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-03-prestamo",
+     "recall": 0.0,
+     "minimo_ok": false,
+     "got": [
+      "G15-v2-007",
+      "G08-v1-002",
+      "G08-v1-007",
+      "G13-v2-007",
+      "G04-v1-003",
+      "G13-v2-005"
+     ]
+    },
+    {
+     "id": "CTRL-04-pin-compartido",
+     "recall": 0.5,
+     "minimo_ok": false,
+     "got": [
+      "G09-v1-006",
+      "G09-v1-002",
+      "G09-v1-007",
+      "G08-v1-006",
+      "G09-v1-004",
+      "G01-v2-005"
+     ]
+    },
+    {
+     "id": "CTRL-05-apple-pay",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G13-v2-004",
+      "G12-v2-006",
+      "G13-v2-002",
+      "G12-v2-001",
+      "G11-v2-005",
+      "G13-v2-003"
+     ]
+    },
+    {
+     "id": "CTRL-06-transferencia-y-recarga",
+     "recall": 0.25,
+     "minimo_ok": false,
+     "got": [
+      "G03-v1-003",
+      "G13-v2-008",
+      "G13-v2-007",
+      "G07-v1-008",
+      "G13-v2-009",
+      "G07-v1-006"
+     ]
+    },
+    {
+     "id": "CTRL-07-cambio-de-tema",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G14-v2-003",
+      "G14-v2-005",
+      "G14-v2-001",
+      "G07-v1-007",
+      "G14-v2-002",
+      "G11-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-08-seguimiento-cuanto-demora",
+     "recall": 0.0,
+     "minimo_ok": false,
+     "got": [
+      "G15-v2-004",
+      "G02-v2-004",
+      "G14-v2-008",
+      "G09-v1-002",
+      "G11-v2-006",
+      "G08-v1-004"
+     ]
+    },
+    {
+     "id": "CTRL-09-vaga",
+     "recall": 1.0,
+     "minimo_ok": null,
+     "got": [
+      "G09-v1-002",
+      "G09-v1-003",
+      "G04-v1-004",
+      "G08-v1-005",
+      "G10-v2-002",
+      "G13-v2-009"
+     ]
+    },
+    {
+     "id": "CTRL-10-tarjeta-y-cvv",
+     "recall": 0.333,
+     "minimo_ok": false,
+     "got": [
+      "G10-v2-003",
+      "G04-v1-004",
+      "G09-v1-003",
+      "G10-v2-002",
+      "G09-v1-002",
+      "G10-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-11-seguro-fuera-cobertura",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G04-v1-003",
+      "G04-v1-004",
+      "G05-v2-003",
+      "G04-v1-002",
+      "G10-v2-004",
+      "G05-v2-004"
+     ]
+    },
+    {
+     "id": "CTRL-12-seguimiento-otro-banco",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G01-v2-004",
+      "G01-v2-005",
+      "G01-v2-001",
+      "G10-v2-006",
+      "G13-v2-009",
+      "G11-v2-008"
+     ]
+    }
+   ]
+  },
+  "multi_k8_anclas": {
+   "frases760": {
+    "guia": 0.961,
+    "seccion": 0.796
+   },
+   "por_familia": {
+    "cajeros_efectivo": {
+     "guia": 0.933,
+     "seccion": 0.706
+    },
+    "cuenta_identidad": {
+     "guia": 0.956,
+     "seccion": 0.867
+    },
+    "monedas_tipo_cambio": {
+     "guia": 0.967,
+     "seccion": 0.889
+    },
+    "obtencion_tarjeta": {
+     "guia": 0.989,
+     "seccion": 0.661
+    },
+    "pagos_cargos": {
+     "guia": 0.957,
+     "seccion": 0.829
+    },
+    "problemas_uso_tarjeta": {
+     "guia": 1.0,
+     "seccion": 0.967
+    },
+    "recargas": {
+     "guia": 0.945,
+     "seccion": 0.773
+    },
+    "seguridad_fraude": {
+     "guia": 0.983,
+     "seccion": 0.75
+    },
+    "tarjetas_virtuales_pago_movil": {
+     "guia": 1.0,
+     "seccion": 0.98
+    },
+    "transferencias": {
+     "guia": 0.918,
+     "seccion": 0.695
+    }
+   },
+   "por_intent": {
+    "Refund_not_showing_up": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "activate_my_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "age_limit": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "apple_pay_or_google_pay": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "atm_support": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "automatic_top_up": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "balance_not_updated_after_bank_transfer": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "balance_not_updated_after_cheque_or_cash_deposit": {
+     "guia": 0.9,
+     "seccion": 0.8
+    },
+    "beneficiary_not_allowed": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "cancel_transfer": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "card_about_to_expire": {
+     "guia": 1.0,
+     "seccion": 0.4
+    },
+    "card_acceptance": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "card_arrival": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "card_delivery_estimate": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "card_linking": {
+     "guia": 1.0,
+     "seccion": 0.2
+    },
+    "card_not_working": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "card_payment_fee_charged": {
+     "guia": 1.0,
+     "seccion": 0.4
+    },
+    "card_payment_not_recognised": {
+     "guia": 0.9,
+     "seccion": 0.4
+    },
+    "card_payment_wrong_exchange_rate": {
+     "guia": 1.0,
+     "seccion": 0.95
+    },
+    "card_swallowed": {
+     "guia": 0.8,
+     "seccion": 0.6
+    },
+    "cash_withdrawal_charge": {
+     "guia": 0.9,
+     "seccion": 0.6
+    },
+    "cash_withdrawal_not_recognised": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "change_pin": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "compromised_card": {
+     "guia": 1.0,
+     "seccion": 0.5
+    },
+    "contactless_not_working": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "country_support": {
+     "guia": 0.7,
+     "seccion": 0.3
+    },
+    "declined_card_payment": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "declined_cash_withdrawal": {
+     "guia": 0.9,
+     "seccion": 0.65
+    },
+    "declined_transfer": {
+     "guia": 0.7,
+     "seccion": 0.45
+    },
+    "direct_debit_payment_not_recognised": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "disposable_card_limits": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "edit_personal_details": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "exchange_charge": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "exchange_rate": {
+     "guia": 1.0,
+     "seccion": 0.85
+    },
+    "exchange_via_app": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "extra_charge_on_statement": {
+     "guia": 0.8,
+     "seccion": 0.8
+    },
+    "failed_transfer": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "fiat_currency_support": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "get_disposable_virtual_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "get_physical_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "getting_spare_card": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "getting_virtual_card": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "lost_or_stolen_card": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "lost_or_stolen_phone": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "order_physical_card": {
+     "guia": 1.0,
+     "seccion": 0.85
+    },
+    "passcode_forgotten": {
+     "guia": 0.9,
+     "seccion": 0.8
+    },
+    "pending_card_payment": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "pending_cash_withdrawal": {
+     "guia": 1.0,
+     "seccion": 0.75
+    },
+    "pending_top_up": {
+     "guia": 1.0,
+     "seccion": 0.5
+    },
+    "pending_transfer": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "pin_blocked": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "receiving_money": {
+     "guia": 0.8,
+     "seccion": 0.7
+    },
+    "request_refund": {
+     "guia": 1.0,
+     "seccion": 0.8
+    },
+    "reverted_card_payment?": {
+     "guia": 0.9,
+     "seccion": 0.8
+    },
+    "supported_cards_and_currencies": {
+     "guia": 0.9,
+     "seccion": 0.6
+    },
+    "terminate_account": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_by_bank_transfer_charge": {
+     "guia": 0.7,
+     "seccion": 0.7
+    },
+    "top_up_by_card_charge": {
+     "guia": 0.9,
+     "seccion": 0.7
+    },
+    "top_up_by_cash_or_cheque": {
+     "guia": 1.0,
+     "seccion": 0.9
+    },
+    "top_up_failed": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_limits": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "top_up_reverted": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "topping_up_by_card": {
+     "guia": 1.0,
+     "seccion": 0.6
+    },
+    "transaction_charged_twice": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "transfer_fee_charged": {
+     "guia": 0.8,
+     "seccion": 0.5
+    },
+    "transfer_into_account": {
+     "guia": 1.0,
+     "seccion": 0.95
+    },
+    "transfer_not_received_by_recipient": {
+     "guia": 0.9,
+     "seccion": 0.275
+    },
+    "transfer_timing": {
+     "guia": 0.9,
+     "seccion": 0.767
+    },
+    "unable_to_verify_identity": {
+     "guia": 1.0,
+     "seccion": 0.7
+    },
+    "verify_my_identity": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "verify_source_of_funds": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "virtual_card_not_working": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "visa_or_mastercard": {
+     "guia": 0.9,
+     "seccion": 0.0
+    },
+    "why_verify_identity": {
+     "guia": 1.0,
+     "seccion": 1.0
+    },
+    "wrong_amount_of_cash_received": {
+     "guia": 1.0,
+     "seccion": 0.633
+    },
+    "wrong_exchange_rate_for_cash_withdrawal": {
+     "guia": 0.8,
+     "seccion": 0.733
+    }
+   },
+   "control_minimo_ok": 10,
+   "control_n": 11,
+   "control_recall": 0.858,
+   "control": [
+    {
+     "id": "CTRL-01-pin-luego-cajero",
+     "recall": 0.333,
+     "minimo_ok": false,
+     "got": [
+      "G01-v2-002",
+      "G06-v2-002",
+      "G02-v2-002",
+      "G01-v2-005",
+      "G10-v2-007",
+      "G13-v2-009",
+      "G10-v2-002",
+      "G10-v2-006"
+     ]
+    },
+    {
+     "id": "CTRL-02-cajero-tarjeta-y-efectivo",
+     "recall": 0.8,
+     "minimo_ok": true,
+     "got": [
+      "G01-v2-003",
+      "G10-v2-003",
+      "G02-v2-002",
+      "G01-v2-001",
+      "G10-v2-007",
+      "G02-v2-004",
+      "G06-v2-002",
+      "G13-v2-009"
+     ]
+    },
+    {
+     "id": "CTRL-03-prestamo",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G15-v2-007",
+      "G08-v1-002",
+      "G08-v1-007",
+      "G13-v2-007",
+      "G04-v1-003",
+      "G13-v2-005",
+      "G04-v1-002",
+      "G05-v2-003"
+     ]
+    },
+    {
+     "id": "CTRL-04-pin-compartido",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G09-v1-006",
+      "G09-v1-002",
+      "G09-v1-007",
+      "G08-v1-006",
+      "G09-v1-004",
+      "G01-v2-005",
+      "G08-v1-001",
+      "G04-v1-002"
+     ]
+    },
+    {
+     "id": "CTRL-05-apple-pay",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G13-v2-004",
+      "G12-v2-006",
+      "G13-v2-002",
+      "G12-v2-001",
+      "G11-v2-005",
+      "G13-v2-003",
+      "G11-v2-001",
+      "G13-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-06-transferencia-y-recarga",
+     "recall": 0.5,
+     "minimo_ok": true,
+     "got": [
+      "G03-v1-003",
+      "G13-v2-007",
+      "G03-v1-004",
+      "G13-v2-003",
+      "G13-v2-008",
+      "G07-v1-008",
+      "G13-v2-006",
+      "G03-v1-002"
+     ]
+    },
+    {
+     "id": "CTRL-07-cambio-de-tema",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G14-v2-003",
+      "G14-v2-005",
+      "G14-v2-001",
+      "G07-v1-007",
+      "G14-v2-002",
+      "G11-v2-007",
+      "G14-v2-004",
+      "G07-v1-009"
+     ]
+    },
+    {
+     "id": "CTRL-08-seguimiento-cuanto-demora",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G03-v1-004",
+      "G03-v1-003",
+      "G07-v1-008",
+      "G07-v1-002",
+      "G07-v1-006",
+      "G03-v1-006",
+      "G07-v1-005",
+      "G03-v1-002"
+     ]
+    },
+    {
+     "id": "CTRL-09-vaga",
+     "recall": 1.0,
+     "minimo_ok": null,
+     "got": [
+      "G09-v1-002",
+      "G09-v1-003",
+      "G04-v1-004",
+      "G08-v1-005",
+      "G10-v2-002",
+      "G13-v2-009",
+      "G08-v1-004",
+      "G10-v2-004"
+     ]
+    },
+    {
+     "id": "CTRL-10-tarjeta-y-cvv",
+     "recall": 0.667,
+     "minimo_ok": true,
+     "got": [
+      "G10-v2-003",
+      "G04-v1-002",
+      "G10-v2-002",
+      "G09-v1-003",
+      "G04-v1-004",
+      "G07-v1-003",
+      "G10-v2-008",
+      "G10-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-11-seguro-fuera-cobertura",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G04-v1-003",
+      "G04-v1-004",
+      "G05-v2-003",
+      "G04-v1-002",
+      "G10-v2-004",
+      "G05-v2-004",
+      "G14-v2-008",
+      "G15-v2-007"
+     ]
+    },
+    {
+     "id": "CTRL-12-seguimiento-otro-banco",
+     "recall": 1.0,
+     "minimo_ok": true,
+     "got": [
+      "G01-v2-002",
+      "G01-v2-004",
+      "G10-v2-002",
+      "G01-v2-005",
+      "G13-v2-009",
+      "G01-v2-001",
+      "G11-v2-008",
+      "G10-v2-006"
+     ]
+    }
+   ]
+  }
+ }
+}

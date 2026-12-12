@@ -53,7 +53,15 @@ def resolve_revision(model_id: str, revision: str | None, local: bool) -> str | 
     if local or not revision:
         return revision
     from huggingface_hub import HfApi
-    info = HfApi().model_info(model_id, revision=revision)
+    try:
+        info = HfApi().model_info(model_id, revision=revision)
+    except Exception as e:  # HF_HUB_OFFLINE=1 o sin red (12-12-2026): se verifica la misma revisión en la caché local
+        from huggingface_hub import try_to_load_from_cache
+        cached = try_to_load_from_cache(model_id, "config.json", revision=revision)
+        if len(revision) == 40 and isinstance(cached, str):
+            print(f"[revisión] Hub no disponible ({type(e).__name__}); {revision} encontrada en la caché local")
+            return revision
+        raise SystemExit(f"No se pudo verificar la revisión {revision} ni en el Hub ni en la caché: {e}")
     if not info.sha.startswith(revision[:7]):
         raise SystemExit(f"La revisión {revision} resolvió a {info.sha}; revise la configuración.")
     return info.sha

@@ -231,7 +231,7 @@ def validate(r: dict) -> tuple[list[str], list[str]]:
             errs.append("evidencia vacía/irrelevante con citas")
         if "asesor" not in t:
             errs.append("evidencia vacía/irrelevante sin oferta de asesor")
-    elif not cites and not (r.get("context_source") == "retrieved_k6" and r["expected_action"] == "derivar" and "asesor" in t):
+    elif not cites and not (r.get("context_source") in ("retrieved_k6", "retrieved_multi_k8") and r["expected_action"] == "derivar" and "asesor" in t):
         errs.append("sin citas")
     words = len(resp.split())
     lim = 260 if r["tipo_caso"].startswith("combinado") else 180
@@ -288,7 +288,7 @@ def validate(r: dict) -> tuple[list[str], list[str]]:
             for p in pats:
                 if not re.search(p, t):
                     errs.append(f"no pasa su propio step_check «{p}» ({step})")
-    if r.get("context_source") == "retrieved_k6" and (r.get("gold_en_contexts") or 0) < 1 and "asesor" not in t:
+    if r.get("context_source") in ("retrieved_k6", "retrieved_multi_k8") and (r.get("gold_en_contexts") or 0) < 1 and "asesor" not in t:
         warns.append("retrieved con gold incompleto y sin mención de asesor")
     if resp.startswith(("Entiendo", "Usted describe", "Tú describes")):
         warns.append("apertura de plantilla")

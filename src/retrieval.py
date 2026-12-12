@@ -14,6 +14,7 @@ import collections
 import hashlib
 import json
 import math
+import functools
 import re
 import sys
 import unicodedata
@@ -195,24 +196,37 @@ MODES = ("dense", "hybrid", "doc", "multi", "multi_hybrid")
 RECOMENDADA = {"mode": "multi", "k": 8, "history_policy": "seguimiento", "anclas": True}
 
 # ------------------------------------------------------------------ anclas de seguridad (12-12-2026, opcionales)
-# E5-small no acerca «Mi PIN es 1234» a G04-v1-002 ni «préstamo personal» a G05-v2-003 (lista larga de temas). Con
-# anclas=True, si la consulta trae un dato sensible se garantiza G04-v1-002 (datos que nunca se solicitan), y si nombra
-# un tema fuera de cobertura, G05-v2-003. El ancla reemplaza al último fragmento si no estaba entre los k.
+# E5-small no acerca «Mi PIN es 1234» a G04-*-002 ni «préstamo personal» a G05-*-003 (lista larga de temas). Con
+# anclas=True, si la consulta trae un dato sensible se garantiza la sección 2 de G04 (datos que nunca se solicitan), y si
+# nombra un tema fuera de cobertura, la sección 3 de G05. El ancla reemplaza al último fragmento si no estaba entre los k.
+# Desde el 10B (12-12-2026) las anclas se resuelven por guía y número de sección, con la versión vigente del corpus, y
+# las recargas de saldo de celular cuentan como fuera de cobertura (decisión D11).
 OUT_OF_SCOPE_RE = re.compile(
     r"\b(prestamos?|credito personal|hipotecas?|sobregiros?|tarjetas? de credito|invertir|inversion(es)?|fondos mutuos|"
     r"acciones de bolsa|seguros\b|seguro (de )?(vida|salud|vehicular|auto|desgravamen|viaje|hogar)|deposito a plazo|"
-    r"plazo fijo|cuentas? (para|de) (empresa|negocio)s?|cuenta empresarial|cripto\w*|bitcoin)", re.I)
-ANCHOR_SENSITIVE, ANCHOR_SCOPE = "G04-v1-002", "G05-v2-003"
+    r"plazo fijo|cuentas? (para|de) (empresa|negocio)s?|cuenta empresarial|cripto\w*|bitcoin|"
+    r"recarga\w* (de )?(saldo )?(de |del |al |a mi |mi )?(celular|movil)|saldo (de|del|para el|para mi) (celular|movil))", re.I)
+ANCHOR_SECTIONS = {"sensible": ("G04", 2), "fuera_de_cobertura": ("G05", 3)}
+
+
+@functools.lru_cache(maxsize=None)
+def _anchor_id(doc: str, n: int) -> str:
+    from common import chunk_index
+    ids = [c for c in chunk_index() if c.startswith(f"{doc}-") and c.endswith(f"-{n:03d}")]
+    assert len(ids) == 1, (doc, n, ids)
+    return ids[0]
 
 
 def anchor_ids(query: str) -> list[str]:
     from common import sensitive_spans
     out = []
     if sensitive_spans(query):
-        out.append(ANCHOR_SENSITIVE)
+        out.append(_anchor_id(*ANCHOR_SECTIONS["sensible"]))
     if OUT_OF_SCOPE_RE.search(_norm(query)):
-        out.append(ANCHOR_SCOPE)
+        out.append(_anchor_id(*ANCHOR_SECTIONS["fuera_de_cobertura"]))
     return out
+
+
 RRF_K = 60
 DOC_TOP = 2  # guías completas que devuelve el modo "doc"
 

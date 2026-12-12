@@ -9,7 +9,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from common import build_messages, cited_ids, load_corpus_chunks, read_jsonl  # noqa: E402
+from common import write_jsonl, build_messages, cited_ids, load_corpus_chunks, read_jsonl  # noqa: E402
 from train_qlora import IGNORE, Collator, apply_length_policy, encode_with_mask  # noqa: E402
 
 TINY = ROOT / "tests" / "tmp" / "tiny_qwen2"
@@ -18,21 +18,23 @@ TINY = ROOT / "tests" / "tmp" / "tiny_qwen2"
 def test_corpus_ids():
     ch = load_corpus_chunks()
     ids = [c["chunk_id"] for c in ch]
-    # Corpus v2 ajustado (28-11-2026): 15 guías, 107 fragmentos. Una sola versión indexada por guía; toda versión
-    # anterior está en data/archive/corpus/. G03, G04, G07, G08 y G09 siguen en v1; las demás en v2.
+    # Corpus revisado (10B, 12-12-2026): 15 guías, 107 fragmentos. Una sola versión indexada por guía; toda versión
+    # anterior está en data/archive/corpus/. G06 sigue en v2; G03, G04, G07, G08 y G09 pasan a v2; las demás a v3.
     assert len(ids) == len(set(ids)) == 107, len(ids)
     assert all(c["entity"] == "Fintech ficticia" and c["source"] == "guia_academica_ficticia" for c in ch)
     vers = {}
     for c in ch:
         vers.setdefault(c["document_id"], set()).add(c["version"])
     assert all(len(v) == 1 for v in vers.values()), vers  # nunca dos versiones de la misma guía
-    assert {d for d, v in vers.items() if v == {"v1"}} == {"G03", "G04", "G07", "G08", "G09"}, vers
+    assert {d for d, v in vers.items() if v == {"v2"}} == {"G03", "G04", "G06", "G07", "G08", "G09"}, vers
+    assert {d for d, v in vers.items() if v == {"v3"}} == {"G01", "G02", "G05", "G10", "G11", "G12", "G13", "G14", "G15"}
     assert all(c["file"] != "REVISION_GUIAS.md" for c in ch)  # la hoja de revisión no es una guía
     archived = {p.name for p in (ROOT / "data" / "archive" / "corpus").glob("*.md")}
-    assert {"G01_tarjeta_retenida.md", "G02_retiro_sin_efectivo.md", "G05_alcance_asistente.md"} <= archived
-    # G03 y G04 no cambiaron: conservan sus chunk_ids v1
+    assert {"G01_tarjeta_retenida.md", "G02_retiro_sin_efectivo.md", "G05_alcance_asistente.md",
+            "G03_transferencia_pendiente.md", "G01_tarjeta_retenida_v2.md", "G13_recargas_v2.md"} <= archived
+    # la versión sube por guía y conserva el número de sección (G03-v1-004 -> G03-v2-004)
     assert [i for i in ids if i[:3] in ("G03", "G04")] == (
-        [f"G03-v1-{i:03d}" for i in range(1, 8)] + [f"G04-v1-{i:03d}" for i in range(1, 5)])
+        [f"G03-v2-{i:03d}" for i in range(1, 8)] + [f"G04-v2-{i:03d}" for i in range(1, 5)])
 
 
 def test_prepare_data_excludes_independent_test_and_archive():
@@ -244,7 +246,9 @@ def test_history_policy_multi_and_anchors():
     cl = split_clauses("El cajero se quedó con mi tarjeta y me descontó S/ 200, pero nunca salió el efectivo.")
     assert len(cl) >= 2 and "S/ 200" in " ".join(cl)
     assert split_clauses("Perdí mi tarjeta y PIN") == ["Perdí mi tarjeta y PIN"]  # «y» entre sustantivos no parte
-    assert anchor_ids("Mi PIN es 1234") == ["G04-v1-002"] and anchor_ids("Quiero un préstamo") == ["G05-v2-003"]
+    assert anchor_ids("Mi PIN es 1234") == ["G04-v2-002"] and anchor_ids("Quiero un préstamo") == ["G05-v3-003"]
+    assert anchor_ids("quiero hacer una recarga de celular") == ["G05-v3-003"]           # D11
+    assert anchor_ids("recargar mi cuenta desde el celular") == []
     assert anchor_ids("¿Estoy seguro de que me cobraron?") == []                  # «seguro» adjetivo no es fuera de cobertura
 
     d = ROOT / "tests" / "tmp" / "chroma_hash"
@@ -260,7 +264,7 @@ def test_history_policy_multi_and_anchors():
         for lst in per:  # al menos 2 fragmentos de cada cláusula (sus 2 primeros)
             assert all(c["chunk_id"] in ids for c in lst[:2]), (k, ids)
     a = R.search("Mi PIN es 1234, ¿me ayudas?", k=4, anclas=True)
-    assert len(a) == 4 and "G04-v1-002" in [c["chunk_id"] for c in a]
+    assert len(a) == 4 and "G04-v2-002" in [c["chunk_id"] for c in a]
     R.search(q, h, k=4)
     assert R.last_query == q
 
@@ -283,8 +287,12 @@ def test_import_parcial_idempotente():
     d = ROOT / "tests" / "tmp" / "import_parcial"
     d.mkdir(parents=True, exist_ok=True)
     inputs = {"dataset": d / "dataset_v2.jsonl", "robustez": d / "robustez_v2.jsonl"}
-    shutil.copy(src / "dataset_v2.jsonl", inputs["dataset"])
-    shutil.copy(src / "robustez_v2.jsonl", inputs["robustez"])
+    # 10B: el archivo previo tiene los chunk_id viejos; se remapea como los datos reales (aplicar_10b.py remap)
+    import json as _json
+    from aplicar_10b import REMAP, _sub_ids
+    m = _json.loads(REMAP.read_text(encoding="utf-8")) if REMAP.exists() else {}
+    for k, f in (("dataset", "dataset_v2.jsonl"), ("robustez", "robustez_v2.jsonl")):
+        write_jsonl(inputs[k], [_sub_ids(r, m) for r in read_jsonl(src / f)])
     pd, rd = ROOT / "data" / "review" / "por_revisor", ROOT / "data" / "review"
     h0 = file_sha256(inputs["dataset"])
     import_parcial(["Jose"], pd, rd, inputs, escribir=False)

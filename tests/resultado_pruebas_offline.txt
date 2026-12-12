@@ -1,4 +1,4 @@
-# 12-12-2026 · tests/test_offline.py --skip=test_splits_no_leak_and_citations (esa prueba lee test.jsonl; la fuga la verificó prepare_data.py: 0)
+# 12-12-2026 (10B, corpus revisado) · tests/test_offline.py --skip=test_splits_no_leak_and_citations (esa prueba lee test.jsonl; la fuga la verificó prepare_data.py: 0). Ejecutadas en CPU (CUDA_VISIBLE_DEVICES vacío) durante el entrenamiento.
 OK   test_corpus_ids
 OK   test_prepare_data_excludes_independent_test_and_archive
 OK   test_mask_is_exactly_response
