@@ -5,25 +5,33 @@ Qwen/Qwen2.5-1.5B-Instruct (revisión `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`
 + RAG con intfloat/multilingual-e5-small (`614241f6…`) y Chroma. **README.md tiene el estado real y las decisiones de diseño: léelo primero.**
 `PROMPTS_PENDIENTES.md` (local, sin versionar) tiene los próximos pasos del equipo.
 
-## Estado (12-12-2026)
-- Corpus v2: **15 guías ficticias, 107 fragmentos** (`data/corpus/`; versiones anteriores en `data/archive/corpus/`). Guías sin revisar.
-- Dataset v2/v3: 545 train / 108 validation / 150 test (75 escenarios × 2) + 20 robustez. Respuestas redactadas por Claude.
-  Revisión humana **parcial**: solo José (R2). Test: 76 filas `in_review` con un revisor y 74 `draft`; ninguna con los dos
-  revisores. Train: 36 `approved`; validation: 9; robustez: 3. El resto, `draft`. **No describirlo como revisado.**
-- Adaptador de la demo: `artifacts/adapter/qwen15b_qlora_v3_borrador` (datos `draft`, no es el final). El test NO se usó.
+## Estado (12-12-2026, después del prompt 10B-hoy)
+- Corpus revisado: **15 guías, 107 fragmentos**. Revisión de José (R2) y Marlon (R1) aplicada con las decisiones D1–D11
+  (`data/corpus/revision_guias/Marlon.md`; registro en `aplicacion_10b.md`). 14 guías subieron de versión (G06 sigue en v2;
+  G03, G04, G07, G08 y G09 en v2; las demás en v3). Las anteriores están en `data/archive/corpus/`; el remapeo de ids está en
+  `revision_guias/remap_10b.json`.
+- Dataset: 545 train / 108 validation / 150 test + 20 robustez. Revisión humana **parcial**:
+  - test: 38 filas `approved` (dos revisores, José y Marlon; 7 resueltas por el líder), 74 `in_review` (un revisor) y 38
+    `draft`. **Faltan 112 segundas revisiones: no evaluar en test hasta completarlas.**
+  - train: 36 `approved`; validation: 9; robustez: 3. El resto, `draft`. **No describirlo como revisado.**
+- Contextos de train/validation recuperados con `RECOMENDADA` (multi k=8 + anclas); 11 % con evidencia incompleta.
+  Hashes de los datos congelados para el v3 final: `artifacts/evaluation/guias_10b/hashes_datos_corpus.sha256`.
+- Adaptador final: `artifacts/adapter/qwen15b_qlora_v3_final` (`configs/train_qlora_v3_final.yaml`, mismos
+  hiperparámetros que el v3). El v3 borrador queda como referencia. **El test NO se usó.**
 - Buscador recomendado (predeterminado en app, evaluate y run_control): `retrieval.RECOMENDADA` = multi, k=8, historial
-  «seguimiento», anclas de seguridad.
+  «seguimiento», anclas (resueltas por guía y sección: G04 sección 2 y G05 sección 3).
 
 ## Estructura
 - `src/common.py` — formato único de prompt (sistema + evidencia + historial + consulta), corpus, filtro de datos sensibles.
 - Datos: `src/build_dataset_v2.py` → `src/finalize_dataset_v2.py` (lotes de `data/raw/respuestas_v2/`) → `data/raw/dataset_v2.jsonl`;
   `src/build_robustez_v2.py` → `data/raw/robustez_v2.jsonl`; `src/prepare_data.py` → `data/processed/` + `data/manifest.json`.
   **`dataset_v2.jsonl` ya lleva revisiones humanas**: `finalize_dataset_v2.py` se niega a sobrescribirlo (usa `--forzar` solo a sabiendas).
-- Revisión: `src/review.py` (`import-parcial --revisores X` para importar por revisor; `import-v2`, `split-v2`),
-  `src/propagar_revision.py` (correcciones evidentes propagadas), hojas en `data/review/` y `data/review/por_revisor/`.
-- Entrenamiento: `src/train_qlora.py` + `configs/train_qlora_v3.yaml` (v1 y v2 en `configs/`).
-- `src/inference.py` (carga NF4, `load_merged` solo demo, `generate_stream`) · `src/retrieval.py` (E5 + Chroma; modos dense,
-  hybrid, doc, multi, multi_hybrid; política de historial; anclas) · `src/evaluate.py` (A/B) · `src/app.py` (Gradio, streaming)
+- Revisión: `src/review.py` (`import-parcial --revisores Jose,Marlon --lider Marlon`: el último revisor prevalece; traduce
+  ids viejos de las hojas con `remap_*.json`), `src/propagar_revision.py` (10A), `src/aplicar_10b.py` (pasos del 10B),
+  `src/versionar_guias_10b.py` (versiones de guías). Hojas en `data/review/` y `data/review/por_revisor/`.
+- Entrenamiento: `src/train_qlora.py` + `configs/train_qlora_v3_final.yaml` (v1, v2 y v3 borrador en `configs/`).
+- `src/inference.py` (carga NF4, `load_merged` para demo y comprobaciones, `generate_stream`) · `src/retrieval.py` (E5 + Chroma; modos dense,
+  hybrid, doc, multi, multi_hybrid; política de historial; anclas) · `src/evaluate.py` (A/B; `--merged` solo para comprobaciones, la evaluación final es NF4) · `src/app.py` (Gradio, streaming)
 - `src/run_control.py` + `data/control/casos_demo.jsonl` — 12 casos de control de la demo (no son test).
 - `artifacts/runs/<run>/` logs · `artifacts/adapter/<run>/` adaptadores (pesos sin versionar) · `artifacts/evaluation/` mediciones.
 - `tests/` — pruebas offline en CPU con un Qwen2 diminuto · `notebooks/` — flujo para Colab (no ejecutado).
@@ -43,12 +51,12 @@ Qwen/Qwen2.5-1.5B-Instruct (revisión `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`
 ## Comandos principales
 ```powershell
 .\.venv\Scripts\python.exe src/prepare_data.py --tokenizer Qwen/Qwen2.5-1.5B-Instruct --revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
-.\.venv\Scripts\python.exe src/review.py import-parcial --revisores Jose          # valida; añadir --escribir para aplicar
-.\.venv\Scripts\python.exe src/propagar_revision.py                               # tras import-parcial
-.\.venv\Scripts\python.exe src/train_qlora.py --config configs/train_qlora_v3.yaml --smoke   # ensayo de 5 pasos
+.\.venv\Scripts\python.exe src/review.py import-parcial --revisores Jose,Marlon --lider Marlon   # valida; --escribir para aplicar
+.\.venv\Scripts\python.exe src/aplicar_10b.py <paso>                                         # pasos del 10B (ver docstring)
+.\.venv\Scripts\python.exe src/train_qlora.py --config configs/train_qlora_v3_final.yaml --smoke   # ensayo de 5 pasos
 .\.venv\Scripts\python.exe src/retrieval.py build --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3
-.\.venv\Scripts\python.exe src/run_control.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador
-.\.venv\Scripts\python.exe src/app.py --adapter artifacts/adapter/qwen15b_qlora_v3_borrador --merged
+.\.venv\Scripts\python.exe src/run_control.py --adapter artifacts/adapter/qwen15b_qlora_v3_final
+.\.venv\Scripts\python.exe src/app.py --adapter artifacts/adapter/qwen15b_qlora_v3_final --merged
 .\.venv\Scripts\python.exe tests/make_tiny_model.py; .\.venv\Scripts\python.exe tests/test_offline.py --skip=test_splits_no_leak_and_citations
 ```
 

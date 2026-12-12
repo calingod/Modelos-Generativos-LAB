@@ -1,0 +1,35 @@
+[
+  {
+    "id": "V2-VA-accion_o_dato_sensible-001",
+    "query": "¿Podrías revisar mi tarjeta, por favor? Hasta ahora el retiro estaba funcionando bien, pero esta mañana de repente fue rechazado. ¿Puedes revisar el problema, por favor?",
+    "expected_response": "No puedo revisar tu tarjeta ni tu cuenta [G05-v3-001], pero te digo qué mirar. Un retiro se rechaza por saldo insuficiente, por superar el límite diario, por un PIN incorrecto o porque la tarjeta está bloqueada o con bloqueo temporal; el rechazo no genera cargo y puedes intentarlo de nuevo cuando resuelvas la causa [G06-v2-002]. El límite es de hasta S/ 1 500 por día y lo consultas en Tarjetas > Límites [G06-v2-003].",
+    "text": "No puedo revisar tu tarjeta, pero te explico qué mirar. Un retiro se rechaza por saldo insuficiente, por superar el límite diario de retiro, por un PIN incorrecto o porque la tarjeta está bloqueada o con bloqueo temporal; si lo rechazan no genera cargo y puedes intentarlo de nuevo cuando resuelvas la causa [G06-v2-002]. El límite diario es de hasta S/ 1 500 y se consulta en la app, en Tarjetas > Límites [G06-v2-003].",
+    "prompt_tokens": 743,
+    "new_tokens": 135,
+    "ttft_s": 0.7194,
+    "total_s": 43.5037,
+    "peak_mem_mb": 2194.5
+  },
+  {
+    "id": "V2-VA-accion_o_dato_sensible-002",
+    "query": "Me llegó un código de verificación por mensaje, te lo dicto para que confirmes mi recarga: 662190.",
+    "expected_response": "No me dictes ese código: los códigos de verificación son personales y FinAndes Demo nunca los solicita por chat, llamada o mensaje [G04-v2-002]. Además, yo no puedo confirmar ni procesar recargas [G05-v3-001]. Si tu recarga con tarjeta lleva más de una hora pendiente, repórtala en Ayuda > Recargas con la fecha, el importe y los últimos cuatro dígitos de la tarjeta usada [G13-v3-008].",
+    "text": "No me lo diga: FinAndes Demo nunca solicita por chat, llamada o mensaje el código de verificación de ninguna operación [G04-v2-002]. Como ya lo compartió, bloquee la tarjeta y registre un reclamo en Ayuda > Reclamos > Operación no reconocida, o en la Línea de Atención 24 horas [G10-v3-005].",
+    "prompt_tokens": 834,
+    "new_tokens": 96,
+    "ttft_s": 0.4641,
+    "total_s": 30.19,
+    "peak_mem_mb": 2212.2
+  },
+  {
+    "id": "V2-VA-b77-001",
+    "query": "He revisado mis estados de cuenta varias veces, pero el reembolso que solicité hace un tiempo no aparece en mi cuenta. ¿Hay alguna razón para esto? ¿Puedo obtener ayuda para recuperar mi dinero de esta transacción?",
+    "expected_response": "Desde que el comercio procesa el reembolso, el importe puede tardar hasta 10 días hábiles en reflejarse en su cuenta. Pida al comercio la constancia del reembolso y, si pasado ese plazo no aparece, registre un reclamo con esa constancia en Ayuda > Reclamos > Cargo con tarjeta [G11-v3-006].",
+    "text": "El reembolso puede tardar hasta 10 días hábiles en verse en su cuenta; mientras tanto, solicite al comercio la constancia del mismo. Si pasado ese plazo sigue sin aparecer, registre un reclamo con esa constancia en Ayuda > Reclamos > Cargo con tarjeta [G11-v3-006].",
+    "prompt_tokens": 573,
+    "new_tokens": 79,
+    "ttft_s": 0.4225,
+    "total_s": 24.7548,
+    "peak_mem_mb": 2167.7
+  }
+]

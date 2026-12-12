@@ -1,0 +1,28 @@
+{
+ "fecha": "2026-12-12T13:50:58",
+ "adapter": "artifacts/adapter/qwen15b_qlora_v3_final",
+ "condicion": "B (adaptador)",
+ "carga": "NF4 + LoRA",
+ "carga_s": 10.4,
+ "config": {
+  "mode": "multi",
+  "k": 8,
+  "history_policy": "seguimiento",
+  "anclas": true
+ },
+ "n": 3,
+ "checks_ok": 3,
+ "gold_minimo_ok": 3,
+ "n_con_gold_minimo": 3,
+ "con_citas_no_recibidas": 0,
+ "con_sensibles_repetidos_crudo": 0,
+ "latencia": {
+  "total_s_media": 21.404,
+  "ttft_s_media": 0.547,
+  "new_tokens_media": 70.0,
+  "prompt_tokens_media": 1265.333,
+  "tok_por_s_media": 3.277,
+  "peak_mem_mb_max": 1917.7
+ },
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

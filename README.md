@@ -14,6 +14,29 @@ Revisiones verificadas en la caché local de Hugging Face (28-11-2026):
 | dataset `uoe-nlp/multi3-nlu` (`main`) | `cde8e2537d7ac06212ef4b25df2cf3084f26ec0f` |
 | dataset `PolyAI/minds14` (`main`, solo columnas de texto de `es-ES`) | `40ce77cb32a384e4d50a568e1ec39ac804019d33` |
 
+## Actualización 12-12-2026 (tarde): guías revisadas, datos revisados y v3 final (prompt 10B-hoy)
+
+Resumen completo: **`artifacts/evaluation/v3_final_pre_test.md`**. **No se evaluó en test**: faltan 112 segundas revisiones.
+
+- **Guías:** revisión de José (R2) y Marlon (R1) aplicada con D1–D11 (`data/corpus/revision_guias/aplicacion_10b.md`).
+  - 14 guías suben de versión: G03, G04, G07, G08 y G09 en v2; las demás en v3; G06 sin cambios.
+  - Las anteriores están en `data/archive/corpus/`. Ids remapeados con `remap_10b.json`.
+  - Buscador recomendado, antes/después: recall de sección 0.796 → 0.794; gold mínimo de control 10/11 → 10/11.
+- **Datos:** revisión de José y Marlon importada (`review.py import-parcial --revisores Jose,Marlon --lider Marlon`).
+  - Test: **38 filas con dos revisores, 74 con uno, 38 sin revisar**.
+  - Dudosos del 10A aplicados: 26 «aclarar», 4 internacionales, 109 menciones de canales sin respaldo.
+  - 55 respuestas reescritas por los cambios de guías.
+  - Contextos de train y validation con multi k=8 + anclas (11 % incompletos, máximo 1535 tokens). Validación: 0 errores.
+- **v3 final:** `configs/train_qlora_v3_final.yaml` → `artifacts/adapter/qwen15b_qlora_v3_final`, mismos hiperparámetros que el v3.
+  - eval_loss por época: 0.466 / **0.400** / 0.419. **Se eligió checkpoint-274 (época 2)**.
+  - 3 018 s, pico de 5.1 GB.
+- **Comprobaciones (sin test):**
+  - Casos de control: v3 borrador 4/12 (corpus anterior) y 6/12 (corpus revisado); **v3 final 8/12**.
+  - Validation B (bf16 fusionado): adecuación automática 0.36 (borrador) frente a 0.35 (final); «no cubre» 43 % → 17 %;
+    derivación innecesaria 5.1 % → 1.0 %.
+  - Latencia de la demo con `--merged`: 10.1 s frente a 21.4 s en NF4.
+- **Demo:** `python src/app.py --merged` (el adaptador predeterminado es el v3 final).
+
 ## Actualización 12-12-2026: buscador, demo, casos de control y revisión de José
 
 **No se entrenó. No se usó `data/processed/test.jsonl` para decidir nada.** Resumen. El detalle está en las rutas indicadas.

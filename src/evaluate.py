@@ -231,7 +231,7 @@ def write_metrics_report(out: Path, name: str, info: dict, recs: list[dict], rec
     metrics = {"fecha": dt.datetime.now().isoformat(timespec="seconds"), "split": info["split"], "n_entradas": len(recs),
                "evidencia": info["evidencia"], "k": info["k"],
                "modo_buscador": info["modo_buscador"], "buscador": info.get("buscador"), "adapter": info["adapter"], "base": info["base"],
-               "decodificacion": info["decodificacion"],
+               "decodificacion": info["decodificacion"], "carga": info.get("carga", "NF4 + LoRA sin fusionar"),
                "recuperacion": bootstrap_ci([dict(x, scenario_group=r["scenario_group"]) for x, r in zip(rec_rows, recs)], "recall"),
                "condiciones": {c: summarize(rows) for c, rows in by_c.items()}}
     if set(conds) >= {"A", "B"}:
@@ -346,6 +346,8 @@ def main():
     ap.add_argument("--conditions", default="A,B")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--merged", action="store_true",
+                    help="solo comprobaciones (no la evaluación final): B fusionado en bf16, A base en bf16")
     ap.add_argument("--name", default=None)
     ap.add_argument("--recompute", default=None, metavar="DIR",
                     help="recalcula metrics.json y report.md de artifacts/evaluation/DIR desde generations.jsonl, sin generar")
@@ -382,29 +384,52 @@ def main():
         rec_rows.append({"id": r["id"], "contexts": ev[r["id"]], "recall": (len(gold & got) / len(gold)) if gold else None})
     write_jsonl(out / "evidence.jsonl", rec_rows)
 
-    # 2) generación con un solo modelo cargado
-    from inference import generate, load_model
+    # 2) generación con un solo modelo cargado (NF4 + LoRA; A con disable_adapter). Con --merged (12-12-2026, solo
+    #    comprobaciones previas al test): B con el adaptador fusionado en bf16 y A con la base en bf16, un modelo por vez.
+    from inference import generate, load_merged, load_model
     meta = json.loads((Path(a.adapter) / "intentaug_base.json").read_text(encoding="utf-8"))
-    model, tok = load_model(meta["base_path"], meta.get("revision"), a.adapter, quantize=meta.get("quantized", True))
     conds = a.conditions.split(",")
+
+    def row_for(r, c, g):
+        fam = r.get("familia")
+        row = {"id": r["id"], "scenario_group": r["scenario_group"], "category": r.get("category"),
+               "language_variant": r["language_variant"], "expected_action": r["expected_action"], "condition": c,
+               "tipo_caso": r.get("tipo_caso"), "familia": fam if isinstance(fam, str) else ("combinado" if fam else "-"),
+               "context_source": r.get("context_source"), "intent": r.get("intent"), **g}
+        row.update(auto_metrics(r, ev[r["id"]], g["text"]))
+        return row
+
     gens = []
-    for i, r in enumerate(recs, 1):
-        rr = dict(r, contexts=ev[r["id"]])
-        msgs = build_messages(rr, include_target=False)  # la respuesta esperada nunca entra al modelo
-        for c in conds:
-            if c == "A":
-                with model.disable_adapter():
+    if not a.merged:
+        model, tok = load_model(meta["base_path"], meta.get("revision"), a.adapter, quantize=meta.get("quantized", True))
+        for i, r in enumerate(recs, 1):
+            msgs = build_messages(dict(r, contexts=ev[r["id"]]), include_target=False)  # la respuesta esperada nunca entra
+            for c in conds:
+                if c == "A":
+                    with model.disable_adapter():
+                        g = generate(model, tok, msgs, a.max_new_tokens)
+                else:
                     g = generate(model, tok, msgs, a.max_new_tokens)
+                gens.append(row_for(r, c, g))
+            print(f"[{i}/{len(recs)}] {r['id']} " + " ".join(f"{x['condition']}:{'✓' if x['adecuacion_auto'] else '✗'}" for x in gens[-len(conds):]))
+    else:
+        import gc
+        import torch
+        by_c = {}
+        for c in conds:
+            if c == "B":
+                model, tok = load_merged(meta["base_path"], meta.get("revision"), a.adapter)
             else:
-                g = generate(model, tok, msgs, a.max_new_tokens)
-            fam = r.get("familia")
-            row = {"id": r["id"], "scenario_group": r["scenario_group"], "category": r.get("category"),
-                   "language_variant": r["language_variant"], "expected_action": r["expected_action"], "condition": c,
-                   "tipo_caso": r.get("tipo_caso"), "familia": fam if isinstance(fam, str) else ("combinado" if fam else "-"),
-                   "context_source": r.get("context_source"), "intent": r.get("intent"), **g}
-            row.update(auto_metrics(r, ev[r["id"]], g["text"]))
-            gens.append(row)
-        print(f"[{i}/{len(recs)}] {r['id']} " + " ".join(f"{x['condition']}:{'✓' if x['adecuacion_auto'] else '✗'}" for x in gens[-len(conds):]))
+                model, tok = load_model(meta["base_path"], meta.get("revision"), None, quantize=False, compute_dtype="bf16")
+            by_c[c] = []
+            for i, r in enumerate(recs, 1):
+                msgs = build_messages(dict(r, contexts=ev[r["id"]]), include_target=False)
+                by_c[c].append(row_for(r, c, generate(model, tok, msgs, a.max_new_tokens)))
+                print(f"[{c} {i}/{len(recs)}] {r['id']} {'✓' if by_c[c][-1]['adecuacion_auto'] else '✗'}")
+            del model
+            gc.collect()
+            torch.cuda.empty_cache()
+        gens = [by_c[c][i] for i in range(len(recs)) for c in conds]
     write_jsonl(out / "generations.jsonl", gens)
 
     # 4) hoja de revisión ciega (orden aleatorio por entrada; clave separada)
@@ -430,7 +455,8 @@ def main():
             "modo_buscador": a.mode if (a.evidence == "retrieved" and not a.evidence_file) else None, "adapter": a.adapter,
             "buscador": {"history_policy": a.history_policy, "anclas": not a.sin_anclas}
             if (a.evidence == "retrieved" and not a.evidence_file) else None,
-            "base": meta, "decodificacion": {"do_sample": False, "max_new_tokens": a.max_new_tokens}}
+            "base": meta, "decodificacion": {"do_sample": False, "max_new_tokens": a.max_new_tokens},
+            "carga": "bf16 fusionado (comprobación, no evaluación final)" if a.merged else "NF4 + LoRA sin fusionar"}
     write_metrics_report(out, name, info, recs, rec_rows, gens, conds)
 
 

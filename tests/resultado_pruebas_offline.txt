@@ -1,9 +1,12 @@
-# 12-12-2026 (10B, corpus revisado) · tests/test_offline.py --skip=test_splits_no_leak_and_citations (esa prueba lee test.jsonl; la fuga la verificó prepare_data.py: 0). Ejecutadas en CPU (CUDA_VISIBLE_DEVICES vacío) durante el entrenamiento.
+W1212 14:19:44.172000 16488 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
 OK   test_corpus_ids
 OK   test_prepare_data_excludes_independent_test_and_archive
 OK   test_mask_is_exactly_response
 OK   test_length_policy_keeps_cited
 OK   test_collator_padding
+Loading weights:   0%|          | 0/26 [00:00<?, ?it/s]Loading weights: 100%|██████████| 26/26 [00:00<00:00, 4698.69it/s]
+W1212 14:19:48.326000 16488 Lib\site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+Loading weights:   0%|          | 0/26 [00:00<?, ?it/s]Loading weights: 100%|██████████| 26/26 [00:00<00:00, 3153.70it/s]
 OK   test_adapter_roundtrip
 OK   test_retrieval_hybrid_and_doc_modes
 OK   test_sensitive_filter_and_validator_rule

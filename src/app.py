@@ -75,7 +75,8 @@ def sources_md(contexts: list[dict], used: set, warn: str, doc_query: str, messa
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--adapter", required=True)
+    ap.add_argument("--adapter", default=str(ROOT / "artifacts" / "adapter" / "qwen15b_qlora_v3_final"),
+                    help="predeterminado (12-12-2026): v3 final")
     ap.add_argument("--base-only", action="store_true")
     ap.add_argument("--merged", action="store_true", help="solo demo: base bf16 + adaptador fusionado (merge_and_unload)")
     ap.add_argument("--mode", default=RECOMENDADA["mode"], choices=MODES)
